@@ -27,7 +27,8 @@
 		var(--color-bg) 66%,
 		var(--color-fg)
 	);
-	--color-link: light-dark(oklch(50% 0.15 270deg), oklch(83% 0.08 270deg));
+	/* #385db8, #9ebdff */
+	--color-link: light-dark(oklch(50% 0.15 265deg), oklch(0.8 0.1 265));
 	--color-error: light-dark(
 		oklch(50.5% 0.213 27.518deg),
 		oklch(71.2% 0.194 13.428deg)
