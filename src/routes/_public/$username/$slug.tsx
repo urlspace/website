@@ -303,7 +303,8 @@ function PublicCollectionView({
 				return;
 			}
 
-			setClonedCollection(((await res.json()) as { data: SearchItem }).data);
+			const { data: clone } = (await res.json()) as { data: SearchItem };
+			setClonedCollection(clone);
 			setIsCloneOpen(false);
 			await Promise.allSettled([
 				queryClient.invalidateQueries({
@@ -312,6 +313,10 @@ function PublicCollectionView({
 				queryClient.invalidateQueries({ queryKey: linksQueryKey }),
 				queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey }),
 			]);
+			await router.navigate({
+				to: "/dashboard",
+				search: { query: setCollectionFilter("", [clone], clone.id) },
+			});
 		} catch {
 			setError(
 				"We couldn't confirm whether the collection was cloned. Check your collections before trying again.",
