@@ -13,7 +13,7 @@ function MenuElsewhere() {
 					</a>
 				</li>
 				<li className={styles.item}>
-					<a href="https://mastodon.social/@urlspace">
+					<a rel="me" href="https://mastodon.social/@urlspace">
 						<Icon.Mastodon />
 						<span className="visually-hidden">Mastodon</span>
 					</a>

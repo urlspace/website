@@ -55,11 +55,12 @@ function About() {
 							</div>
 							<p>
 								I'm a software developer from Poland living in Northampton, UK.
-								I'm a web standards enthusiast, accessibility advocate, and
-								simplicity guardian. The guy behind the{" "}
-								<a href="https://url.space">url.space</a> and{" "}
+								Husband to one amazing lady and dad to another. I’m a web
+								standards enthusiast, accessibility advocate, and simplicity
+								guardian. The guy behind{" "}
+								<a href="https://url.space">url.space</a> and the{" "}
 								<a href="https://nn1.dev">NN1 Dev Club meetup</a>. After-hours
-								hip hop head, funky records collector, and photographer.
+								hip hop head and records collector.
 							</p>
 
 							<ul className={styles.social}>
