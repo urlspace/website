@@ -4,11 +4,13 @@ import { useState } from "react";
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
 function FormUsername({
+	email,
 	onClose,
 	username,
 	isUnlimited,
 	isAdmin,
 }: {
+	email: string;
 	onClose: () => void;
 	username: string;
 	isUnlimited: boolean;
@@ -73,8 +75,17 @@ function FormUsername({
 
 	return (
 		<Form onSubmit={handleSubmit}>
+			<input
+				type="email"
+				autoComplete="username"
+				value={email}
+				readOnly
+				hidden
+			/>
 			<Form.Input
+				autoCapitalize="none"
 				autoComplete="nickname"
+				autoCorrect="off"
 				description="Use 3 to 32 lowercase letters or numbers. You can also use hyphens and underscores, but not at the beginning or end."
 				label="Username"
 				maxLength={32}
@@ -84,10 +95,12 @@ function FormUsername({
 				pattern="[a-z0-9]([a-z0-9_\-]*[a-z0-9])?"
 				placeholder="rocky"
 				required
+				spellCheck={false}
 				type="text"
 				value={value}
 			/>
 			<Form.Input
+				enterKeyHint="done"
 				autoComplete="current-password"
 				label="Current password"
 				maxLength={128}

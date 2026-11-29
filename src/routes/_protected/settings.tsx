@@ -166,7 +166,7 @@ function PageProfile() {
 				onClose={() => setIsCreateTokenOpen(false)}
 				title="Create token"
 			>
-				<FormToken key={formKey} />
+				<FormToken key={formKey} email={user.email} />
 			</Dialog>
 
 			<Dialog
@@ -176,6 +176,7 @@ function PageProfile() {
 			>
 				<FormDeleteAccount
 					key={formKey}
+					email={user.email}
 					isUnlimited={user.isUnlimited}
 					onClose={() => setIsDeleteAccountOpen(false)}
 				/>

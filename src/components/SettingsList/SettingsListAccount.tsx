@@ -316,6 +316,7 @@ function SettingsListAccount({
 			>
 				<FormUsername
 					key={formKey}
+					email={user.email}
 					username={user.username}
 					isUnlimited={user.isUnlimited}
 					isAdmin={user.isAdmin}
@@ -340,7 +341,11 @@ function SettingsListAccount({
 				onClose={() => setIsChangeEmailOpen(false)}
 				title="Change email"
 			>
-				<FormEmail key={formKey} onClose={() => setIsChangeEmailOpen(false)} />
+				<FormEmail
+					key={formKey}
+					currentEmail={user.email}
+					onClose={() => setIsChangeEmailOpen(false)}
+				/>
 			</Dialog>
 
 			<Dialog
@@ -350,6 +355,7 @@ function SettingsListAccount({
 			>
 				<FormPassword
 					key={formKey}
+					email={user.email}
 					onClose={() => setIsChangePasswordOpen(false)}
 				/>
 			</Dialog>

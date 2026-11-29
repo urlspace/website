@@ -4,7 +4,13 @@ import { useState } from "react";
 
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
-function FormPassword({ onClose }: { onClose: () => void }) {
+function FormPassword({
+	email,
+	onClose,
+}: {
+	email: string;
+	onClose: () => void;
+}) {
 	const queryClient = useQueryClient();
 	const router = useRouter();
 
@@ -68,6 +74,13 @@ function FormPassword({ onClose }: { onClose: () => void }) {
 
 	return (
 		<Form onSubmit={handleSubmit}>
+			<input
+				type="email"
+				autoComplete="username"
+				value={email}
+				readOnly
+				hidden
+			/>
 			<p>
 				Changing your password will sign you out of all devices, including this
 				one. You'll need to sign in again with your new password.
@@ -98,6 +111,7 @@ function FormPassword({ onClose }: { onClose: () => void }) {
 			/>
 			<Form.Input
 				autoComplete="new-password"
+				enterKeyHint="done"
 				label="Repeat new password"
 				maxLength={128}
 				minLength={12}

@@ -95,10 +95,12 @@ function SignIn() {
 					pattern="[^\s@]{1,64}@[^\s@]+\.[^\s@]+"
 					placeholder="sylvester@stallone.com"
 					required
+					spellCheck={false}
 					type="email"
 					value={email}
 				/>
 				<Form.Input
+					enterKeyHint="done"
 					autoComplete="current-password"
 					label="Password"
 					maxLength={128}

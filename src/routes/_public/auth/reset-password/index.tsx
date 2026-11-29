@@ -68,7 +68,8 @@ function ResetPassword() {
 			) : (
 				<Form onSubmit={handleSubmit}>
 					<Form.Input
-						autoComplete="email"
+						enterKeyHint="done"
+						autoComplete="username"
 						label="Email"
 						maxLength={254}
 						name="email"
@@ -76,6 +77,7 @@ function ResetPassword() {
 						pattern="[^\s@]{1,64}@[^\s@]+\.[^\s@]+"
 						placeholder="sylvester@stallone.com"
 						required
+						spellCheck={false}
 						type="email"
 						value={email}
 					/>

@@ -63,6 +63,8 @@ function Input({
 	autoCorrect,
 	description,
 	disabled,
+	enterKeyHint,
+	ignorePasswordManagers,
 	inputMode,
 	label,
 	maxLength,
@@ -84,6 +86,8 @@ function Input({
 	autoCorrect?: "on" | "off";
 	description?: ReactNode;
 	disabled?: boolean;
+	enterKeyHint?: React.InputHTMLAttributes<HTMLInputElement>["enterKeyHint"];
+	ignorePasswordManagers?: boolean;
 	inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
 	label: string;
 	maxLength?: number;
@@ -122,7 +126,12 @@ function Input({
 				autoCapitalize={autoCapitalize}
 				autoCorrect={autoCorrect}
 				className={styles.input}
+				data-1p-ignore={ignorePasswordManagers || undefined}
+				data-bwignore={ignorePasswordManagers || undefined}
+				data-form-type={ignorePasswordManagers ? "other" : undefined}
+				data-lpignore={ignorePasswordManagers || undefined}
 				disabled={disabled || loading}
+				enterKeyHint={enterKeyHint}
 				id={inputId}
 				inputMode={inputMode}
 				maxLength={maxLength}

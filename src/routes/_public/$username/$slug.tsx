@@ -145,8 +145,10 @@ function PublicCollectionLocked() {
 			<Public.Auth>
 				<Form onSubmit={handleUnlock}>
 					<Form.Input
+						enterKeyHint="done"
+						ignorePasswordManagers
 						label="Password"
-						name="collection-password"
+						name="collection-access"
 						onChange={setPassword}
 						required
 						type="password"
@@ -482,6 +484,7 @@ function PublicCollectionView({
 			>
 				<Form key={cloneFormKey} onSubmit={handleClone}>
 					<Form.Input
+						enterKeyHint="done"
 						label="Collection name"
 						name="collection-name"
 						onChange={setCloneName}

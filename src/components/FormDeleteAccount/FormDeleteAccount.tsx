@@ -5,9 +5,11 @@ import { useState } from "react";
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
 function FormDeleteAccount({
+	email,
 	isUnlimited,
 	onClose,
 }: {
+	email: string;
 	isUnlimited: boolean;
 	onClose: () => void;
 }) {
@@ -64,6 +66,13 @@ function FormDeleteAccount({
 
 	return (
 		<Form onSubmit={handleSubmit}>
+			<input
+				type="email"
+				autoComplete="username"
+				value={email}
+				readOnly
+				hidden
+			/>
 			<p>
 				This will permanently delete your account and all your saved links,
 				tags, and collections. You’ll also be signed out on all devices, and
@@ -80,6 +89,7 @@ function FormDeleteAccount({
 			) : null}
 
 			<Form.Input
+				enterKeyHint="done"
 				autoComplete="current-password"
 				description="Enter your current password to confirm account deletion."
 				label="Current password"

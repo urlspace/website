@@ -6,7 +6,7 @@ import { tokensQueryKey } from "#/queries/tokens.ts";
 import { CopyBox, Stack } from "..";
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
-function FormToken() {
+function FormToken({ email }: { email: string }) {
 	const queryClient = useQueryClient();
 
 	const [password, setPassword] = useState("");
@@ -74,6 +74,13 @@ function FormToken() {
 
 	return (
 		<Form onSubmit={handleSubmit}>
+			<input
+				type="email"
+				autoComplete="username"
+				value={email}
+				readOnly
+				hidden
+			/>
 			<Form.Input
 				autoComplete="off"
 				description="A label to help you recognise this token later."
@@ -87,6 +94,7 @@ function FormToken() {
 				value={description}
 			/>
 			<Form.Input
+				enterKeyHint="done"
 				autoComplete="current-password"
 				description="Enter your current password to confirm this change."
 				label="Current password"

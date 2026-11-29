@@ -102,6 +102,7 @@ function ResetPasswordConfirm() {
 					/>
 					<Form.Input
 						autoComplete="new-password"
+						enterKeyHint="done"
 						label="Repeat new password"
 						maxLength={128}
 						minLength={12}

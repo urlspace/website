@@ -5,7 +5,13 @@ import { meQueryOptions } from "#/queries/me.ts";
 
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
-function FormEmail({ onClose }: { onClose: () => void }) {
+function FormEmail({
+	currentEmail,
+	onClose,
+}: {
+	currentEmail: string;
+	onClose: () => void;
+}) {
 	const queryClient = useQueryClient();
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -123,6 +129,7 @@ function FormEmail({ onClose }: { onClose: () => void }) {
 					changing your email.
 				</p>
 				<Form.Input
+					enterKeyHint="done"
 					autoComplete="one-time-code"
 					inputMode="numeric"
 					label="Confirmation code"
@@ -143,6 +150,13 @@ function FormEmail({ onClose }: { onClose: () => void }) {
 
 	return (
 		<Form onSubmit={handleRequestSubmit}>
+			<input
+				type="email"
+				autoComplete="username"
+				value={currentEmail}
+				readOnly
+				hidden
+			/>
 			<p>
 				We'll email a confirmation code to your new address. Nothing changes
 				until you enter it below.
@@ -156,10 +170,12 @@ function FormEmail({ onClose }: { onClose: () => void }) {
 				pattern="[^\s@]{1,64}@[^\s@]+\.[^\s@]+"
 				placeholder="sylvester@stallone.com"
 				required
+				spellCheck={false}
 				type="email"
 				value={email}
 			/>
 			<Form.Input
+				enterKeyHint="done"
 				autoComplete="current-password"
 				label="Current password"
 				maxLength={128}

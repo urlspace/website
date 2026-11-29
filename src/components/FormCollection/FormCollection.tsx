@@ -358,8 +358,9 @@ function FormCollection({
 
 			{isProtected ? (
 				<Form.Input
+					ignorePasswordManagers
 					label="Password"
-					name="collection-password"
+					name="collection-access"
 					onChange={setPassword}
 					placeholder="open-sesame"
 					required

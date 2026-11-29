@@ -117,10 +117,12 @@ function SignUp() {
 							pattern="[^\s@]{1,64}@[^\s@]+\.[^\s@]+"
 							placeholder="sylvester@stallone.com"
 							required
+							spellCheck={false}
 							type="email"
 							value={email}
 						/>
 						<Form.Input
+							enterKeyHint="done"
 							autoComplete="new-password"
 							description="Use a strong password that is a minimum of 12 characters long. Don't include parts of your email address or username in your password."
 							label="Password"
