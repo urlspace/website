@@ -114,12 +114,13 @@ export const Route = createRootRouteWithContext<{
 						{
 							rel: "icon",
 							href: "/favicon.ico",
-							sizes: "32x32",
+							sizes: "16x16 32x32",
 						},
 						{
 							rel: "icon",
 							href: "/favicon.svg",
 							type: "image/svg+xml",
+							sizes: "any",
 						},
 					]),
 			{
