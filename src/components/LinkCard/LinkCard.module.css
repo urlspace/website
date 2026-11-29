@@ -46,11 +46,12 @@
 			outline: none;
 		}
 	}
+}
 
-	mark {
-		background-color: color-mix(in srgb, var(--color-link) 25%, transparent);
-		color: inherit;
-	}
+.title mark,
+.url mark {
+	background-color: color-mix(in srgb, var(--color-link) 25%, transparent);
+	color: inherit;
 }
 
 .url {

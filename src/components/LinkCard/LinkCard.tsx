@@ -182,6 +182,7 @@ function LinkCard({
 	}, [isHolding, mutateDeleteLink]);
 
 	const { collection, id, url, title, description, createdAt, tags } = link;
+	const urlScheme = url.match(/^https?:\/\//i)?.[0] ?? "";
 	// While an update is in flight, show the value being sent, so the buttons
 	// flip straight away instead of after the server responds. If it fails,
 	// the update stops being pending and the stored value comes back.
@@ -272,7 +273,10 @@ function LinkCard({
 						{highlight(title, query)}
 					</a>
 				</h2>
-				<p className={styles.url}>{url}</p>
+				<p className={styles.url}>
+					{urlScheme}
+					{highlight(url.slice(urlScheme.length), query)}
+				</p>
 			</div>
 
 			{description.trim().length > 0 ? <p>{description}</p> : null}
