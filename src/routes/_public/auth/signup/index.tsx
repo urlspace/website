@@ -92,7 +92,9 @@ function SignUp() {
 				<>
 					<Form onSubmit={handleSubmit}>
 						<Form.Input
+							autoCapitalize="none"
 							autoComplete="nickname"
+							autoCorrect="off"
 							description="Use 3 to 32 lowercase letters or numbers. You can also use hyphens and underscores, but not at the beginning or end."
 							label="Username"
 							maxLength={32}
@@ -102,6 +104,7 @@ function SignUp() {
 							pattern="[a-z0-9]([a-z0-9_\-]*[a-z0-9])?"
 							placeholder="rocky"
 							required
+							spellCheck={false}
 							type="text"
 							value={username}
 						/>
