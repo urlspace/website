@@ -1,0 +1,21 @@
+.pre {
+	margin-block: 1rlh;
+	padding: 0.5rlh 0.75rlh;
+	overflow-x: auto;
+	scrollbar-width: none;
+	outline: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background-color: var(--color-bg-fade);
+	font-family: ui-monospace, monospace;
+	font-size: 0.8125rem;
+	tab-size: 2;
+
+	& code {
+		padding: 0;
+		background: none;
+		border-radius: 0;
+		box-shadow: none;
+		font-size: inherit;
+		font-family: inherit;
+	}
+}

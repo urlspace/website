@@ -48,6 +48,7 @@ import MenuTheme from "./MenuTheme/MenuTheme.tsx";
 import Page from "./Page/Page.tsx";
 import Pagination from "./Pagination/Pagination.tsx";
 import Pills from "./Pills/Pills.tsx";
+import Pre from "./Pre/Pre.tsx";
 import Pricing from "./Pricing/Pricing.tsx";
 import Prose from "./Prose/Prose.tsx";
 import Public from "./Public/Public.tsx";
@@ -106,6 +107,7 @@ export {
 	Page,
 	Pagination,
 	Pills,
+	Pre,
 	Pricing,
 	Prose,
 	Public,

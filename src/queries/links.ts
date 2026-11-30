@@ -55,7 +55,6 @@ const getLinks = createServerFn()
 		const cookie = getRequest().headers.get("cookie") ?? "";
 		const params = new URLSearchParams();
 		params.set("page", String(filters.page));
-		params.set("pageSize", "100");
 		if (filters.query) params.set("query", filters.query);
 		if (filters.collectionId) params.set("collectionId", filters.collectionId);
 		if (filters.favourite) params.set("favourite", "true");
