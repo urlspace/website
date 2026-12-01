@@ -191,12 +191,15 @@ function PrivacyPolicyPage() {
 						<b>Technical logs:</b> 7 days.
 					</li>
 					<li>
+						<b>Database backups:</b> taken daily and kept for 6 days.
+					</li>
+					<li>
 						<b>Emails you send me:</b> up to a year after we last talk.
 					</li>
 				</ul>
 				<p>
 					Deleting your account immediately removes its database records and
-					cancels your subscription. Logs and support emails follow the
+					cancels your subscription. Backups, logs and support emails follow the
 					retention periods above. Copies other users made of your public
 					collections remain in their accounts. Polar retains payment records as
 					required by law.
