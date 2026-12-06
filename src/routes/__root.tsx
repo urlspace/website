@@ -11,6 +11,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { getCookie, getRequest } from "@tanstack/react-start/server";
 import { useEffect } from "react";
 
+import {
+	Footer,
+	Heading,
+	Page,
+	PixelGame,
+	PublicHeader,
+	Stack,
+} from "#/components/index.ts";
 import useTheme from "#/hooks/useTheme.ts";
 import { reloadOnPreloadError } from "#/utils/reloadOnPreloadError.ts";
 import { toPublicUrl } from "#/utils/toPublicUrl.ts";
@@ -137,17 +145,44 @@ export const Route = createRootRouteWithContext<{
 
 function NotFound() {
 	return (
-		<main>
-			<h1>Not found</h1>
-		</main>
+		<ErrorPage title="Not found">
+			<p>
+				Lost? Good time to practise your Vim motions. Move with H, J, K and L,
+				press Space to fill a square, and draw "url" to find your way home.
+			</p>
+			<PixelGame />
+		</ErrorPage>
 	);
 }
 
 function GenericError() {
+	return <ErrorPage title="Something went wrong" />;
+}
+
+function ErrorPage({
+	title,
+	children,
+}: {
+	title: string;
+	children?: React.ReactNode;
+}) {
+	const { hasSession } = Route.useRouteContext();
+
 	return (
-		<main>
-			<h1>Error: Something ain't right here</h1>
-		</main>
+		<Page>
+			<Page.Header>
+				<PublicHeader hasSession={hasSession} />
+			</Page.Header>
+			<Page.Main>
+				<Stack>
+					<Heading level={1} text={title} />
+					{children}
+				</Stack>
+			</Page.Main>
+			<Page.Footer>
+				<Footer />
+			</Page.Footer>
+		</Page>
 	);
 }
 
