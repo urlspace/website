@@ -147,8 +147,9 @@ function NotFound() {
 	return (
 		<ErrorPage title="Not found">
 			<p>
-				Lost? Good time to practise your Vim motions. Move with H, J, K and L,
-				press Space to fill a square, and draw "url" to find your way home.
+				Lost? Good time to practise your Vim motions. Move with <kbd>h</kbd>,{" "}
+				<kbd>j</kbd>, <kbd>k</kbd> and <kbd>l</kbd>, press <kbd>Space</kbd> to
+				fill a square, and draw "url" to find your way home.
 			</p>
 			<PixelGame />
 		</ErrorPage>
