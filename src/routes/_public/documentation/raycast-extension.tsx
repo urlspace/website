@@ -1,5 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import raycast1Avif from "#/assets/images/raycast-1.avif";
+import raycast1Png from "#/assets/images/raycast-1.png";
+import raycast1Webp from "#/assets/images/raycast-1.webp";
+import raycast2Avif from "#/assets/images/raycast-2.avif";
+import raycast2Png from "#/assets/images/raycast-2.png";
+import raycast2Webp from "#/assets/images/raycast-2.webp";
 import { ButtonBiggieLink, Docs, Heading, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute(
@@ -34,6 +40,28 @@ function App() {
 					to="https://www.raycast.com/pawelgrzybek/url-space"
 					text="Download Raycast extension"
 				/>
+
+				<picture>
+					<source srcSet={raycast1Avif} type="image/avif" />
+					<source srcSet={raycast1Webp} type="image/webp" />
+					<img
+						src={raycast1Png}
+						width={1724}
+						height={1174}
+						alt="The Search Links command in Raycast, filtered with is:for-later, listing saved links with their sites and when they were added"
+					/>
+				</picture>
+
+				<picture>
+					<source srcSet={raycast2Avif} type="image/avif" />
+					<source srcSet={raycast2Webp} type="image/webp" />
+					<img
+						src={raycast2Png}
+						width={1724}
+						height={1174}
+						alt="The Add Link form in Raycast with URL, title, description, collection and tags fields"
+					/>
+				</picture>
 			</Prose>
 		</Docs>
 	);
