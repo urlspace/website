@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Heading, Page, Prose } from "#/components/index.ts";
+import { Docs, Heading, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute("/_public/documentation/collections")({
 	component: App,
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_public/documentation/collections")({
 
 function App() {
 	return (
-		<Page.Main>
+		<Docs>
 			<Heading level={1} text="Collections" />
 			<Prose>
 				<p>
@@ -33,6 +33,6 @@ function App() {
 					you would like to share your curated collection with others.
 				</p>
 			</Prose>
-		</Page.Main>
+		</Docs>
 	);
 }

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Heading, Page, Prose } from "#/components/index.ts";
+import { Docs, Heading, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute("/_public/documentation/tags")({
 	component: App,
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_public/documentation/tags")({
 
 function App() {
 	return (
-		<Page.Main>
+		<Docs>
 			<Heading level={1} text="Tags" />
 			<Prose>
 				<p>
@@ -24,6 +24,6 @@ function App() {
 					free plan allows up to 100 tags in total.
 				</p>
 			</Prose>
-		</Page.Main>
+		</Docs>
 	);
 }

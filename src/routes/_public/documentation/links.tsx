@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Heading, Page, Prose, Toc } from "#/components/index.ts";
+import { Docs, Heading, Prose, Toc } from "#/components/index.ts";
 
 export const Route = createFileRoute("/_public/documentation/links")({
 	component: App,
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_public/documentation/links")({
 
 function App() {
 	return (
-		<Page.Main>
+		<Docs>
 			<Heading level={1} text="Links" />
 			<Prose>
 				<p>
@@ -100,6 +100,6 @@ function App() {
 					links.
 				</p>
 			</Prose>
-		</Page.Main>
+		</Docs>
 	);
 }

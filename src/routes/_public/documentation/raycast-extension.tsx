@@ -1,14 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import {
-	ButtonBiggieLink,
-	ButtonLink,
-	ButtonLinkLike,
-	Heading,
-	Page,
-	Prose,
-	Toc,
-} from "#/components/index.ts";
+import { ButtonBiggieLink, Docs, Heading, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute(
 	"/_public/documentation/raycast-extension",
@@ -25,7 +17,7 @@ export const Route = createFileRoute(
 
 function App() {
 	return (
-		<Page.Main>
+		<Docs>
 			<Heading level={1} text="Raycast extension" />
 			<Prose>
 				<p>
@@ -43,6 +35,6 @@ function App() {
 					text="Download Raycast extension"
 				/>
 			</Prose>
-		</Page.Main>
+		</Docs>
 	);
 }

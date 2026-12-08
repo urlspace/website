@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Heading, Page, Prose } from "#/components/index.ts";
+import { Docs, Heading, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute(
 	"/_public/documentation/desktop-and-mobile-apps",
@@ -17,11 +17,11 @@ export const Route = createFileRoute(
 
 function App() {
 	return (
-		<Page.Main>
+		<Docs>
 			<Heading level={1} text="Desktop and mobile apps" />
 			<Prose>
 				<p>Coming coon. Sorry!</p>
 			</Prose>
-		</Page.Main>
+		</Docs>
 	);
 }

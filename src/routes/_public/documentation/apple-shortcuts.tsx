@@ -6,7 +6,7 @@ import appleShortcutsDarkWebp from "#/assets/images/apple-shortcuts-dark.webp";
 import appleShortcutsLightAvif from "#/assets/images/apple-shortcuts-light.avif";
 import appleShortcutsLightPng from "#/assets/images/apple-shortcuts-light.png";
 import appleShortcutsLightWebp from "#/assets/images/apple-shortcuts-light.webp";
-import { ButtonBiggieLink, Heading, Page, Prose } from "#/components/index.ts";
+import { ButtonBiggieLink, Docs, Heading, Prose } from "#/components/index.ts";
 import useTheme from "#/hooks/useTheme.ts";
 
 export const Route = createFileRoute("/_public/documentation/apple-shortcuts")({
@@ -26,7 +26,7 @@ function App() {
 		theme === "system" ? "(prefers-color-scheme: dark)" : undefined;
 
 	return (
-		<Page.Main>
+		<Docs>
 			<Heading level={1} text="Apple Shortcuts" />
 			<Prose>
 				<p>
@@ -78,6 +78,6 @@ function App() {
 					/>
 				</picture>
 			</Prose>
-		</Page.Main>
+		</Docs>
 	);
 }

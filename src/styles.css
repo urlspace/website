@@ -35,6 +35,7 @@
 	);
 	--color-warning: oklch(79.5% 0.184 86.047deg);
 	--size-container-max: min(100% - 2lh, 56lh);
+	--size-header: 2.5rlh;
 	--transition-duration: 220ms;
 	--radius: 4px;
 

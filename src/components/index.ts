@@ -17,6 +17,7 @@ import DashboardList from "./DashboardList/DashboardList.tsx";
 import DashboardMenu from "./DashboardMenu/DashboardMenu.tsx";
 import DashboardNav from "./DashboardNav/DashboardNav.tsx";
 import Dialog from "./Dialog/Dialog.tsx";
+import Docs from "./Docs/Docs.tsx";
 import Drawer from "./Drawer/Drawer.tsx";
 import Features from "./Features/Features.tsx";
 import Footer from "./Footer/Footer.tsx";
@@ -79,6 +80,7 @@ export {
 	DashboardMenu,
 	DashboardNav,
 	Dialog,
+	Docs,
 	Drawer,
 	Features,
 	Footer,
