@@ -9,9 +9,7 @@ import appleShortcutsLightWebp from "#/assets/images/apple-shortcuts-light.webp"
 import { Heading, Page, Toc } from "#/components/index.ts";
 import useTheme from "#/hooks/useTheme.ts";
 
-export const Route = createFileRoute(
-	"/_public/documentation/integrations/apple-shortcuts",
-)({
+export const Route = createFileRoute("/_public/documentation/apple-shortcuts")({
 	component: App,
 	head: () => ({
 		meta: [

@@ -2,9 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Heading, Page } from "#/components/index.ts";
 
-export const Route = createFileRoute(
-	"/_public/documentation/core-concepts/collections",
-)({
+export const Route = createFileRoute("/_public/documentation/collections")({
 	component: App,
 	head: () => ({
 		meta: [

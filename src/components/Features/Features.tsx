@@ -16,7 +16,7 @@ function Features() {
 						filters. No clutter, no features you'll never use, just what a good
 						bookmarking service needs.
 					</p>
-					<Link to="/documentation/core-concepts">Explore core concepts</Link>
+					<Link to="/documentation">Explore core concepts</Link>
 				</div>
 				<div className={styles.item}>
 					<Heading level={2} text="Private and public collections" />
@@ -27,7 +27,7 @@ function Features() {
 						into their own account. Add a password to keep it to the people you
 						choose.
 					</p>
-					<Link to="/documentation/core-concepts/collections">
+					<Link to="/documentation/collections">
 						Learn more about collections
 					</Link>
 				</div>

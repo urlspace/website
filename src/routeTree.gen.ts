@@ -27,18 +27,16 @@ import { Route as PublicAuthResendVerificationRouteImport } from './routes/_publ
 import { Route as PublicAuthSigninRouteImport } from './routes/_public/auth/signin'
 import { Route as PublicDocumentationIndexRouteImport } from './routes/_public/documentation/index'
 import { Route as PublicDocumentationApiRouteImport } from './routes/_public/documentation/api'
+import { Route as PublicDocumentationAppleShortcutsRouteImport } from './routes/_public/documentation/apple-shortcuts'
 import { Route as PublicDocumentationBrowserExtensionsRouteImport } from './routes/_public/documentation/browser-extensions'
+import { Route as PublicDocumentationCollectionsRouteImport } from './routes/_public/documentation/collections'
 import { Route as PublicDocumentationDesktopAndMobileAppsRouteImport } from './routes/_public/documentation/desktop-and-mobile-apps'
+import { Route as PublicDocumentationLinksRouteImport } from './routes/_public/documentation/links'
+import { Route as PublicDocumentationTagsRouteImport } from './routes/_public/documentation/tags'
 import { Route as PublicAuthResetPasswordIndexRouteImport } from './routes/_public/auth/reset-password/index'
 import { Route as PublicAuthResetPasswordTokenRouteImport } from './routes/_public/auth/reset-password/$token'
 import { Route as PublicAuthSignupIndexRouteImport } from './routes/_public/auth/signup/index'
 import { Route as PublicAuthSignupTokenRouteImport } from './routes/_public/auth/signup/$token'
-import { Route as PublicDocumentationCoreConceptsIndexRouteImport } from './routes/_public/documentation/core-concepts/index'
-import { Route as PublicDocumentationCoreConceptsCollectionsRouteImport } from './routes/_public/documentation/core-concepts/collections'
-import { Route as PublicDocumentationCoreConceptsLinksRouteImport } from './routes/_public/documentation/core-concepts/links'
-import { Route as PublicDocumentationCoreConceptsTagsRouteImport } from './routes/_public/documentation/core-concepts/tags'
-import { Route as PublicDocumentationIntegrationsIndexRouteImport } from './routes/_public/documentation/integrations/index'
-import { Route as PublicDocumentationIntegrationsAppleShortcutsRouteImport } from './routes/_public/documentation/integrations/apple-shortcuts'
 
 const ProtectedRoute = ProtectedRouteImport.update({
   id: '/_protected',
@@ -131,10 +129,22 @@ const PublicDocumentationApiRoute = PublicDocumentationApiRouteImport.update({
   path: '/documentation/api',
   getParentRoute: () => PublicRoute,
 } as any)
+const PublicDocumentationAppleShortcutsRoute =
+  PublicDocumentationAppleShortcutsRouteImport.update({
+    id: '/documentation/apple-shortcuts',
+    path: '/documentation/apple-shortcuts',
+    getParentRoute: () => PublicRoute,
+  } as any)
 const PublicDocumentationBrowserExtensionsRoute =
   PublicDocumentationBrowserExtensionsRouteImport.update({
     id: '/documentation/browser-extensions',
     path: '/documentation/browser-extensions',
+    getParentRoute: () => PublicRoute,
+  } as any)
+const PublicDocumentationCollectionsRoute =
+  PublicDocumentationCollectionsRouteImport.update({
+    id: '/documentation/collections',
+    path: '/documentation/collections',
     getParentRoute: () => PublicRoute,
   } as any)
 const PublicDocumentationDesktopAndMobileAppsRoute =
@@ -143,6 +153,17 @@ const PublicDocumentationDesktopAndMobileAppsRoute =
     path: '/documentation/desktop-and-mobile-apps',
     getParentRoute: () => PublicRoute,
   } as any)
+const PublicDocumentationLinksRoute =
+  PublicDocumentationLinksRouteImport.update({
+    id: '/documentation/links',
+    path: '/documentation/links',
+    getParentRoute: () => PublicRoute,
+  } as any)
+const PublicDocumentationTagsRoute = PublicDocumentationTagsRouteImport.update({
+  id: '/documentation/tags',
+  path: '/documentation/tags',
+  getParentRoute: () => PublicRoute,
+} as any)
 const PublicAuthResetPasswordIndexRoute =
   PublicAuthResetPasswordIndexRouteImport.update({
     id: '/reset-password/',
@@ -165,42 +186,6 @@ const PublicAuthSignupTokenRoute = PublicAuthSignupTokenRouteImport.update({
   path: '/signup/$token',
   getParentRoute: () => PublicAuthRouteRoute,
 } as any)
-const PublicDocumentationCoreConceptsIndexRoute =
-  PublicDocumentationCoreConceptsIndexRouteImport.update({
-    id: '/documentation/core-concepts/',
-    path: '/documentation/core-concepts/',
-    getParentRoute: () => PublicRoute,
-  } as any)
-const PublicDocumentationCoreConceptsCollectionsRoute =
-  PublicDocumentationCoreConceptsCollectionsRouteImport.update({
-    id: '/documentation/core-concepts/collections',
-    path: '/documentation/core-concepts/collections',
-    getParentRoute: () => PublicRoute,
-  } as any)
-const PublicDocumentationCoreConceptsLinksRoute =
-  PublicDocumentationCoreConceptsLinksRouteImport.update({
-    id: '/documentation/core-concepts/links',
-    path: '/documentation/core-concepts/links',
-    getParentRoute: () => PublicRoute,
-  } as any)
-const PublicDocumentationCoreConceptsTagsRoute =
-  PublicDocumentationCoreConceptsTagsRouteImport.update({
-    id: '/documentation/core-concepts/tags',
-    path: '/documentation/core-concepts/tags',
-    getParentRoute: () => PublicRoute,
-  } as any)
-const PublicDocumentationIntegrationsIndexRoute =
-  PublicDocumentationIntegrationsIndexRouteImport.update({
-    id: '/documentation/integrations/',
-    path: '/documentation/integrations/',
-    getParentRoute: () => PublicRoute,
-  } as any)
-const PublicDocumentationIntegrationsAppleShortcutsRoute =
-  PublicDocumentationIntegrationsAppleShortcutsRouteImport.update({
-    id: '/documentation/integrations/apple-shortcuts',
-    path: '/documentation/integrations/apple-shortcuts',
-    getParentRoute: () => PublicRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
@@ -217,20 +202,18 @@ export interface FileRoutesByFullPath {
   '/auth/resend-verification': typeof PublicAuthResendVerificationRoute
   '/auth/signin': typeof PublicAuthSigninRoute
   '/documentation/api': typeof PublicDocumentationApiRoute
+  '/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
   '/documentation/browser-extensions': typeof PublicDocumentationBrowserExtensionsRoute
+  '/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
+  '/documentation/links': typeof PublicDocumentationLinksRoute
+  '/documentation/tags': typeof PublicDocumentationTagsRoute
   '/$username/': typeof PublicUsernameIndexRoute
   '/documentation/': typeof PublicDocumentationIndexRoute
   '/auth/reset-password/$token': typeof PublicAuthResetPasswordTokenRoute
   '/auth/signup/$token': typeof PublicAuthSignupTokenRoute
-  '/documentation/core-concepts/collections': typeof PublicDocumentationCoreConceptsCollectionsRoute
-  '/documentation/core-concepts/links': typeof PublicDocumentationCoreConceptsLinksRoute
-  '/documentation/core-concepts/tags': typeof PublicDocumentationCoreConceptsTagsRoute
-  '/documentation/integrations/apple-shortcuts': typeof PublicDocumentationIntegrationsAppleShortcutsRoute
   '/auth/reset-password/': typeof PublicAuthResetPasswordIndexRoute
   '/auth/signup/': typeof PublicAuthSignupIndexRoute
-  '/documentation/core-concepts/': typeof PublicDocumentationCoreConceptsIndexRoute
-  '/documentation/integrations/': typeof PublicDocumentationIntegrationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
@@ -247,20 +230,18 @@ export interface FileRoutesByTo {
   '/auth/resend-verification': typeof PublicAuthResendVerificationRoute
   '/auth/signin': typeof PublicAuthSigninRoute
   '/documentation/api': typeof PublicDocumentationApiRoute
+  '/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
   '/documentation/browser-extensions': typeof PublicDocumentationBrowserExtensionsRoute
+  '/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
+  '/documentation/links': typeof PublicDocumentationLinksRoute
+  '/documentation/tags': typeof PublicDocumentationTagsRoute
   '/$username': typeof PublicUsernameIndexRoute
   '/documentation': typeof PublicDocumentationIndexRoute
   '/auth/reset-password/$token': typeof PublicAuthResetPasswordTokenRoute
   '/auth/signup/$token': typeof PublicAuthSignupTokenRoute
-  '/documentation/core-concepts/collections': typeof PublicDocumentationCoreConceptsCollectionsRoute
-  '/documentation/core-concepts/links': typeof PublicDocumentationCoreConceptsLinksRoute
-  '/documentation/core-concepts/tags': typeof PublicDocumentationCoreConceptsTagsRoute
-  '/documentation/integrations/apple-shortcuts': typeof PublicDocumentationIntegrationsAppleShortcutsRoute
   '/auth/reset-password': typeof PublicAuthResetPasswordIndexRoute
   '/auth/signup': typeof PublicAuthSignupIndexRoute
-  '/documentation/core-concepts': typeof PublicDocumentationCoreConceptsIndexRoute
-  '/documentation/integrations': typeof PublicDocumentationIntegrationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -280,20 +261,18 @@ export interface FileRoutesById {
   '/_public/auth/resend-verification': typeof PublicAuthResendVerificationRoute
   '/_public/auth/signin': typeof PublicAuthSigninRoute
   '/_public/documentation/api': typeof PublicDocumentationApiRoute
+  '/_public/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
   '/_public/documentation/browser-extensions': typeof PublicDocumentationBrowserExtensionsRoute
+  '/_public/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/_public/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
+  '/_public/documentation/links': typeof PublicDocumentationLinksRoute
+  '/_public/documentation/tags': typeof PublicDocumentationTagsRoute
   '/_public/$username/': typeof PublicUsernameIndexRoute
   '/_public/documentation/': typeof PublicDocumentationIndexRoute
   '/_public/auth/reset-password/$token': typeof PublicAuthResetPasswordTokenRoute
   '/_public/auth/signup/$token': typeof PublicAuthSignupTokenRoute
-  '/_public/documentation/core-concepts/collections': typeof PublicDocumentationCoreConceptsCollectionsRoute
-  '/_public/documentation/core-concepts/links': typeof PublicDocumentationCoreConceptsLinksRoute
-  '/_public/documentation/core-concepts/tags': typeof PublicDocumentationCoreConceptsTagsRoute
-  '/_public/documentation/integrations/apple-shortcuts': typeof PublicDocumentationIntegrationsAppleShortcutsRoute
   '/_public/auth/reset-password/': typeof PublicAuthResetPasswordIndexRoute
   '/_public/auth/signup/': typeof PublicAuthSignupIndexRoute
-  '/_public/documentation/core-concepts/': typeof PublicDocumentationCoreConceptsIndexRoute
-  '/_public/documentation/integrations/': typeof PublicDocumentationIntegrationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -312,20 +291,18 @@ export interface FileRouteTypes {
     | '/auth/resend-verification'
     | '/auth/signin'
     | '/documentation/api'
+    | '/documentation/apple-shortcuts'
     | '/documentation/browser-extensions'
+    | '/documentation/collections'
     | '/documentation/desktop-and-mobile-apps'
+    | '/documentation/links'
+    | '/documentation/tags'
     | '/$username/'
     | '/documentation/'
     | '/auth/reset-password/$token'
     | '/auth/signup/$token'
-    | '/documentation/core-concepts/collections'
-    | '/documentation/core-concepts/links'
-    | '/documentation/core-concepts/tags'
-    | '/documentation/integrations/apple-shortcuts'
     | '/auth/reset-password/'
     | '/auth/signup/'
-    | '/documentation/core-concepts/'
-    | '/documentation/integrations/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -342,20 +319,18 @@ export interface FileRouteTypes {
     | '/auth/resend-verification'
     | '/auth/signin'
     | '/documentation/api'
+    | '/documentation/apple-shortcuts'
     | '/documentation/browser-extensions'
+    | '/documentation/collections'
     | '/documentation/desktop-and-mobile-apps'
+    | '/documentation/links'
+    | '/documentation/tags'
     | '/$username'
     | '/documentation'
     | '/auth/reset-password/$token'
     | '/auth/signup/$token'
-    | '/documentation/core-concepts/collections'
-    | '/documentation/core-concepts/links'
-    | '/documentation/core-concepts/tags'
-    | '/documentation/integrations/apple-shortcuts'
     | '/auth/reset-password'
     | '/auth/signup'
-    | '/documentation/core-concepts'
-    | '/documentation/integrations'
   id:
     | '__root__'
     | '/_protected'
@@ -374,20 +349,18 @@ export interface FileRouteTypes {
     | '/_public/auth/resend-verification'
     | '/_public/auth/signin'
     | '/_public/documentation/api'
+    | '/_public/documentation/apple-shortcuts'
     | '/_public/documentation/browser-extensions'
+    | '/_public/documentation/collections'
     | '/_public/documentation/desktop-and-mobile-apps'
+    | '/_public/documentation/links'
+    | '/_public/documentation/tags'
     | '/_public/$username/'
     | '/_public/documentation/'
     | '/_public/auth/reset-password/$token'
     | '/_public/auth/signup/$token'
-    | '/_public/documentation/core-concepts/collections'
-    | '/_public/documentation/core-concepts/links'
-    | '/_public/documentation/core-concepts/tags'
-    | '/_public/documentation/integrations/apple-shortcuts'
     | '/_public/auth/reset-password/'
     | '/_public/auth/signup/'
-    | '/_public/documentation/core-concepts/'
-    | '/_public/documentation/integrations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -526,6 +499,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicDocumentationApiRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/_public/documentation/apple-shortcuts': {
+      id: '/_public/documentation/apple-shortcuts'
+      path: '/documentation/apple-shortcuts'
+      fullPath: '/documentation/apple-shortcuts'
+      preLoaderRoute: typeof PublicDocumentationAppleShortcutsRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/documentation/browser-extensions': {
       id: '/_public/documentation/browser-extensions'
       path: '/documentation/browser-extensions'
@@ -533,11 +513,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicDocumentationBrowserExtensionsRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/_public/documentation/collections': {
+      id: '/_public/documentation/collections'
+      path: '/documentation/collections'
+      fullPath: '/documentation/collections'
+      preLoaderRoute: typeof PublicDocumentationCollectionsRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/documentation/desktop-and-mobile-apps': {
       id: '/_public/documentation/desktop-and-mobile-apps'
       path: '/documentation/desktop-and-mobile-apps'
       fullPath: '/documentation/desktop-and-mobile-apps'
       preLoaderRoute: typeof PublicDocumentationDesktopAndMobileAppsRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/documentation/links': {
+      id: '/_public/documentation/links'
+      path: '/documentation/links'
+      fullPath: '/documentation/links'
+      preLoaderRoute: typeof PublicDocumentationLinksRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/documentation/tags': {
+      id: '/_public/documentation/tags'
+      path: '/documentation/tags'
+      fullPath: '/documentation/tags'
+      preLoaderRoute: typeof PublicDocumentationTagsRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/auth/reset-password/': {
@@ -567,48 +568,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/signup/$token'
       preLoaderRoute: typeof PublicAuthSignupTokenRouteImport
       parentRoute: typeof PublicAuthRouteRoute
-    }
-    '/_public/documentation/core-concepts/': {
-      id: '/_public/documentation/core-concepts/'
-      path: '/documentation/core-concepts'
-      fullPath: '/documentation/core-concepts/'
-      preLoaderRoute: typeof PublicDocumentationCoreConceptsIndexRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/documentation/core-concepts/collections': {
-      id: '/_public/documentation/core-concepts/collections'
-      path: '/documentation/core-concepts/collections'
-      fullPath: '/documentation/core-concepts/collections'
-      preLoaderRoute: typeof PublicDocumentationCoreConceptsCollectionsRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/documentation/core-concepts/links': {
-      id: '/_public/documentation/core-concepts/links'
-      path: '/documentation/core-concepts/links'
-      fullPath: '/documentation/core-concepts/links'
-      preLoaderRoute: typeof PublicDocumentationCoreConceptsLinksRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/documentation/core-concepts/tags': {
-      id: '/_public/documentation/core-concepts/tags'
-      path: '/documentation/core-concepts/tags'
-      fullPath: '/documentation/core-concepts/tags'
-      preLoaderRoute: typeof PublicDocumentationCoreConceptsTagsRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/documentation/integrations/': {
-      id: '/_public/documentation/integrations/'
-      path: '/documentation/integrations'
-      fullPath: '/documentation/integrations/'
-      preLoaderRoute: typeof PublicDocumentationIntegrationsIndexRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/documentation/integrations/apple-shortcuts': {
-      id: '/_public/documentation/integrations/apple-shortcuts'
-      path: '/documentation/integrations/apple-shortcuts'
-      fullPath: '/documentation/integrations/apple-shortcuts'
-      preLoaderRoute: typeof PublicDocumentationIntegrationsAppleShortcutsRouteImport
-      parentRoute: typeof PublicRoute
     }
   }
 }
@@ -658,16 +617,14 @@ interface PublicRouteChildren {
   PublicIndexRoute: typeof PublicIndexRoute
   PublicUsernameSlugRoute: typeof PublicUsernameSlugRoute
   PublicDocumentationApiRoute: typeof PublicDocumentationApiRoute
+  PublicDocumentationAppleShortcutsRoute: typeof PublicDocumentationAppleShortcutsRoute
   PublicDocumentationBrowserExtensionsRoute: typeof PublicDocumentationBrowserExtensionsRoute
+  PublicDocumentationCollectionsRoute: typeof PublicDocumentationCollectionsRoute
   PublicDocumentationDesktopAndMobileAppsRoute: typeof PublicDocumentationDesktopAndMobileAppsRoute
+  PublicDocumentationLinksRoute: typeof PublicDocumentationLinksRoute
+  PublicDocumentationTagsRoute: typeof PublicDocumentationTagsRoute
   PublicUsernameIndexRoute: typeof PublicUsernameIndexRoute
   PublicDocumentationIndexRoute: typeof PublicDocumentationIndexRoute
-  PublicDocumentationCoreConceptsCollectionsRoute: typeof PublicDocumentationCoreConceptsCollectionsRoute
-  PublicDocumentationCoreConceptsLinksRoute: typeof PublicDocumentationCoreConceptsLinksRoute
-  PublicDocumentationCoreConceptsTagsRoute: typeof PublicDocumentationCoreConceptsTagsRoute
-  PublicDocumentationIntegrationsAppleShortcutsRoute: typeof PublicDocumentationIntegrationsAppleShortcutsRoute
-  PublicDocumentationCoreConceptsIndexRoute: typeof PublicDocumentationCoreConceptsIndexRoute
-  PublicDocumentationIntegrationsIndexRoute: typeof PublicDocumentationIntegrationsIndexRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
@@ -677,24 +634,17 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicIndexRoute: PublicIndexRoute,
   PublicUsernameSlugRoute: PublicUsernameSlugRoute,
   PublicDocumentationApiRoute: PublicDocumentationApiRoute,
+  PublicDocumentationAppleShortcutsRoute:
+    PublicDocumentationAppleShortcutsRoute,
   PublicDocumentationBrowserExtensionsRoute:
     PublicDocumentationBrowserExtensionsRoute,
+  PublicDocumentationCollectionsRoute: PublicDocumentationCollectionsRoute,
   PublicDocumentationDesktopAndMobileAppsRoute:
     PublicDocumentationDesktopAndMobileAppsRoute,
+  PublicDocumentationLinksRoute: PublicDocumentationLinksRoute,
+  PublicDocumentationTagsRoute: PublicDocumentationTagsRoute,
   PublicUsernameIndexRoute: PublicUsernameIndexRoute,
   PublicDocumentationIndexRoute: PublicDocumentationIndexRoute,
-  PublicDocumentationCoreConceptsCollectionsRoute:
-    PublicDocumentationCoreConceptsCollectionsRoute,
-  PublicDocumentationCoreConceptsLinksRoute:
-    PublicDocumentationCoreConceptsLinksRoute,
-  PublicDocumentationCoreConceptsTagsRoute:
-    PublicDocumentationCoreConceptsTagsRoute,
-  PublicDocumentationIntegrationsAppleShortcutsRoute:
-    PublicDocumentationIntegrationsAppleShortcutsRoute,
-  PublicDocumentationCoreConceptsIndexRoute:
-    PublicDocumentationCoreConceptsIndexRoute,
-  PublicDocumentationIntegrationsIndexRoute:
-    PublicDocumentationIntegrationsIndexRoute,
 }
 
 const PublicRouteWithChildren =

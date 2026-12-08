@@ -26,20 +26,13 @@ function App() {
 			<Toc>
 				<ul>
 					<li>
-						<Link to="/documentation/core-concepts">Core concepts</Link>
-						<ul>
-							<li>
-								<Link to="/documentation/core-concepts/links">Links</Link>
-							</li>
-							<li>
-								<Link to="/documentation/core-concepts/collections">
-									Collections
-								</Link>
-							</li>
-							<li>
-								<Link to="/documentation/core-concepts/tags">Tags</Link>
-							</li>
-						</ul>
+						<Link to="/documentation/links">Links</Link>
+					</li>
+					<li>
+						<Link to="/documentation/collections">Collections</Link>
+					</li>
+					<li>
+						<Link to="/documentation/tags">Tags</Link>
 					</li>
 					{/* <li> */}
 					{/* 	<Link to="/documentation/browser-extensions"> */}
@@ -52,14 +45,7 @@ function App() {
 					{/* 	</Link> */}
 					{/* </li> */}
 					<li>
-						<Link to="/documentation/integrations">Integrations</Link>
-						<ul>
-							<li>
-								<Link to="/documentation/integrations/apple-shortcuts">
-									Apple Shortcuts
-								</Link>
-							</li>
-						</ul>
+						<Link to="/documentation/apple-shortcuts">Apple Shortcuts</Link>
 					</li>
 					<li>
 						<Link to="/documentation/api">API</Link>
