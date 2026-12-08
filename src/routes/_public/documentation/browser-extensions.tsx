@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Heading, Page } from "#/components/index.ts";
+import { Heading, Page, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute(
 	"/_public/documentation/browser-extensions",
@@ -19,7 +19,9 @@ function App() {
 	return (
 		<Page.Main>
 			<Heading level={1} text="Browser extensions" />
-			<p>Coming coon. Sorry!</p>
+			<Prose>
+				<p>Coming coon. Sorry!</p>
+			</Prose>
 		</Page.Main>
 	);
 }

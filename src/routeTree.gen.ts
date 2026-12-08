@@ -32,6 +32,7 @@ import { Route as PublicDocumentationBrowserExtensionsRouteImport } from './rout
 import { Route as PublicDocumentationCollectionsRouteImport } from './routes/_public/documentation/collections'
 import { Route as PublicDocumentationDesktopAndMobileAppsRouteImport } from './routes/_public/documentation/desktop-and-mobile-apps'
 import { Route as PublicDocumentationLinksRouteImport } from './routes/_public/documentation/links'
+import { Route as PublicDocumentationRaycastExtensionRouteImport } from './routes/_public/documentation/raycast-extension'
 import { Route as PublicDocumentationTagsRouteImport } from './routes/_public/documentation/tags'
 import { Route as PublicAuthResetPasswordIndexRouteImport } from './routes/_public/auth/reset-password/index'
 import { Route as PublicAuthResetPasswordTokenRouteImport } from './routes/_public/auth/reset-password/$token'
@@ -159,6 +160,12 @@ const PublicDocumentationLinksRoute =
     path: '/documentation/links',
     getParentRoute: () => PublicRoute,
   } as any)
+const PublicDocumentationRaycastExtensionRoute =
+  PublicDocumentationRaycastExtensionRouteImport.update({
+    id: '/documentation/raycast-extension',
+    path: '/documentation/raycast-extension',
+    getParentRoute: () => PublicRoute,
+  } as any)
 const PublicDocumentationTagsRoute = PublicDocumentationTagsRouteImport.update({
   id: '/documentation/tags',
   path: '/documentation/tags',
@@ -207,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
   '/documentation/links': typeof PublicDocumentationLinksRoute
+  '/documentation/raycast-extension': typeof PublicDocumentationRaycastExtensionRoute
   '/documentation/tags': typeof PublicDocumentationTagsRoute
   '/$username/': typeof PublicUsernameIndexRoute
   '/documentation/': typeof PublicDocumentationIndexRoute
@@ -235,6 +243,7 @@ export interface FileRoutesByTo {
   '/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
   '/documentation/links': typeof PublicDocumentationLinksRoute
+  '/documentation/raycast-extension': typeof PublicDocumentationRaycastExtensionRoute
   '/documentation/tags': typeof PublicDocumentationTagsRoute
   '/$username': typeof PublicUsernameIndexRoute
   '/documentation': typeof PublicDocumentationIndexRoute
@@ -266,6 +275,7 @@ export interface FileRoutesById {
   '/_public/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/_public/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
   '/_public/documentation/links': typeof PublicDocumentationLinksRoute
+  '/_public/documentation/raycast-extension': typeof PublicDocumentationRaycastExtensionRoute
   '/_public/documentation/tags': typeof PublicDocumentationTagsRoute
   '/_public/$username/': typeof PublicUsernameIndexRoute
   '/_public/documentation/': typeof PublicDocumentationIndexRoute
@@ -296,6 +306,7 @@ export interface FileRouteTypes {
     | '/documentation/collections'
     | '/documentation/desktop-and-mobile-apps'
     | '/documentation/links'
+    | '/documentation/raycast-extension'
     | '/documentation/tags'
     | '/$username/'
     | '/documentation/'
@@ -324,6 +335,7 @@ export interface FileRouteTypes {
     | '/documentation/collections'
     | '/documentation/desktop-and-mobile-apps'
     | '/documentation/links'
+    | '/documentation/raycast-extension'
     | '/documentation/tags'
     | '/$username'
     | '/documentation'
@@ -354,6 +366,7 @@ export interface FileRouteTypes {
     | '/_public/documentation/collections'
     | '/_public/documentation/desktop-and-mobile-apps'
     | '/_public/documentation/links'
+    | '/_public/documentation/raycast-extension'
     | '/_public/documentation/tags'
     | '/_public/$username/'
     | '/_public/documentation/'
@@ -534,6 +547,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicDocumentationLinksRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/_public/documentation/raycast-extension': {
+      id: '/_public/documentation/raycast-extension'
+      path: '/documentation/raycast-extension'
+      fullPath: '/documentation/raycast-extension'
+      preLoaderRoute: typeof PublicDocumentationRaycastExtensionRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/documentation/tags': {
       id: '/_public/documentation/tags'
       path: '/documentation/tags'
@@ -622,6 +642,7 @@ interface PublicRouteChildren {
   PublicDocumentationCollectionsRoute: typeof PublicDocumentationCollectionsRoute
   PublicDocumentationDesktopAndMobileAppsRoute: typeof PublicDocumentationDesktopAndMobileAppsRoute
   PublicDocumentationLinksRoute: typeof PublicDocumentationLinksRoute
+  PublicDocumentationRaycastExtensionRoute: typeof PublicDocumentationRaycastExtensionRoute
   PublicDocumentationTagsRoute: typeof PublicDocumentationTagsRoute
   PublicUsernameIndexRoute: typeof PublicUsernameIndexRoute
   PublicDocumentationIndexRoute: typeof PublicDocumentationIndexRoute
@@ -642,6 +663,8 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicDocumentationDesktopAndMobileAppsRoute:
     PublicDocumentationDesktopAndMobileAppsRoute,
   PublicDocumentationLinksRoute: PublicDocumentationLinksRoute,
+  PublicDocumentationRaycastExtensionRoute:
+    PublicDocumentationRaycastExtensionRoute,
   PublicDocumentationTagsRoute: PublicDocumentationTagsRoute,
   PublicUsernameIndexRoute: PublicUsernameIndexRoute,
   PublicDocumentationIndexRoute: PublicDocumentationIndexRoute,
