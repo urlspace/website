@@ -279,7 +279,9 @@ function LinkCard({
 				</p>
 			</div>
 
-			{description.trim().length > 0 ? <p>{description}</p> : null}
+			{description.trim().length > 0 ? (
+				<p className={styles.description}>{description}</p>
+			) : null}
 
 			<div className={styles.meta}>
 				<dl>
