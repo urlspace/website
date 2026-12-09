@@ -44,7 +44,7 @@
 
 	& > nav {
 		position: sticky;
-		top: var(--size-header);
+		top: 0.5rlh;
 	}
 }
 
@@ -62,7 +62,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 1rlh;
-	padding: 1rlh;
+	padding: 3rlh 1rlh;
 
 	ul {
 		list-style: none;
