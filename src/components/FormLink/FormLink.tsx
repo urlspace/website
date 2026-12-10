@@ -287,9 +287,8 @@ function FormLink({
 			newTagsCount > 0 &&
 			stats.tagsCount + newTagsCount > stats.tagsLimit
 		) {
-			const remaining = Math.max(stats.tagsLimit - stats.tagsCount, 0);
 			setError(
-				`${newTags.join(", ")} ${newTagsCount === 1 ? "is a new tag" : "are new tags"}, but you can create only ${remaining} more on a free account (${stats.tagsCount}/${stats.tagsLimit}). Use existing tags, delete unused ones, or upgrade your account.`,
+				`Adding ${listFormat.format(newTags.map((name) => `“${name}”`))} would take you over the free account limit of ${stats.tagsLimit} tags. Use existing tags, delete ones you don't need, or upgrade your account.`,
 			);
 			return;
 		}
@@ -590,5 +589,10 @@ function FormLink({
 		</Form>
 	);
 }
+
+const listFormat = new Intl.ListFormat("en-GB", {
+	style: "long",
+	type: "conjunction",
+});
 
 export default FormLink;
