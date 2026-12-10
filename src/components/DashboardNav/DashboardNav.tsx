@@ -50,6 +50,7 @@ function DashboardNav({
 	setForLater,
 	onAddCollection,
 	onAddLink,
+	onAddTag,
 	onClearFiltersAndSearchQuery,
 	setIsShortcutsOpen,
 	setIsThemesOpen,
@@ -73,6 +74,7 @@ function DashboardNav({
 	setForLater: (value: boolean) => void;
 	onAddCollection: () => void;
 	onAddLink: () => void;
+	onAddTag: () => void;
 	onClearFiltersAndSearchQuery: () => void;
 	setIsShortcutsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 	setIsThemesOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -299,9 +301,9 @@ function DashboardNav({
 						</div>
 					</Stack>
 				</DashboardAccordion>
-				{tags.length ? (
-					<DashboardAccordion summary="Tags">
-						<Stack gap={0.5}>
+				<DashboardAccordion summary="Tags">
+					<Stack gap={0.5}>
+						{tags.length ? (
 							<DashboardList ariaLabel="Tags">
 								{tags.map((t, index, arr) => {
 									const isDeleting = deletingTagId === t.id;
@@ -353,18 +355,21 @@ function DashboardNav({
 									);
 								})}
 							</DashboardList>
+						) : null}
 
-							<div>
+						<div>
+							<Button icon={<Icon.Plus />} onClick={onAddTag} text="Add tag" />
+							{tags.length ? (
 								<Button
 									ariaPressed={editModeTags}
 									icon={<Icon.Edit />}
 									text="Edit tags"
 									onClick={() => setEditModeTags((prev) => !prev)}
 								/>
-							</div>
-						</Stack>
-					</DashboardAccordion>
-				) : null}
+							) : null}
+						</div>
+					</Stack>
+				</DashboardAccordion>
 				<DashboardList ariaLabel="Account">
 					<DashboardList.Li>
 						<ButtonLink

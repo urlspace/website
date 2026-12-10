@@ -91,6 +91,9 @@ function App() {
 									<a href="#list-tags">List tags</a>
 								</li>
 								<li>
+									<a href="#create-tag">Create tag</a>
+								</li>
+								<li>
 									<a href="#update-tag">Update tag</a>
 								</li>
 								<li>
@@ -529,8 +532,8 @@ function App() {
 
 				<Heading level={2} text="Tags" id="tags" />
 				<p>
-					Tags are created automatically when you add them to a link, so there's
-					no endpoint to create one.
+					Tags are created automatically when you add them to a link. You can
+					also create one on its own.
 				</p>
 
 				<Heading level={3} text="List tags" id="list-tags" />
@@ -555,6 +558,30 @@ function App() {
       "count": 38
     }
   ]
+}`}</Pre>
+
+				<Heading level={3} text="Create tag" id="create-tag" />
+				<p>Creates a tag. The request body accepts the following fields:</p>
+				<ul>
+					<li>
+						<code>name</code> (required): between 2 and 50 characters. Can
+						contain lowercase letters, digits and single hyphens.
+					</li>
+				</ul>
+				<Pre>{`curl -X POST https://api.url.space/v1/tags \\
+  -H "Authorization: Bearer YOUR_API_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "name": "web-dev"
+  }'`}</Pre>
+				<Pre>{`{
+  "status": "ok",
+  "data": {
+    "id": "019a5c22-0f91-7b02-a2d3-e4f5a6b7c8d9",
+    "name": "web-dev",
+    "createdAt": "2026-06-02T07:55:31.120448Z",
+    "updatedAt": "2026-06-02T07:55:31.120448Z"
+  }
 }`}</Pre>
 
 				<Heading level={3} text="Update tag" id="update-tag" />

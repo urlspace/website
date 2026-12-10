@@ -165,6 +165,7 @@ function PageDashboard() {
 	// new link/collection dialogs
 	const [isAddLinkOpen, setIsAddLinkOpen] = useState(false);
 	const [isAddCollectionOpen, setIsAddCollectionOpen] = useState(false);
+	const [isAddTagOpen, setIsAddTagOpen] = useState(false);
 	const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
 	const [isThemesOpen, setIsThemesOpen] = useState(false);
 
@@ -445,6 +446,11 @@ function PageDashboard() {
 		setIsAddCollectionOpen(true);
 	}
 
+	function openAddTag() {
+		setFormKey((key) => key + 1);
+		setIsAddTagOpen(true);
+	}
+
 	function openEditLink(link: LinkRow) {
 		setFormKey((key) => key + 1);
 		setEditingLink(link);
@@ -611,6 +617,7 @@ function PageDashboard() {
 			setForLater={(on) => setFilter("for-later", on)}
 			onAddCollection={openAddCollection}
 			onAddLink={openAddLink}
+			onAddTag={openAddTag}
 			onClearFiltersAndSearchQuery={clearFiltersAndSearchQuery}
 			setIsShortcutsOpen={setIsShortcutsOpen}
 			setIsThemesOpen={setIsThemesOpen}
@@ -844,6 +851,18 @@ function PageDashboard() {
 						}
 					/>
 				) : null}
+			</Dialog>
+
+			<Dialog
+				open={isAddTagOpen}
+				onClose={() => setIsAddTagOpen(false)}
+				title="Add new tag"
+			>
+				<FormTag
+					key={formKey}
+					tags={tags}
+					onClose={() => setIsAddTagOpen(false)}
+				/>
 			</Dialog>
 
 			<Dialog
