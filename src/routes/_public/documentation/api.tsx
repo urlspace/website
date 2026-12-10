@@ -4,13 +4,23 @@ import { Docs, Heading, Pre, Prose, Toc } from "#/components/index.ts";
 
 export const Route = createFileRoute("/_public/documentation/api")({
 	component: App,
-	head: () => ({
-		meta: [
-			{
-				title: "API | url.space",
-			},
-		],
-	}),
+	head: () => {
+		const title = "API | url.space";
+		const description =
+			"Reference for the url.space API. Manage your links, collections and tags in code to automate your workflow.";
+		const url = "https://url.space/documentation/api";
+
+		return {
+			meta: [
+				{ title },
+				{ name: "description", content: description },
+				{ property: "og:title", content: title },
+				{ property: "og:description", content: description },
+				{ property: "og:url", content: url },
+			],
+			links: [{ rel: "canonical", href: url }],
+		};
+	},
 });
 
 function App() {

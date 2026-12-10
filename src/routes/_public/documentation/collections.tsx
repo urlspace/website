@@ -4,13 +4,23 @@ import { Docs, Heading, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute("/_public/documentation/collections")({
 	component: App,
-	head: () => ({
-		meta: [
-			{
-				title: "Collections | url.space",
-			},
-		],
-	}),
+	head: () => {
+		const title = "Collections | url.space";
+		const description =
+			"Learn how to organise links into collections on url.space and control who can see them: private, public or password protected.";
+		const url = "https://url.space/documentation/collections";
+
+		return {
+			meta: [
+				{ title },
+				{ name: "description", content: description },
+				{ property: "og:title", content: title },
+				{ property: "og:description", content: description },
+				{ property: "og:url", content: url },
+			],
+			links: [{ rel: "canonical", href: url }],
+		};
+	},
 });
 
 function App() {

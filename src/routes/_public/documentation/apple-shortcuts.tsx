@@ -11,13 +11,23 @@ import useTheme from "#/hooks/useTheme.ts";
 
 export const Route = createFileRoute("/_public/documentation/apple-shortcuts")({
 	component: App,
-	head: () => ({
-		meta: [
-			{
-				title: "Apple Shortcuts | url.space",
-			},
-		],
-	}),
+	head: () => {
+		const title = "Apple Shortcuts | url.space";
+		const description =
+			"Save links to url.space from the share sheet on macOS, iPadOS and iOS with Apple Shortcuts.";
+		const url = "https://url.space/documentation/apple-shortcuts";
+
+		return {
+			meta: [
+				{ title },
+				{ name: "description", content: description },
+				{ property: "og:title", content: title },
+				{ property: "og:description", content: description },
+				{ property: "og:url", content: url },
+			],
+			links: [{ rel: "canonical", href: url }],
+		};
+	},
 });
 
 function App() {

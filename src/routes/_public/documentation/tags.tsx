@@ -4,13 +4,23 @@ import { Docs, Heading, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute("/_public/documentation/tags")({
 	component: App,
-	head: () => ({
-		meta: [
-			{
-				title: "Tags | url.space",
-			},
-		],
-	}),
+	head: () => {
+		const title = "Tags | url.space";
+		const description =
+			"Learn how to label links with tags on url.space. Give a link up to 10 tags to find related links across collections.";
+		const url = "https://url.space/documentation/tags";
+
+		return {
+			meta: [
+				{ title },
+				{ name: "description", content: description },
+				{ property: "og:title", content: title },
+				{ property: "og:description", content: description },
+				{ property: "og:url", content: url },
+			],
+			links: [{ rel: "canonical", href: url }],
+		};
+	},
 });
 
 function App() {

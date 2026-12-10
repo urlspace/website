@@ -12,13 +12,23 @@ export const Route = createFileRoute(
 	"/_public/documentation/raycast-extension",
 )({
 	component: App,
-	head: () => ({
-		meta: [
-			{
-				title: "Raycast extension | url.space",
-			},
-		],
-	}),
+	head: () => {
+		const title = "Raycast extension | url.space";
+		const description =
+			"Search, add, edit and open your url.space links without leaving the keyboard, using the url.space Raycast extension.";
+		const url = "https://url.space/documentation/raycast-extension";
+
+		return {
+			meta: [
+				{ title },
+				{ name: "description", content: description },
+				{ property: "og:title", content: title },
+				{ property: "og:description", content: description },
+				{ property: "og:url", content: url },
+			],
+			links: [{ rel: "canonical", href: url }],
+		};
+	},
 });
 
 function App() {

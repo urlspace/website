@@ -6,13 +6,23 @@ export const Route = createFileRoute(
 	"/_public/documentation/browser-extensions",
 )({
 	component: App,
-	head: () => ({
-		meta: [
-			{
-				title: "Browser extensions | url.space",
-			},
-		],
-	}),
+	head: () => {
+		const title = "Browser extensions | url.space";
+		const description =
+			"Browser extensions for saving links to url.space. Coming soon.";
+		const url = "https://url.space/documentation/browser-extensions";
+
+		return {
+			meta: [
+				{ title },
+				{ name: "description", content: description },
+				{ property: "og:title", content: title },
+				{ property: "og:description", content: description },
+				{ property: "og:url", content: url },
+			],
+			links: [{ rel: "canonical", href: url }],
+		};
+	},
 });
 
 function App() {

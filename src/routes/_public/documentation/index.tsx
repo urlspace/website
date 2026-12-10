@@ -4,13 +4,23 @@ import { Docs, Heading, Prose } from "#/components/index.ts";
 
 export const Route = createFileRoute("/_public/documentation/")({
 	component: App,
-	head: () => ({
-		meta: [
-			{
-				title: "Documentation | url.space",
-			},
-		],
-	}),
+	head: () => {
+		const title = "Documentation | url.space";
+		const description =
+			"Documentation for url.space, a bookmarking service for people who love the web. Learn how to save, organise and share your links.";
+		const url = "https://url.space/documentation";
+
+		return {
+			meta: [
+				{ title },
+				{ name: "description", content: description },
+				{ property: "og:title", content: title },
+				{ property: "og:description", content: description },
+				{ property: "og:url", content: url },
+			],
+			links: [{ rel: "canonical", href: url }],
+		};
+	},
 });
 
 function App() {
