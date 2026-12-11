@@ -48,13 +48,28 @@
 	}
 }
 
+.mainContainer {
+	padding-block: 3lh;
+	container-type: inline-size;
+}
+
 .main {
 	max-width: min(100% - 2lh, 700px);
 	margin-inline: auto;
-	padding-block: 3lh;
 	display: flex;
 	flex-direction: column;
 	gap: 1rlh;
+}
+
+.full {
+	justify-self: center;
+	width: 100cqw;
+	background-color: var(--color-bg-fade);
+	box-shadow:
+		inset -1px 0 0 var(--color-border),
+		-1px 0 0 var(--color-border);
+
+	margin-inline: calc(50% - 50cqw);
 }
 
 .nav {

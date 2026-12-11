@@ -76,7 +76,9 @@ function Docs({ children }: { children: React.ReactNode }) {
 					<Nav />
 				</div>
 
-				<main className={styles.main}>{children}</main>
+				<div className={styles.mainContainer}>
+					<main className={styles.main}>{children}</main>
+				</div>
 			</div>
 			<Drawer open={isNavOpen} onClose={() => setIsNavOpen(false)} title="Docs">
 				<Nav onNavigate={() => setIsNavOpen(false)} />
@@ -84,5 +86,11 @@ function Docs({ children }: { children: React.ReactNode }) {
 		</div>
 	);
 }
+
+function Full({ children }: { children: React.ReactNode }) {
+	return <div className={styles.full}>{children}</div>;
+}
+
+Docs.Full = Full;
 
 export default Docs;
