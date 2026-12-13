@@ -16,6 +16,11 @@ type OpaqueRangeInput = HTMLInputElement & {
 	createValueRange?: (start: number, end: number) => AbstractRange;
 };
 
+// Vim-style completion keys (Ctrl+N/P/Y/E) are macOS only: Windows and Linux
+// browsers reserve Ctrl+N and Ctrl+E before the page sees them.
+const isMac =
+	typeof navigator !== "undefined" && /Mac/.test(navigator.userAgent);
+
 function SearchInput({
 	collections,
 	label,
@@ -127,15 +132,24 @@ function SearchInput({
 			}
 			return;
 		}
-		if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+		const vimKey =
+			isMac && e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey
+				? e.key
+				: null;
+		if (
+			e.key === "ArrowDown" ||
+			e.key === "ArrowUp" ||
+			vimKey === "n" ||
+			vimKey === "p"
+		) {
 			e.preventDefault();
 			const count = suggestions.items.length;
-			const step = e.key === "ArrowDown" ? 1 : -1;
+			const step = e.key === "ArrowDown" || vimKey === "n" ? 1 : -1;
 			setHighlighted((activeIndex + step + count) % count);
-		} else if (e.key === "Enter" || e.key === "Tab") {
+		} else if (e.key === "Enter" || e.key === "Tab" || vimKey === "y") {
 			e.preventDefault();
 			commit(suggestions.items[activeIndex]);
-		} else if (e.key === "Escape") {
+		} else if (e.key === "Escape" || vimKey === "e") {
 			e.preventDefault();
 			setIsDismissed(true);
 		}
