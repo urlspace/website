@@ -19,7 +19,7 @@ function PrivacyPolicyPage() {
 			<Prose>
 				<Heading level={1} text="Privacy policy" />
 				<p>
-					<small>Last updated: 1 December 2026.</small>
+					<small>Last updated: 13 December 2026.</small>
 				</p>
 				<p>
 					I'm Pawel Grzybek, the UK-based operator of url.space and controller
@@ -39,6 +39,9 @@ function PrivacyPolicyPage() {
 						</li>
 						<li>
 							<a href="#cookies">Cookies</a>
+						</li>
+						<li>
+							<a href="#browser-extension">Browser extension</a>
 						</li>
 						<li>
 							<a href="#how-long-i-keep-it">How long I keep it</a>
@@ -172,6 +175,14 @@ function PrivacyPolicyPage() {
 					Cloudflare may set security cookies to check for bots. A timestamp in
 					sessionStorage prevents repeated reloads after updates and lasts for
 					the tab session.
+				</p>
+
+				<Heading level={2} text="Browser extension" id="browser-extension" />
+				<p>
+					The browser extension reads the current page's address, title,
+					description and selected text, or your open tabs when you use Save all
+					tabs, and sends them only when you save. Your API token and preferences
+					stay in your browser.
 				</p>
 
 				<Heading level={2} text="How long I keep it" id="how-long-i-keep-it" />
