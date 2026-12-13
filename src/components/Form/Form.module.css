@@ -116,15 +116,6 @@
 	}
 }
 
-/* Despite its name, this pseudo-element also targets the datalist dropdown
-   arrow. Chrome sets its display inline, so ordinary display: none loses.
-   Visibility hides the arrow and disables clicks; absolute positioning removes
-   its layout space. Native suggestions remain available while typing. */
-.input[list]::-webkit-calendar-picker-indicator {
-	visibility: hidden;
-	position: absolute;
-}
-
 .file {
 	--outline-color: var(--color-border-input);
 
@@ -440,15 +431,25 @@
 }
 
 .comboboxItem {
-	padding: 0.25lh 0.5lh;
+	padding-inline: 0.25lh;
 	cursor: pointer;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+	line-height: 1.25rlh;
 
 	&[data-highlighted] {
 		background-color: color-mix(in srgb, var(--color-link) 25%, transparent);
 	}
+}
+
+.tagsInput {
+	anchor-name: --tags-input;
+}
+
+.tagsPopup {
+	position-anchor: --tags-input;
+	max-height: calc(1.25rlh * 3);
 }
 
 ::highlight(search-filter) {
@@ -470,25 +471,5 @@
 
 	&::placeholder {
 		color: color-mix(in srgb, var(--color-fg) 25%, transparent);
-	}
-}
-
-.fieldRow {
-	display: flex;
-	flex-direction: row;
-	gap: 0.5lh;
-	align-items: center;
-
-	input {
-		width: 100%;
-	}
-}
-
-.pillsWrapper {
-	min-height: 0;
-	overflow: clip;
-
-	& > :has(li) {
-		padding-block-start: 0.5lh;
 	}
 }

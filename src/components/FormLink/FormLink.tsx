@@ -36,6 +36,10 @@ type LinkMetadata = {
 
 const typingIntervalMs = 2;
 
+// Mirrors the backend's tag name rule; see FormTag.
+const tagNamePattern = /^(?=.{2,50}$)[a-z0-9]+(-[a-z0-9]+)*$/;
+const maxTags = 10;
+
 // Types `value` into a field one character every `typingIntervalMs` for its first 100
 // characters (wider fields show about that many), then sets the rest at once.
 // Each step only writes while the field still holds the previous step, so a user
@@ -143,8 +147,8 @@ function FormLink({
 		link?.collection?.id ?? collectionId ?? "",
 	);
 	const [newCollectionName, setNewCollectionName] = useState("");
-	const [selectedTags, setSelectedTags] = useState<string[]>(
-		link?.tags.map((t) => t.name) ?? [],
+	const [tagsInput, setTagsInput] = useState(
+		link?.tags.map((t) => t.name).join(" ") ?? "",
 	);
 	const [favourite, setFavourite] = useState(link?.favourite ?? false);
 	const [forLater, setForLater] = useState(link?.forLater ?? false);
@@ -274,6 +278,21 @@ function FormLink({
 			stats.linksCount >= stats.linksLimit
 		) {
 			setError(linkLimitError);
+			return;
+		}
+
+		const selectedTags = [
+			...new Set(tagsInput.toLowerCase().split(/\s+/).filter(Boolean)),
+		];
+		const invalidTags = selectedTags.filter((tag) => !tagNamePattern.test(tag));
+		if (invalidTags.length > 0) {
+			setError(
+				"Separate tags with spaces. Each tag can be 2 to 50 characters: letters, numbers and single hyphens between words.",
+			);
+			return;
+		}
+		if (selectedTags.length > maxTags) {
+			setError(`You can add up to ${maxTags} tags.`);
 			return;
 		}
 
@@ -561,12 +580,12 @@ function FormLink({
 				/>
 			) : null}
 			<Form.TagsInput
-				label="Tags"
+				label="Tags (space-separated)"
 				name="tags"
-				placeholder="design"
-				value={selectedTags}
-				onChange={setSelectedTags}
+				onChange={setTagsInput}
 				options={tags.map((tag) => tag.name)}
+				placeholder="design typography"
+				value={tagsInput}
 			/>
 			<Form.Row>
 				<Form.Checkbox

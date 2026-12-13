@@ -48,7 +48,6 @@ import MenuElsewhere from "./MenuElsewhere/MenuElsewhere.tsx";
 import MenuTheme from "./MenuTheme/MenuTheme.tsx";
 import Page from "./Page/Page.tsx";
 import Pagination from "./Pagination/Pagination.tsx";
-import Pills from "./Pills/Pills.tsx";
 import PixelGame from "./PixelGame/PixelGame.tsx";
 import Pre from "./Pre/Pre.tsx";
 import Pricing from "./Pricing/Pricing.tsx";
@@ -109,7 +108,6 @@ export {
 	Manual,
 	Page,
 	Pagination,
-	Pills,
 	PixelGame,
 	Pre,
 	Pricing,
