@@ -20,7 +20,7 @@ const sections = [
 		title: "Integrations",
 		links: [
 			{ to: "/documentation/apple-shortcuts", text: "Apple Shortcuts" },
-			{ to: "/documentation/browser-extensions", text: "Browser extensions" },
+			// { to: "/documentation/browser-extensions", text: "Browser extensions" },
 			{ to: "/documentation/raycast-extension", text: "Raycast extension" },
 		],
 	},
