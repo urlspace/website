@@ -181,8 +181,8 @@ function PrivacyPolicyPage() {
 				<p>
 					The browser extension reads the current page's address, title,
 					description and selected text, or your open tabs when you use Save all
-					tabs, and sends them only when you save. Your API token and preferences
-					stay in your browser.
+					tabs, and sends them only when you save. Your API token and
+					preferences stay in your browser.
 				</p>
 
 				<Heading level={2} text="How long I keep it" id="how-long-i-keep-it" />

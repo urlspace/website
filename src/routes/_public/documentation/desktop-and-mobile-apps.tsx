@@ -29,7 +29,7 @@ function App() {
 		<Docs>
 			<Heading level={1} text="Desktop and mobile apps" />
 			<Prose>
-				<p>Coming coon. Sorry!</p>
+				<p>Coming soon. Sorry!</p>
 			</Prose>
 		</Docs>
 	);
