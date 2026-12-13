@@ -148,6 +148,9 @@ function FormTag({
 				minLength={2}
 				maxLength={50}
 				pattern={tagNamePattern}
+				autoCapitalize="none"
+				autoCorrect="off"
+				spellCheck={false}
 				description="Lowercase letters, numbers and hyphens only. 2 to 50 characters."
 			/>
 			<Form.Submit
