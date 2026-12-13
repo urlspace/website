@@ -83,6 +83,7 @@ function FormUsername({
 				hidden
 			/>
 			<Form.Input
+				autoFocus
 				autoCapitalize="none"
 				autoComplete="nickname"
 				autoCorrect="off"

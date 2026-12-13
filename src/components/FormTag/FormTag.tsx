@@ -138,6 +138,7 @@ function FormTag({
 	return (
 		<Form onSubmit={handleSubmit}>
 			<Form.Input
+				autoFocus
 				label="Tag name"
 				name="tag-name"
 				onChange={setName}

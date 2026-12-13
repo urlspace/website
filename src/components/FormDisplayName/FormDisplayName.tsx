@@ -67,6 +67,7 @@ function FormDisplayName({
 	return (
 		<Form onSubmit={handleSubmit}>
 			<Form.Input
+				autoFocus
 				autoComplete="nickname"
 				label="Display name"
 				name="display-name"

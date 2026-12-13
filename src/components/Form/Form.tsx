@@ -61,6 +61,7 @@ function Input({
 	autoComplete,
 	autoCapitalize,
 	autoCorrect,
+	autoFocus,
 	description,
 	disabled,
 	enterKeyHint,
@@ -84,6 +85,7 @@ function Input({
 	autoComplete?: string;
 	autoCapitalize?: string;
 	autoCorrect?: "on" | "off";
+	autoFocus?: boolean;
 	description?: ReactNode;
 	disabled?: boolean;
 	enterKeyHint?: React.InputHTMLAttributes<HTMLInputElement>["enterKeyHint"];
@@ -143,6 +145,15 @@ function Input({
 				onPaste={onPaste}
 				pattern={pattern}
 				placeholder={placeholder}
+				// React's autoFocus only calls focus() on mount, which does nothing
+				// inside a closed dialog. The attribute lets showModal() focus it.
+				ref={
+					autoFocus
+						? (el) => {
+								el?.setAttribute("autofocus", "");
+							}
+						: undefined
+				}
 				required={required}
 				spellCheck={spellCheck}
 				type={type}

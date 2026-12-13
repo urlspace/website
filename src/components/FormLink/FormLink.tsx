@@ -486,6 +486,7 @@ function FormLink({
 				{isFetching ? "Fetching title and description…" : previewStatus}
 			</output>
 			<Form.Input
+				autoFocus
 				label="URL"
 				name="url"
 				onBlur={() => {

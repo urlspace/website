@@ -82,6 +82,7 @@ function FormToken({ email }: { email: string }) {
 				hidden
 			/>
 			<Form.Input
+				autoFocus
 				autoComplete="off"
 				description="A label to help you recognise this token later."
 				label="Description"

@@ -162,6 +162,7 @@ function FormEmail({
 				until you enter it below.
 			</p>
 			<Form.Input
+				autoFocus
 				autoComplete="email"
 				label="New email"
 				maxLength={254}

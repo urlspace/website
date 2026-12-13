@@ -86,6 +86,7 @@ function FormPassword({
 				one. You'll need to sign in again with your new password.
 			</p>
 			<Form.Input
+				autoFocus
 				autoComplete="current-password"
 				description="Enter your current password to confirm this change."
 				label="Current password"

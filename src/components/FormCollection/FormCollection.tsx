@@ -281,6 +281,7 @@ function FormCollection({
 	return (
 		<Form onSubmit={handleSubmit}>
 			<Form.Input
+				autoFocus
 				label="Collection name"
 				name="collection-name"
 				onChange={(value) => {

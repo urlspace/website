@@ -484,6 +484,7 @@ function PublicCollectionView({
 			>
 				<Form key={cloneFormKey} onSubmit={handleClone}>
 					<Form.Input
+						autoFocus
 						enterKeyHint="done"
 						label="Collection name"
 						name="collection-name"
