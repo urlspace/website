@@ -56,6 +56,20 @@ function TagsInput({
 		? Math.min(highlighted, suggestions.items.length - 1)
 		: 0;
 
+	// Debounced so typing doesn't queue an announcement per keystroke.
+	const count = suggestions?.items.length ?? 0;
+	const [announcement, setAnnouncement] = useState("");
+	useEffect(() => {
+		const timeout = setTimeout(() => {
+			setAnnouncement(
+				count === 0
+					? ""
+					: `${count} ${count === 1 ? "suggestion" : "suggestions"} available.`,
+			);
+		}, 500);
+		return () => clearTimeout(timeout);
+	}, [count]);
+
 	useEffect(() => {
 		popupRef.current?.togglePopover(isOpen);
 	}, [isOpen]);
@@ -158,6 +172,7 @@ function TagsInput({
 					</li>
 				))}
 			</ul>
+			<output className="visually-hidden">{announcement}</output>
 		</div>
 	);
 }
