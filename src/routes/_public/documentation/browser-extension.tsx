@@ -45,7 +45,12 @@ function App() {
 					text="Download Chrome extension"
 				/>
 
-				<p>Microsoft Edge, Firefox and Safari extensions are coming soon.</p>
+				<ButtonBiggieLink
+					to="https://microsoftedge.microsoft.com/addons/detail/urlspace/jojejinnijhhhggnndbehloklpojihmk"
+					text="Download Edge extension"
+				/>
+
+				<p>Firefox and Safari extensions are coming soon.</p>
 			</Prose>
 		</Docs>
 	);
