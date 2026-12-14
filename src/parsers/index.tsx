@@ -5,7 +5,7 @@ import type { Parser } from "./types.ts";
 type Source = {
 	id: string;
 	label: string;
-	kind: "browser" | "service";
+	kind: "browser" | "service" | "urlspace";
 	steps: Array<ReactNode>;
 	address?: string;
 	load: () => Promise<{ default: Parser }>;
@@ -13,6 +13,7 @@ type Source = {
 
 const chromium = () => import("./chromium.ts");
 const firefox = () => import("./firefox.ts");
+const linkding = () => import("./linkding.ts");
 const pinboard = () => import("./pinboard.ts");
 const raindrop = () => import("./raindrop.ts");
 const safari = () => import("./safari.ts");
@@ -187,9 +188,23 @@ export const sources: Array<Source> = [
 		load: raindrop,
 	},
 	{
+		id: "linkding",
+		label: "linkding",
+		kind: "service",
+		steps: [
+			<>
+				Scroll down to the <b>Export</b> section under the General settings.
+			</>,
+			<>
+				Click the <b>Download (.html)</b> button to save the HTML file.
+			</>,
+		],
+		load: linkding,
+	},
+	{
 		id: "urlspace",
 		label: "url.space",
-		kind: "service",
+		kind: "urlspace",
 		steps: [
 			<>
 				Open the{" "}

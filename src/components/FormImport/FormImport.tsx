@@ -153,6 +153,10 @@ function FormImport() {
 					...sources
 						.filter((source) => source.kind === "service")
 						.map((source) => ({ name: source.label, value: source.id })),
+					"hr",
+					...sources
+						.filter((source) => source.kind === "urlspace")
+						.map((source) => ({ name: source.label, value: source.id })),
 				]}
 				placeholder="Choose a source"
 				required
