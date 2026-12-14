@@ -28,7 +28,7 @@ import { Route as PublicAuthSigninRouteImport } from './routes/_public/auth/sign
 import { Route as PublicDocumentationIndexRouteImport } from './routes/_public/documentation/index'
 import { Route as PublicDocumentationApiRouteImport } from './routes/_public/documentation/api'
 import { Route as PublicDocumentationAppleShortcutsRouteImport } from './routes/_public/documentation/apple-shortcuts'
-import { Route as PublicDocumentationBrowserExtensionsRouteImport } from './routes/_public/documentation/browser-extensions'
+import { Route as PublicDocumentationBrowserExtensionRouteImport } from './routes/_public/documentation/browser-extension'
 import { Route as PublicDocumentationCollectionsRouteImport } from './routes/_public/documentation/collections'
 import { Route as PublicDocumentationDesktopAndMobileAppsRouteImport } from './routes/_public/documentation/desktop-and-mobile-apps'
 import { Route as PublicDocumentationLinksRouteImport } from './routes/_public/documentation/links'
@@ -136,10 +136,10 @@ const PublicDocumentationAppleShortcutsRoute =
     path: '/documentation/apple-shortcuts',
     getParentRoute: () => PublicRoute,
   } as any)
-const PublicDocumentationBrowserExtensionsRoute =
-  PublicDocumentationBrowserExtensionsRouteImport.update({
-    id: '/documentation/browser-extensions',
-    path: '/documentation/browser-extensions',
+const PublicDocumentationBrowserExtensionRoute =
+  PublicDocumentationBrowserExtensionRouteImport.update({
+    id: '/documentation/browser-extension',
+    path: '/documentation/browser-extension',
     getParentRoute: () => PublicRoute,
   } as any)
 const PublicDocumentationCollectionsRoute =
@@ -210,7 +210,7 @@ export interface FileRoutesByFullPath {
   '/auth/signin': typeof PublicAuthSigninRoute
   '/documentation/api': typeof PublicDocumentationApiRoute
   '/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
-  '/documentation/browser-extensions': typeof PublicDocumentationBrowserExtensionsRoute
+  '/documentation/browser-extension': typeof PublicDocumentationBrowserExtensionRoute
   '/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
   '/documentation/links': typeof PublicDocumentationLinksRoute
@@ -239,7 +239,7 @@ export interface FileRoutesByTo {
   '/auth/signin': typeof PublicAuthSigninRoute
   '/documentation/api': typeof PublicDocumentationApiRoute
   '/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
-  '/documentation/browser-extensions': typeof PublicDocumentationBrowserExtensionsRoute
+  '/documentation/browser-extension': typeof PublicDocumentationBrowserExtensionRoute
   '/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
   '/documentation/links': typeof PublicDocumentationLinksRoute
@@ -271,7 +271,7 @@ export interface FileRoutesById {
   '/_public/auth/signin': typeof PublicAuthSigninRoute
   '/_public/documentation/api': typeof PublicDocumentationApiRoute
   '/_public/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
-  '/_public/documentation/browser-extensions': typeof PublicDocumentationBrowserExtensionsRoute
+  '/_public/documentation/browser-extension': typeof PublicDocumentationBrowserExtensionRoute
   '/_public/documentation/collections': typeof PublicDocumentationCollectionsRoute
   '/_public/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
   '/_public/documentation/links': typeof PublicDocumentationLinksRoute
@@ -302,7 +302,7 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/documentation/api'
     | '/documentation/apple-shortcuts'
-    | '/documentation/browser-extensions'
+    | '/documentation/browser-extension'
     | '/documentation/collections'
     | '/documentation/desktop-and-mobile-apps'
     | '/documentation/links'
@@ -331,7 +331,7 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/documentation/api'
     | '/documentation/apple-shortcuts'
-    | '/documentation/browser-extensions'
+    | '/documentation/browser-extension'
     | '/documentation/collections'
     | '/documentation/desktop-and-mobile-apps'
     | '/documentation/links'
@@ -362,7 +362,7 @@ export interface FileRouteTypes {
     | '/_public/auth/signin'
     | '/_public/documentation/api'
     | '/_public/documentation/apple-shortcuts'
-    | '/_public/documentation/browser-extensions'
+    | '/_public/documentation/browser-extension'
     | '/_public/documentation/collections'
     | '/_public/documentation/desktop-and-mobile-apps'
     | '/_public/documentation/links'
@@ -519,11 +519,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicDocumentationAppleShortcutsRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/_public/documentation/browser-extensions': {
-      id: '/_public/documentation/browser-extensions'
-      path: '/documentation/browser-extensions'
-      fullPath: '/documentation/browser-extensions'
-      preLoaderRoute: typeof PublicDocumentationBrowserExtensionsRouteImport
+    '/_public/documentation/browser-extension': {
+      id: '/_public/documentation/browser-extension'
+      path: '/documentation/browser-extension'
+      fullPath: '/documentation/browser-extension'
+      preLoaderRoute: typeof PublicDocumentationBrowserExtensionRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/documentation/collections': {
@@ -638,7 +638,7 @@ interface PublicRouteChildren {
   PublicUsernameSlugRoute: typeof PublicUsernameSlugRoute
   PublicDocumentationApiRoute: typeof PublicDocumentationApiRoute
   PublicDocumentationAppleShortcutsRoute: typeof PublicDocumentationAppleShortcutsRoute
-  PublicDocumentationBrowserExtensionsRoute: typeof PublicDocumentationBrowserExtensionsRoute
+  PublicDocumentationBrowserExtensionRoute: typeof PublicDocumentationBrowserExtensionRoute
   PublicDocumentationCollectionsRoute: typeof PublicDocumentationCollectionsRoute
   PublicDocumentationDesktopAndMobileAppsRoute: typeof PublicDocumentationDesktopAndMobileAppsRoute
   PublicDocumentationLinksRoute: typeof PublicDocumentationLinksRoute
@@ -657,8 +657,8 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicDocumentationApiRoute: PublicDocumentationApiRoute,
   PublicDocumentationAppleShortcutsRoute:
     PublicDocumentationAppleShortcutsRoute,
-  PublicDocumentationBrowserExtensionsRoute:
-    PublicDocumentationBrowserExtensionsRoute,
+  PublicDocumentationBrowserExtensionRoute:
+    PublicDocumentationBrowserExtensionRoute,
   PublicDocumentationCollectionsRoute: PublicDocumentationCollectionsRoute,
   PublicDocumentationDesktopAndMobileAppsRoute:
     PublicDocumentationDesktopAndMobileAppsRoute,
