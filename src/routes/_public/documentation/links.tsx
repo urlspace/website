@@ -28,14 +28,20 @@ function App() {
 		<Docs>
 			<Heading level={1} text="Links" />
 			<Prose>
+				<p>It is all about links. The free plan allows up to 1000 links.</p>
 				<p>
-					It is all about links. A link requires a valid title and URL. A
-					description is optional, but it helps you remember why you saved the
-					link, especially when you browse links you added years ago. Mark the
-					ones closest to your heart as "Favourite" and the ones you saved to
-					come back to as "For later". These are the two simple link properties.
-					The more advanced ways to organise links, collections and tags, are
-					covered on their own pages. The free plan allows up to 1000 links.
+					A link needs a URL and a title. The title must be 3 to 255 characters.
+					A description is optional and can be up to 512 characters. A link can
+					belong to one collection and have up to 10 tags.
+				</p>
+				<p>
+					To find a link, search for any part of its title or URL. For example,{" "}
+					<code>wax</code> lists all links with "wax" in the title or URL. You
+					can also manage your links through the{" "}
+					<Link to="/documentation/api" hash="links">
+						API
+					</Link>
+					.
 				</p>
 				<Toc>
 					<ul>
@@ -47,6 +53,11 @@ function App() {
 						</li>
 						<li>
 							<a href="#for-later">For later</a>
+						</li>
+						<li>
+							<a href="#importing-and-exporting">
+								Importing and exporting your links
+							</a>
 						</li>
 						<li>
 							<a href="#advanced-search-queries">Advanced search queries</a>
@@ -84,6 +95,22 @@ function App() {
 					<kbd>l</kbd> while a link is focused. To list these links, click "For
 					later" in the filters sidebar, press <kbd>g</kbd> <kbd>l</kbd> ("go to
 					for later") or search for <code>is:for-later</code>.
+				</p>
+				<Heading
+					level={2}
+					text="Importing and exporting your links"
+					id="importing-and-exporting"
+				/>
+				<p>
+					You can import links on the <Link to="/tools">Tools page</Link>.
+					Imports are supported from Chrome, Edge, Brave, Opera, Vivaldi,
+					Firefox and Safari, and from Pinboard, Raindrop.io and linkding. You
+					can also move links from another url.space account. Step-by-step
+					instructions appear when you choose a source.
+				</p>
+				<p>
+					The same page lets you export all your links to an HTML bookmarks
+					file, which most browsers and bookmarking services can import.
 				</p>
 				<Heading
 					level={2}
