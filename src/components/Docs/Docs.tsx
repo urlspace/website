@@ -17,10 +17,11 @@ const sections = [
 		],
 	},
 	{
-		title: "Integrations",
+		title: "Apps and integrations",
 		links: [
-			{ to: "/documentation/apple-shortcuts", text: "Apple Shortcuts" },
+			{ to: "/documentation/desktop-and-mobile-app", text: "Desktop and mobile app" },
 			{ to: "/documentation/browser-extension", text: "Browser extension" },
+			{ to: "/documentation/apple-shortcuts", text: "Apple Shortcuts" },
 			{ to: "/documentation/raycast-extension", text: "Raycast extension" },
 		],
 	},

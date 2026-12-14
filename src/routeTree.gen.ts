@@ -30,7 +30,7 @@ import { Route as PublicDocumentationApiRouteImport } from './routes/_public/doc
 import { Route as PublicDocumentationAppleShortcutsRouteImport } from './routes/_public/documentation/apple-shortcuts'
 import { Route as PublicDocumentationBrowserExtensionRouteImport } from './routes/_public/documentation/browser-extension'
 import { Route as PublicDocumentationCollectionsRouteImport } from './routes/_public/documentation/collections'
-import { Route as PublicDocumentationDesktopAndMobileAppsRouteImport } from './routes/_public/documentation/desktop-and-mobile-apps'
+import { Route as PublicDocumentationDesktopAndMobileAppRouteImport } from './routes/_public/documentation/desktop-and-mobile-app'
 import { Route as PublicDocumentationLinksRouteImport } from './routes/_public/documentation/links'
 import { Route as PublicDocumentationRaycastExtensionRouteImport } from './routes/_public/documentation/raycast-extension'
 import { Route as PublicDocumentationTagsRouteImport } from './routes/_public/documentation/tags'
@@ -148,10 +148,10 @@ const PublicDocumentationCollectionsRoute =
     path: '/documentation/collections',
     getParentRoute: () => PublicRoute,
   } as any)
-const PublicDocumentationDesktopAndMobileAppsRoute =
-  PublicDocumentationDesktopAndMobileAppsRouteImport.update({
-    id: '/documentation/desktop-and-mobile-apps',
-    path: '/documentation/desktop-and-mobile-apps',
+const PublicDocumentationDesktopAndMobileAppRoute =
+  PublicDocumentationDesktopAndMobileAppRouteImport.update({
+    id: '/documentation/desktop-and-mobile-app',
+    path: '/documentation/desktop-and-mobile-app',
     getParentRoute: () => PublicRoute,
   } as any)
 const PublicDocumentationLinksRoute =
@@ -212,7 +212,7 @@ export interface FileRoutesByFullPath {
   '/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
   '/documentation/browser-extension': typeof PublicDocumentationBrowserExtensionRoute
   '/documentation/collections': typeof PublicDocumentationCollectionsRoute
-  '/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
+  '/documentation/desktop-and-mobile-app': typeof PublicDocumentationDesktopAndMobileAppRoute
   '/documentation/links': typeof PublicDocumentationLinksRoute
   '/documentation/raycast-extension': typeof PublicDocumentationRaycastExtensionRoute
   '/documentation/tags': typeof PublicDocumentationTagsRoute
@@ -241,7 +241,7 @@ export interface FileRoutesByTo {
   '/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
   '/documentation/browser-extension': typeof PublicDocumentationBrowserExtensionRoute
   '/documentation/collections': typeof PublicDocumentationCollectionsRoute
-  '/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
+  '/documentation/desktop-and-mobile-app': typeof PublicDocumentationDesktopAndMobileAppRoute
   '/documentation/links': typeof PublicDocumentationLinksRoute
   '/documentation/raycast-extension': typeof PublicDocumentationRaycastExtensionRoute
   '/documentation/tags': typeof PublicDocumentationTagsRoute
@@ -273,7 +273,7 @@ export interface FileRoutesById {
   '/_public/documentation/apple-shortcuts': typeof PublicDocumentationAppleShortcutsRoute
   '/_public/documentation/browser-extension': typeof PublicDocumentationBrowserExtensionRoute
   '/_public/documentation/collections': typeof PublicDocumentationCollectionsRoute
-  '/_public/documentation/desktop-and-mobile-apps': typeof PublicDocumentationDesktopAndMobileAppsRoute
+  '/_public/documentation/desktop-and-mobile-app': typeof PublicDocumentationDesktopAndMobileAppRoute
   '/_public/documentation/links': typeof PublicDocumentationLinksRoute
   '/_public/documentation/raycast-extension': typeof PublicDocumentationRaycastExtensionRoute
   '/_public/documentation/tags': typeof PublicDocumentationTagsRoute
@@ -304,7 +304,7 @@ export interface FileRouteTypes {
     | '/documentation/apple-shortcuts'
     | '/documentation/browser-extension'
     | '/documentation/collections'
-    | '/documentation/desktop-and-mobile-apps'
+    | '/documentation/desktop-and-mobile-app'
     | '/documentation/links'
     | '/documentation/raycast-extension'
     | '/documentation/tags'
@@ -333,7 +333,7 @@ export interface FileRouteTypes {
     | '/documentation/apple-shortcuts'
     | '/documentation/browser-extension'
     | '/documentation/collections'
-    | '/documentation/desktop-and-mobile-apps'
+    | '/documentation/desktop-and-mobile-app'
     | '/documentation/links'
     | '/documentation/raycast-extension'
     | '/documentation/tags'
@@ -364,7 +364,7 @@ export interface FileRouteTypes {
     | '/_public/documentation/apple-shortcuts'
     | '/_public/documentation/browser-extension'
     | '/_public/documentation/collections'
-    | '/_public/documentation/desktop-and-mobile-apps'
+    | '/_public/documentation/desktop-and-mobile-app'
     | '/_public/documentation/links'
     | '/_public/documentation/raycast-extension'
     | '/_public/documentation/tags'
@@ -533,11 +533,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicDocumentationCollectionsRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/_public/documentation/desktop-and-mobile-apps': {
-      id: '/_public/documentation/desktop-and-mobile-apps'
-      path: '/documentation/desktop-and-mobile-apps'
-      fullPath: '/documentation/desktop-and-mobile-apps'
-      preLoaderRoute: typeof PublicDocumentationDesktopAndMobileAppsRouteImport
+    '/_public/documentation/desktop-and-mobile-app': {
+      id: '/_public/documentation/desktop-and-mobile-app'
+      path: '/documentation/desktop-and-mobile-app'
+      fullPath: '/documentation/desktop-and-mobile-app'
+      preLoaderRoute: typeof PublicDocumentationDesktopAndMobileAppRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/documentation/links': {
@@ -640,7 +640,7 @@ interface PublicRouteChildren {
   PublicDocumentationAppleShortcutsRoute: typeof PublicDocumentationAppleShortcutsRoute
   PublicDocumentationBrowserExtensionRoute: typeof PublicDocumentationBrowserExtensionRoute
   PublicDocumentationCollectionsRoute: typeof PublicDocumentationCollectionsRoute
-  PublicDocumentationDesktopAndMobileAppsRoute: typeof PublicDocumentationDesktopAndMobileAppsRoute
+  PublicDocumentationDesktopAndMobileAppRoute: typeof PublicDocumentationDesktopAndMobileAppRoute
   PublicDocumentationLinksRoute: typeof PublicDocumentationLinksRoute
   PublicDocumentationRaycastExtensionRoute: typeof PublicDocumentationRaycastExtensionRoute
   PublicDocumentationTagsRoute: typeof PublicDocumentationTagsRoute
@@ -660,8 +660,8 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicDocumentationBrowserExtensionRoute:
     PublicDocumentationBrowserExtensionRoute,
   PublicDocumentationCollectionsRoute: PublicDocumentationCollectionsRoute,
-  PublicDocumentationDesktopAndMobileAppsRoute:
-    PublicDocumentationDesktopAndMobileAppsRoute,
+  PublicDocumentationDesktopAndMobileAppRoute:
+    PublicDocumentationDesktopAndMobileAppRoute,
   PublicDocumentationLinksRoute: PublicDocumentationLinksRoute,
   PublicDocumentationRaycastExtensionRoute:
     PublicDocumentationRaycastExtensionRoute,
