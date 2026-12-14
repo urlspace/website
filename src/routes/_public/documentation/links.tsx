@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Docs, Heading, Prose, Toc } from "#/components/index.ts";
 
@@ -61,10 +61,12 @@ function App() {
 				<hr />
 				<Heading level={2} text="Adding a link" id="adding-a-link" />
 				<p>
-					There are plenty of ways of adding a new link to your space. Hit the
-					"Add link" button on the top of the dashboard or on the filters
-					sidebar or hit <kbd>n</kbd> on your keyboard for the new link dialog
-					to pop up.
+					There are plenty of ways to add a new link to your space. Click the
+					"Add link" button at the top of the dashboard or in the filters
+					sidebar, or press <kbd>n</kbd> on your keyboard to open the new link
+					dialog. The{" "}
+					<Link to="/documentation/browser-extension">browser extension</Link>{" "}
+					is another quick and convenient way to add a link to your account.
 				</p>
 				<Heading level={2} text="Favourites" id="favourites" />
 				<p>
