@@ -24,6 +24,12 @@ function MenuElsewhere() {
 						<span className="visually-hidden">Bluesky</span>
 					</a>
 				</li>
+				<li className={styles.item}>
+					<a href="https://www.linkedin.com/company/urlspace/">
+						<Icon.LinkedIn />
+						<span className="visually-hidden">LinkedIn</span>
+					</a>
+				</li>
 			</ul>
 		</div>
 	);
