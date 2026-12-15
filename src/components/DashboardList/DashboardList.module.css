@@ -7,6 +7,13 @@
 	gap: 0.25lh;
 	justify-content: space-between;
 	transition: opacity var(--transition-duration) ease;
+
+	&:has(menu:hover) {
+		background-color: var(--color-bg-fade);
+		box-shadow:
+			calc(1rlh - 1px) 0 0 var(--color-bg-fade),
+			-1rlh 0 0 0 var(--color-bg-fade);
+	}
 }
 
 .hideOnTouchDevice {
