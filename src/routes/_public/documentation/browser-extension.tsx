@@ -50,7 +50,12 @@ function App() {
 					text="Download Edge extension"
 				/>
 
-				<p>Firefox and Safari extensions are coming soon.</p>
+				<ButtonBiggieLink
+					to="https://addons.mozilla.org/en-GB/firefox/addon/urlspace/"
+					text="Download Firefox extension"
+				/>
+
+				<p>Safari extension is coming soon.</p>
 			</Prose>
 		</Docs>
 	);
