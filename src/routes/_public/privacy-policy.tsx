@@ -19,7 +19,7 @@ function PrivacyPolicyPage() {
 			<Prose>
 				<Heading level={1} text="Privacy policy" />
 				<p>
-					<small>Last updated: 13 December 2026.</small>
+					<small>Last updated: 18 December 2026.</small>
 				</p>
 				<p>
 					I'm Pawel Grzybek, the UK-based operator of url.space and controller
@@ -192,7 +192,11 @@ function PrivacyPolicyPage() {
 						ever remove long-unused accounts, I'll email you months before.
 					</li>
 					<li>
-						<b>Unconfirmed sign-ups:</b> 7 days.
+						<b>Unconfirmed sign-ups:</b> deleted 7 days after the confirmation
+						link expires.
+					</li>
+					<li>
+						<b>Sign-ins:</b> deleted once they expire.
 					</li>
 					<li>
 						<b>Confirmation and password reset links:</b> they stop working
