@@ -62,7 +62,7 @@ export const Route = createRootRouteWithContext<{
 			},
 			{
 				name: "viewport",
-				content: "width=device-width",
+				content: "width=device-width, viewport-fit=cover",
 			},
 			{
 				name: "author",
