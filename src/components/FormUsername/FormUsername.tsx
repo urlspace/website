@@ -82,6 +82,11 @@ function FormUsername({
 				readOnly
 				hidden
 			/>
+			<p>
+				Your username is part of the address of your public profile and public
+				collections. Public collections are an Unlimited feature, so on the Free
+				plan your username isn't shown anywhere.
+			</p>
 			<Form.Input
 				autoFocus
 				autoCapitalize="none"

@@ -66,6 +66,11 @@ function FormDisplayName({
 
 	return (
 		<Form onSubmit={handleSubmit}>
+			<p>
+				Your display name appears under the title of your public collections and
+				on your public profile page. Public collections are an Unlimited
+				feature, so on the Free plan your display name isn't shown anywhere.
+			</p>
 			<Form.Input
 				autoFocus
 				autoComplete="nickname"
