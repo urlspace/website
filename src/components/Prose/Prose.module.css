@@ -4,8 +4,17 @@
 	gap: 1rlh;
 
 	/* :where() keeps this weaker than component styles, such as Toc's */
-	& :where(ul) {
+	& :where(ol, ul) {
 		padding-inline-start: 1rlh;
+	}
+
+	& :where(img, video) {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+	}
+
+	& :where(video) {
+		background-color: var(--color-bg-fade);
 	}
 
 	& [id] {
