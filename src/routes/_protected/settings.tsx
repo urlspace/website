@@ -92,7 +92,7 @@ function PageProfile() {
 					<Heading level={1} text="Settings" />
 
 					<Stack gap={1}>
-						<Heading level={2} text="Account details" />
+						<Heading level={2} text="Account details" id="account-details" />
 						<SettingsListAccount
 							user={user}
 							isPaymentProcessing={isPaymentProcessing}
@@ -105,7 +105,7 @@ function PageProfile() {
 					<hr />
 
 					<Stack gap={1}>
-						<Heading level={2} text="Access tokens" />
+						<Heading level={2} text="Access tokens" id="access-tokens" />
 						<p>
 							Access tokens let another app use your url.space account without
 							knowing your password. Most people do not need one. Only create a
@@ -128,7 +128,11 @@ function PageProfile() {
 					<hr />
 
 					<Stack gap={1}>
-						<Heading level={2} text="Signed-in devices" />
+						<Heading
+							level={2}
+							text="Signed-in devices"
+							id="signed-in-devices"
+						/>
 						<p>
 							These are the devices and browsers currently signed in to your
 							account. If you spot one you don't recognise, sign it out below.
@@ -139,7 +143,11 @@ function PageProfile() {
 					<hr />
 
 					<Stack gap={1}>
-						<Heading level={2} text="Delete your account" />
+						<Heading
+							level={2}
+							text="Delete your account"
+							id="delete-your-account"
+						/>
 						<p>
 							Deleting your account is permanent and cannot be undone. If you
 							would like to tell us why you are leaving, email{" "}
