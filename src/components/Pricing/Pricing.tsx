@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { ButtonBiggie, ButtonBiggieLink, Heading, Icon } from "#/components";
@@ -176,11 +177,15 @@ function Pricing({
 							<Icon.ChevronDown />
 						</summary>
 						<p>
-							Yes, from Manage in Settings. Unlimited stays active until the end
-							of the period you've paid for. After that, nothing is deleted. If
-							you're over the free limit, you can't add new links, and shared
-							collections go offline but keep their addresses and passwords.
-							Upgrade again and everything comes back.
+							Yes, from Manage in{" "}
+							<Link to="/settings" hash="account-details">
+								Settings
+							</Link>
+							. Unlimited stays active until the end of the period you've paid
+							for. After that, nothing is deleted. If you're over the free
+							limit, you can't add new links, and shared collections go offline
+							but keep their addresses and passwords. Upgrade again and
+							everything comes back.
 						</p>
 					</details>
 					<details className={styles.question}>

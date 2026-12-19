@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Heading, Page, Prose, Toc } from "#/components/index.ts";
 
@@ -229,10 +229,18 @@ function PrivacyPolicyPage() {
 						service, where that's technically possible.
 					</li>
 					<li>
-						<b>Correct it</b> in Settings.
+						<b>Correct it</b> in{" "}
+						<Link to="/settings" hash="account-details">
+							Settings
+						</Link>
+						.
 					</li>
 					<li>
-						<b>Delete it</b> in Settings.
+						<b>Delete it</b> in{" "}
+						<Link to="/settings" hash="delete-your-account">
+							Settings
+						</Link>
+						.
 					</li>
 					<li>
 						<b>Limit it:</b> ask me to pause using your data, for example while

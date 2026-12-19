@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Heading, Page, Prose } from "#/components";
 
@@ -37,8 +37,12 @@ function App() {
 				</p>
 				<p>
 					You can export your bookmarks in Tools or permanently delete your
-					account in Settings. Deleting your account ends any active
-					subscription and access to Unlimited immediately.
+					account in{" "}
+					<Link to="/settings" hash="delete-your-account">
+						Settings
+					</Link>
+					. Deleting your account ends any active subscription and access to
+					Unlimited immediately.
 				</p>
 
 				<Heading level={2} text="Safe use and reporting" />
@@ -64,9 +68,13 @@ function App() {
 					</a>
 					. Checkout shows your price and billing period. Unlimited renews
 					monthly or yearly until you cancel. To stop the next charge, choose
-					Manage in Settings before renewal. You keep Unlimited until the end of
-					the paid period. Your saved links stay in your account when you move
-					to Free, and shared collections go offline.
+					Manage in{" "}
+					<Link to="/settings" hash="account-details">
+						Settings
+					</Link>{" "}
+					before renewal. You keep Unlimited until the end of the paid period.
+					Your saved links stay in your account when you move to Free, and
+					shared collections go offline.
 				</p>
 				<p>
 					Polar reviews refund requests under its buyer terms and the law. I
