@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Docs, Heading, Pre, Prose, Toc } from "#/components/index.ts";
 
@@ -120,10 +120,13 @@ function App() {
 					<code>Authorization</code> header of every request.
 				</p>
 				<p>
-					To create a token, go to "Access tokens" in your settings and click
-					"Create token". You can have up to 20 tokens, so you can use a
-					separate one for each integration and revoke it without affecting the
-					others.
+					To create a token, go to{" "}
+					<Link to="/settings" hash="access-tokens">
+						"Access tokens"
+					</Link>{" "}
+					in your settings and click "Create token". You can have up to 20
+					tokens, so you can use a separate one for each integration and revoke
+					it without affecting the others.
 				</p>
 
 				<Heading level={2} text="Rate limiting" id="rate-limiting" />

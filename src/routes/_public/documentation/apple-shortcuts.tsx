@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import appleShortcutsDarkAvif from "#/assets/images/apple-shortcuts-dark.avif";
 import appleShortcutsDarkPng from "#/assets/images/apple-shortcuts-dark.png";
@@ -6,6 +6,7 @@ import appleShortcutsDarkWebp from "#/assets/images/apple-shortcuts-dark.webp";
 import appleShortcutsLightAvif from "#/assets/images/apple-shortcuts-light.avif";
 import appleShortcutsLightPng from "#/assets/images/apple-shortcuts-light.png";
 import appleShortcutsLightWebp from "#/assets/images/apple-shortcuts-light.webp";
+import appleShortcutsMp4 from "#/assets/videos/apple-shortcuts.mp4";
 import { ButtonBiggieLink, Docs, Heading, Prose } from "#/components/index.ts";
 import useTheme from "#/hooks/useTheme.ts";
 
@@ -40,17 +41,8 @@ function App() {
 			<Heading level={1} text="Apple Shortcuts" />
 			<Prose>
 				<p>
-					If you use Apple devices, Apple Shortcuts may be the quickest way to
-					add a link to your url.space account. They hook into the share sheet,
-					so you can save a link from anything that has a URL, on macOS, iPadOS,
-					and iOS. These shortcuts is compatible only with MacOS, iPadOS and iOS
-					version 27+.
-				</p>
-				<p>
-					The first time you run a shortcut, it asks for an API token. The
-					shortcut uses the token to reach the url.space API without your
-					password. To create one, go to "Access tokens" in your settings and
-					click "Create token".
+					Apple Shortcuts is the quickest way to save a link from the share
+					sheet of your Apple device.
 				</p>
 
 				<ButtonBiggieLink
@@ -60,6 +52,16 @@ function App() {
 				<ButtonBiggieLink
 					to="https://www.icloud.com/shortcuts/98494a7c9eef4553b63391ad90b77c9d"
 					text="Apple Shortcut: For later"
+				/>
+
+				<video
+					src={appleShortcutsMp4}
+					width={2160}
+					height={2160}
+					controls
+					playsInline
+					preload="metadata"
+					aria-label="Saving a link with the url.space shortcut from the iOS share sheet"
 				/>
 
 				<picture>
@@ -87,6 +89,32 @@ function App() {
 						alt="The url.space Save link and For later shortcuts in the Shortcuts app and in the iOS share sheet"
 					/>
 				</picture>
+
+				<Heading level={2} text="Setup" />
+				<ol>
+					<li>Install the shortcuts from the links above.</li>
+					<li>
+						Create an API token in your settings under{" "}
+						<Link to="/settings" hash="access-tokens">
+							"Access tokens"
+						</Link>
+						. The shortcut uses it instead of your password.
+					</li>
+					<li>
+						Run the shortcut, paste the token when asked, and allow it to
+						connect to the url.space API.
+					</li>
+				</ol>
+
+				<Heading level={2} text="Limitations" />
+				<ul>
+					<li>Requires macOS, iPadOS or iOS 27 or later.</li>
+					<li>
+						Links are saved with an automatically filled title and description,
+						without a collection or tags. To customise these, use a browser
+						extension.
+					</li>
+				</ul>
 			</Prose>
 		</Docs>
 	);

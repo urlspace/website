@@ -37,7 +37,11 @@ function App() {
 					right-click the extension icon to get to additional options, like
 					saving all open tabs to a collection or quick access to your dashboard
 					and extension settings. The extension requires an API token that you
-					can generate on the <Link to="/settings">Settings page</Link>.
+					can generate on the{" "}
+					<Link to="/settings" hash="access-tokens">
+						Settings page
+					</Link>
+					.
 				</p>
 
 				<ButtonBiggieLink

@@ -41,9 +41,11 @@ function App() {
 					url.space extension lets you search, add, edit and open your links
 					without leaving the keyboard. The first time you run a command, the
 					extension asks for an API token, which you can create on the{" "}
-					<Link to="/settings">Settings page</Link>. In the extension
-					preferences, you can also choose to mark new links as Favorite or For
-					later by default.
+					<Link to="/settings" hash="access-tokens">
+						Settings page
+					</Link>
+					. In the extension preferences, you can also choose to mark new links
+					as Favorite or For later by default.
 				</p>
 
 				<ButtonBiggieLink
