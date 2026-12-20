@@ -7,7 +7,13 @@ import appleShortcutsLightAvif from "#/assets/images/apple-shortcuts-light.avif"
 import appleShortcutsLightPng from "#/assets/images/apple-shortcuts-light.png";
 import appleShortcutsLightWebp from "#/assets/images/apple-shortcuts-light.webp";
 import appleShortcutsMp4 from "#/assets/videos/apple-shortcuts.mp4";
-import { ButtonBiggieLink, Docs, Heading, Prose } from "#/components/index.ts";
+import {
+	ButtonBiggieLink,
+	Docs,
+	Heading,
+	Prose,
+	Stack,
+} from "#/components/index.ts";
 import useTheme from "#/hooks/useTheme.ts";
 
 export const Route = createFileRoute("/_public/documentation/apple-shortcuts")({
@@ -45,14 +51,16 @@ function App() {
 					sheet of your Apple device.
 				</p>
 
-				<ButtonBiggieLink
-					to="https://www.icloud.com/shortcuts/f91e235b9e0847fcacf574c877522ac3"
-					text="Apple Shortcut: Save link"
-				/>
-				<ButtonBiggieLink
-					to="https://www.icloud.com/shortcuts/98494a7c9eef4553b63391ad90b77c9d"
-					text="Apple Shortcut: For later"
-				/>
+				<Stack gap={0.5}>
+					<ButtonBiggieLink
+						to="https://www.icloud.com/shortcuts/f91e235b9e0847fcacf574c877522ac3"
+						text="Apple Shortcut: Save link"
+					/>
+					<ButtonBiggieLink
+						to="https://www.icloud.com/shortcuts/98494a7c9eef4553b63391ad90b77c9d"
+						text="Apple Shortcut: For later"
+					/>
+				</Stack>
 
 				<video
 					src={appleShortcutsMp4}

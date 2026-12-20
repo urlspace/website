@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { ButtonBiggieLink, Docs, Heading, Prose } from "#/components/index.ts";
+import {
+	ButtonBiggieLink,
+	Docs,
+	Heading,
+	Prose,
+	Stack,
+} from "#/components/index.ts";
 
 export const Route = createFileRoute(
 	"/_public/documentation/browser-extension",
@@ -44,20 +50,22 @@ function App() {
 					.
 				</p>
 
-				<ButtonBiggieLink
-					to="https://chromewebstore.google.com/detail/urlspace/djffninpebggbbeckceahjcemfolgfik"
-					text="Download Chrome extension"
-				/>
+				<Stack gap={0.5}>
+					<ButtonBiggieLink
+						to="https://chromewebstore.google.com/detail/urlspace/djffninpebggbbeckceahjcemfolgfik"
+						text="Download Chrome extension"
+					/>
 
-				<ButtonBiggieLink
-					to="https://microsoftedge.microsoft.com/addons/detail/urlspace/jojejinnijhhhggnndbehloklpojihmk"
-					text="Download Edge extension"
-				/>
+					<ButtonBiggieLink
+						to="https://microsoftedge.microsoft.com/addons/detail/urlspace/jojejinnijhhhggnndbehloklpojihmk"
+						text="Download Edge extension"
+					/>
 
-				<ButtonBiggieLink
-					to="https://addons.mozilla.org/en-GB/firefox/addon/urlspace/"
-					text="Download Firefox extension"
-				/>
+					<ButtonBiggieLink
+						to="https://addons.mozilla.org/en-GB/firefox/addon/urlspace/"
+						text="Download Firefox extension"
+					/>
+				</Stack>
 
 				<p>Safari extension is coming soon.</p>
 			</Prose>
