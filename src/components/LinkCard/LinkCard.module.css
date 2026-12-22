@@ -58,7 +58,7 @@
 .url {
 	display: block;
 	font-size: 0.875rem;
-	color: color-mix(in srgb, var(--color-fg) 50%, transparent);
+	color: color-mix(in srgb, var(--color-fg) 75%, transparent);
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
