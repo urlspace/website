@@ -73,25 +73,33 @@ function About() {
 								<li>
 									<a href="https://github.com/pawelgrzybek">
 										<Icon.GitHub />
-										<span className="visually-hidden">GitHub</span>
+										<span className="visually-hidden">
+											Pawel Grzybek on GitHub
+										</span>
 									</a>
 								</li>
 								<li>
 									<a href="https://mastodon.social/@pawelgrzybek">
 										<Icon.Mastodon />
-										<span className="visually-hidden">Mastodon</span>
+										<span className="visually-hidden">
+											Pawel Grzybek on Mastodon
+										</span>
 									</a>
 								</li>
 								<li>
 									<a href="https://bsky.app/profile/pawelgrzybek.com">
 										<Icon.Bluesky />
-										<span className="visually-hidden">Bluesky</span>
+										<span className="visually-hidden">
+											Pawel Grzybek on Bluesky
+										</span>
 									</a>
 								</li>
 								<li>
 									<a href="https://www.linkedin.com/in/pgrzybek/">
 										<Icon.LinkedIn />
-										<span className="visually-hidden">LinkedIn</span>
+										<span className="visually-hidden">
+											Pawel Grzybek on LinkedIn
+										</span>
 									</a>
 								</li>
 							</ul>
