@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest } from "@tanstack/react-start/server";
+import { appendResponseHeader, getRequest } from "@tanstack/react-start/server";
 
 import { clearSession } from "#/queries/session.ts";
 import { getOriginAuthHeaders } from "#/utils/getOriginAuthHeaders.ts";
@@ -66,6 +66,9 @@ const getLinks = createServerFn()
 		const res = await fetch(`${import.meta.env.VITE_API_URL}/links?${params}`, {
 			headers: { cookie, ...getOriginAuthHeaders() },
 		});
+		for (const c of res.headers.getSetCookie()) {
+			appendResponseHeader("set-cookie", c);
+		}
 		if (
 			res.status === 401 &&
 			((await res.clone().json()) as { data: string }).data === "unauthorized"
