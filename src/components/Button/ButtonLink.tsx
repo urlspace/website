@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import styles from "./DashboardButton.module.css";
+import styles from "./Button.module.css";
 
 function ButtonLink({
 	text,

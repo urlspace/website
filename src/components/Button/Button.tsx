@@ -1,64 +1,61 @@
-import { Link } from "@tanstack/react-router";
-
 import styles from "./Button.module.css";
 
-function ButtonBiggie({
-	text,
-	onClick,
-	type = "button",
+function Button({
+	ariaKeyShortcuts,
+	ariaLabel,
+	ariaPressed,
+	counter,
+	destructive,
 	disabled,
-	ariaDisabled,
-	fullWidth,
+	icon,
+	onClick,
+	text,
 }: {
-	text: string;
-	onClick?: () => void;
-	type?: "button" | "submit";
+	ariaKeyShortcuts?: string;
+	ariaLabel?: string;
+	ariaPressed?: boolean;
+	counter?: number;
+	destructive?: boolean;
 	disabled?: boolean;
-	ariaDisabled?: boolean;
-	fullWidth?: boolean;
+	icon?: React.ReactNode;
+	onClick: () => void;
+	text: string;
 }) {
 	return (
 		<button
-			className={[styles.button, fullWidth && styles.fullWidth]
-				.filter(Boolean)
-				.join(" ")}
-			onClick={ariaDisabled ? (event) => event.preventDefault() : onClick}
-			type={type}
-			disabled={disabled}
-			aria-disabled={ariaDisabled}
+			type="button"
+			className={[
+				styles.button,
+				destructive ? styles.buttonDestructive : null,
+			].join(" ")}
+			onClick={disabled ? undefined : onClick}
+			aria-disabled={disabled || undefined}
+			aria-label={ariaLabel}
+			aria-pressed={ariaPressed}
+			aria-keyshortcuts={ariaKeyShortcuts}
 		>
-			{text}
+			{icon ? <span className={styles.icon}>{icon}</span> : null}
+			<span className={styles.text}>
+				{text}{" "}
+				{counter || counter === 0 ? (
+					<span className={styles.counter}>
+						({counter}
+						<span className="visually-hidden">
+							{counter === 1 ? " link" : " links"}
+						</span>
+						){" "}
+					</span>
+				) : null}
+				{
+					// this space at the end of the span is intentional
+					// there is a terrible bug in safari that cuts off the last
+					// closing parenthesis in the overflow: hodden containers
+					// awful bug, and maybe one day i will have a better solutoin but for know
+					// adding extra space is the simplext fix in this case
+				}
+			</span>
 		</button>
 	);
 }
 
-function ButtonBiggieLink({
-	text,
-	to,
-	fullWidth,
-}: {
-	text: string;
-	to: string;
-	fullWidth?: boolean;
-}) {
-	return (
-		<Link
-			className={[styles.button, fullWidth && styles.fullWidth]
-				.filter(Boolean)
-				.join(" ")}
-			to={to}
-		>
-			{text}
-		</Link>
-	);
-}
-
-function ButtonBiggieDownload({ text, href }: { text: string; href: string }) {
-	return (
-		<a className={styles.button} href={href} download>
-			{text}
-		</a>
-	);
-}
-
-export { ButtonBiggie, ButtonBiggieDownload, ButtonBiggieLink };
+export default Button;

@@ -1,4 +1,4 @@
-import styles from "./DashboardButtonAction.module.css";
+import styles from "./ButtonAction.module.css";
 
 function ButtonAction({
 	ariaPressed,

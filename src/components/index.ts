@@ -3,14 +3,14 @@ import {
 	ButtonBiggie,
 	ButtonBiggieDownload,
 	ButtonBiggieLink,
-} from "./Button/Button.tsx";
+} from "./ButtonBiggie/ButtonBiggie.tsx";
 import ButtonLinkLike from "./ButtonLinkLike/ButtonLinkLike.tsx";
 import CopyBox from "./CopyBox/CopyBox.tsx";
 import Dashboard from "./Dashboard/Dashboard.tsx";
 import DashboardAccordion from "./DashboardAccordion/DashboardAccordion.tsx";
-import Button from "./DashboardButton/DashboardButton.tsx";
-import ButtonLink from "./DashboardButton/DashboardButtonLink.tsx";
-import ButtonAction from "./DashboardButtonAction/DashboardButtonAction.tsx";
+import Button from "./Button/Button.tsx";
+import ButtonLink from "./Button/ButtonLink.tsx";
+import ButtonAction from "./ButtonAction/ButtonAction.tsx";
 import DashboardCollectionInfo from "./DashboardCollectionInfo/DashboardCollectionInfo.tsx";
 import DashboardEmpty from "./DashboardEmpty/DashboardEmpty.tsx";
 import DashboardList from "./DashboardList/DashboardList.tsx";

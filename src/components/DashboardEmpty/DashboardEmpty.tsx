@@ -1,4 +1,4 @@
-import { ButtonBiggie, ButtonBiggieLink } from "../Button/Button";
+import { ButtonBiggie, ButtonBiggieLink } from "../ButtonBiggie/ButtonBiggie";
 import Stack from "../Stack/Stack";
 
 function DashbrardEmpty({
