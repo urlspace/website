@@ -155,9 +155,15 @@ function SearchInput({
 		}
 	}
 
-	function clearSearch() {
+	function clearSearch(e: React.MouseEvent<HTMLButtonElement>) {
 		onValueChange("");
-		inputRef.current?.focus();
+
+		// So detail === 0 means the user reached the button with the keyboard.
+		// Focus is on the button, and the button is about to disappear, so the
+		// line sends focus to the input instead of letting it fall to <body>.
+		// For a pointer press it does nothing. The onMouseDown preventDefault
+		// has already left focus where it was.
+		if (e.detail === 0) inputRef.current?.focus();
 	}
 
 	return (
@@ -211,6 +217,7 @@ function SearchInput({
 							className={styles.searchClear}
 							aria-label="Clear search"
 							onClick={clearSearch}
+							onMouseDown={(e) => e.preventDefault()}
 						>
 							<Icon.Close />
 						</button>
