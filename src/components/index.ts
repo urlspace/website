@@ -37,7 +37,7 @@ import FormUsername from "./FormUsername/FormUsername.tsx";
 import Graph from "./Graph/Graph.tsx";
 import HeaderProtected from "./HeaderProtected/HeaderProtected.tsx";
 import Heading from "./Heading/Heading.tsx";
-import Icon from "./Icons/Icons.tsx";
+import Icon from "./Icon/Icon.tsx";
 import Intro from "./Intro/Intro.tsx";
 import KeyboardShortcuts from "./KeyboardShortcuts/KeyboardShortcuts.tsx";
 import LinkCard from "./LinkCard/LinkCard.tsx";

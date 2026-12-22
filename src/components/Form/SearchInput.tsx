@@ -7,7 +7,7 @@ import {
 	type SearchItem,
 } from "#/searchQuery.ts";
 
-import Icon from "../Icons/Icons";
+import Icon from "../Icon/Icon";
 
 import styles from "./Form.module.css";
 

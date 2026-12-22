@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 
-import Icon from "../Icons/Icons";
+import Icon from "../Icon/Icon";
 
 import styles from "./Dialog.module.css";
 

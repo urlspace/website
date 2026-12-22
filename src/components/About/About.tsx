@@ -3,7 +3,7 @@ import meJpg from "#/assets/images/me.jpg";
 import meWebp from "#/assets/images/me.webp";
 
 import Heading from "../Heading/Heading";
-import Icon from "../Icons/Icons";
+import Icon from "../Icon/Icon";
 
 import styles from "./About.module.css";
 

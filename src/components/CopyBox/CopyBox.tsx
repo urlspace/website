@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 
-import Icon from "../Icons/Icons";
+import Icon from "../Icon/Icon";
 
 import styles from "./CopyBox.module.css";
 

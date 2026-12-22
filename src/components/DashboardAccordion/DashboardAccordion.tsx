@@ -1,8 +1,8 @@
-import Icon from "../Icons/Icons";
+import Icon from "../Icon/Icon";
 
 import styles from "./DashboardAccordion.module.css";
 
-function DashbrardAccordtion({
+function DashboardAccordion({
 	summary,
 	children,
 }: {
@@ -20,4 +20,4 @@ function DashbrardAccordtion({
 	);
 }
 
-export default DashbrardAccordtion;
+export default DashboardAccordion;

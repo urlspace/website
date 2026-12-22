@@ -3,7 +3,7 @@ import { useId, useState } from "react";
 import Button from "../Button/Button";
 import ButtonLink from "../Button/ButtonLink";
 import Drawer from "../Drawer/Drawer";
-import Icon from "../Icons/Icons";
+import Icon from "../Icon/Icon";
 
 import styles from "./Docs.module.css";
 

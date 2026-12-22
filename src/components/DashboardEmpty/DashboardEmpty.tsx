@@ -1,7 +1,7 @@
 import { ButtonBiggie, ButtonBiggieLink } from "../ButtonBiggie/ButtonBiggie";
 import Stack from "../Stack/Stack";
 
-function DashbrardEmpty({
+function DashboardEmpty({
 	newAccount,
 	onAddLink,
 }: {
@@ -32,4 +32,4 @@ function DashbrardEmpty({
 	);
 }
 
-export default DashbrardEmpty;
+export default DashboardEmpty;

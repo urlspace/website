@@ -1,6 +1,6 @@
 import styles from "./DashboardMenu.module.css";
 
-function DashbrardMenu({
+function DashboardMenu({
 	children,
 	fadeIn,
 	order,
@@ -24,10 +24,10 @@ function DashbrardMenu({
 	);
 }
 
-function DashbrardMenuLi({ children }: { children: React.ReactNode }) {
+function DashboardMenuLi({ children }: { children: React.ReactNode }) {
 	return <li className={styles.item}>{children}</li>;
 }
 
-DashbrardMenu.Li = DashbrardMenuLi;
+DashboardMenu.Li = DashboardMenuLi;
 
-export default DashbrardMenu;
+export default DashboardMenu;

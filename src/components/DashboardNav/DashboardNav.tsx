@@ -8,7 +8,7 @@ import {
 	DashboardList,
 	DashboardMenu,
 } from "..";
-import Icon from "../Icons/Icons";
+import Icon from "../Icon/Icon";
 import Stack from "../Stack/Stack";
 
 import styles from "./DashboardNav.module.css";

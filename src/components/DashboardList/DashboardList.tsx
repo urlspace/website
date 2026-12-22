@@ -1,6 +1,6 @@
 import styles from "./DashboardList.module.css";
 
-function DashbrardList({
+function DashboardList({
 	ariaLabel,
 	children,
 }: {
@@ -14,7 +14,7 @@ function DashbrardList({
 	);
 }
 
-function DashbrardListLi({
+function DashboardListLi({
 	children,
 	loading,
 	hideOnTouchDevice,
@@ -38,6 +38,6 @@ function DashbrardListLi({
 	);
 }
 
-DashbrardList.Li = DashbrardListLi;
+DashboardList.Li = DashboardListLi;
 
-export default DashbrardList;
+export default DashboardList;
