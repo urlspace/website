@@ -3,6 +3,37 @@ import styles from "./KeyboardShortcuts.module.css";
 function KeyboardShortcuts() {
 	return (
 		<div className={styles.wrapper}>
+			<section className={styles.group} aria-labelledby="shortcuts-filters">
+				<h3 id="shortcuts-filters" className={styles.heading}>
+					Filters
+				</h3>
+				<dl className={styles.list}>
+					<div className={styles.item}>
+						<dt>All</dt>
+						<dd>
+							<kbd>g</kbd> <kbd>a</kbd>
+						</dd>
+					</div>
+					<div className={styles.item}>
+						<dt>Favourite</dt>
+						<dd>
+							<kbd>g</kbd> <kbd>f</kbd>
+						</dd>
+					</div>
+					<div className={styles.item}>
+						<dt>For later</dt>
+						<dd>
+							<kbd>g</kbd> <kbd>l</kbd>
+						</dd>
+					</div>
+					<div className={styles.item}>
+						<dt>Clear search text</dt>
+						<dd>
+							<kbd>x</kbd>
+						</dd>
+					</div>
+				</dl>
+			</section>
 			<section className={styles.group} aria-labelledby="shortcuts-navigation">
 				<h3 id="shortcuts-navigation" className={styles.heading}>
 					Navigation
@@ -36,38 +67,6 @@ function KeyboardShortcuts() {
 						<dt>Last link</dt>
 						<dd>
 							<kbd>G</kbd>
-						</dd>
-					</div>
-				</dl>
-			</section>
-
-			<section className={styles.group} aria-labelledby="shortcuts-filters">
-				<h3 id="shortcuts-filters" className={styles.heading}>
-					Filters
-				</h3>
-				<dl className={styles.list}>
-					<div className={styles.item}>
-						<dt>All</dt>
-						<dd>
-							<kbd>g</kbd> <kbd>a</kbd>
-						</dd>
-					</div>
-					<div className={styles.item}>
-						<dt>Favourite</dt>
-						<dd>
-							<kbd>g</kbd> <kbd>f</kbd>
-						</dd>
-					</div>
-					<div className={styles.item}>
-						<dt>For later</dt>
-						<dd>
-							<kbd>g</kbd> <kbd>l</kbd>
-						</dd>
-					</div>
-					<div className={styles.item}>
-						<dt>Clear search text</dt>
-						<dd>
-							<kbd>x</kbd>
 						</dd>
 					</div>
 				</dl>
@@ -126,12 +125,6 @@ function KeyboardShortcuts() {
 						<dt>Show keyboard shortcuts</dt>
 						<dd>
 							<kbd>?</kbd>
-						</dd>
-					</div>
-					<div className={styles.item}>
-						<dt>Close dialog</dt>
-						<dd>
-							<kbd>Esc</kbd>
 						</dd>
 					</div>
 				</dl>
