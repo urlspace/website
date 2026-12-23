@@ -43,8 +43,6 @@
 .author {
 	padding: 1rlh;
 	background: var(--color-bg);
-	display: flex;
-	flex-direction: column;
 	gap: 1rlh;
 	grid-column: span 5;
 
@@ -54,6 +52,8 @@
 }
 
 .content {
+	display: flex;
+	flex-direction: column;
 	padding-block-start: 0;
 	@media (width >= 900px) {
 		grid-column: 1 / span 3;

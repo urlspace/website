@@ -41,10 +41,10 @@ function About() {
 							<source srcSet={meWebp} type="image/webp" />
 							<img
 								src={meJpg}
-								width={1000}
-								height={1000}
+								width={420}
+								height={420}
 								loading="lazy"
-								alt="Paweł Grzybek, smiling, wearing NN1 Dev Club tshirt at the beach."
+								alt="Paweł Grzybek, smiling, wearing NN1 Dev Club T-shirt at the beach."
 							/>
 						</picture>
 
@@ -63,7 +63,7 @@ function About() {
 								hip hop head and records collector.
 							</p>
 
-							<ul className={styles.social}>
+							<ul className={styles.social} role="list">
 								<li>
 									<a href="https://pawelgrzybek.com">
 										<Icon.Globe />
