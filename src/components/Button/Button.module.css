@@ -38,7 +38,10 @@
 
 	&[aria-disabled="true"] {
 		cursor: not-allowed;
-		opacity: 0.6;
+
+		& > * {
+			opacity: 0.6;
+		}
 	}
 
 	&[aria-pressed="true"],
@@ -74,8 +77,8 @@
 	white-space: nowrap;
 
 	/* This is super strange
-	   Even tho this is not an inherited propery per spec,
-	   Chrome and FF do inheir it, Safari is the only one that does it right
+	   Even though this is not an inherited property per spec,
+	   Chrome and FF do inherit it, Safari is the only one that does it right
 	   This is just for safari, to mimic Chrome and FF
 	   https://mastodon.social/@pawelgrzybek/116623309838307564 */
 	text-decoration-thickness: inherit;
