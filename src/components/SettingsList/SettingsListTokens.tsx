@@ -134,7 +134,7 @@ function SettingsListTokens() {
 							account. This cannot be undone.
 						</p>
 						<ButtonBiggie
-							disabled={revokeToken.isPending}
+							ariaDisabled={revokeToken.isPending}
 							onClick={() => revokeToken.mutate(tokenToRevoke.id)}
 							text={revokeToken.isPending ? "Removing..." : "Remove token"}
 						/>

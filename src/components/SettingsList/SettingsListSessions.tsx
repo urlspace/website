@@ -159,7 +159,7 @@ function SettingsListSessions() {
 			</ul>
 
 			<ButtonBiggie
-				disabled={isDeleting}
+				ariaDisabled={isDeleting}
 				onClick={() => {
 					setErrorMessage(null);
 					setIsDeleteAllOpen(true);
@@ -175,7 +175,7 @@ function SettingsListSessions() {
 				<Stack>
 					<p>This will sign you out on this device immediately.</p>
 					<ButtonBiggie
-						disabled={isDeleting}
+						ariaDisabled={isDeleting}
 						text={deleteSession.isPending ? "Signing out..." : "Sign out"}
 						onClick={() => {
 							if (revokeCurrentSessionId) {
@@ -197,7 +197,7 @@ function SettingsListSessions() {
 				<Stack>
 					<p>This will sign you out of every device, including this one.</p>
 					<ButtonBiggie
-						disabled={isDeleting}
+						ariaDisabled={isDeleting}
 						text={
 							deleteAllSessions.isPending
 								? "Signing out..."
