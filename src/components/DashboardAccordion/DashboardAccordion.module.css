@@ -39,6 +39,7 @@
 .summary {
 	font-weight: 800;
 	list-style: none;
+	cursor: pointer;
 	display: flex;
 	width: fit-content;
 	gap: 0.25rlh;
