@@ -1,11 +1,10 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 
 import Icon from "../Icon/Icon";
 
 import styles from "./CopyBox.module.css";
 
 function CopyBox({ value, label }: { value: string; label: string }) {
-	const tooltipId = useId();
 	const [result, setResult] = useState<{
 		value: string;
 		success: boolean;
@@ -38,19 +37,10 @@ function CopyBox({ value, label }: { value: string; label: string }) {
 					className={styles.copy}
 					aria-label={`Copy ${label}`}
 					title={`Copy ${label}`}
-					{...{ interestfor: tooltipId }}
 					onClick={handleCopy}
 				>
 					{copied ? <Icon.Check /> : <Icon.Copy />}
 				</button>
-				<span
-					id={tooltipId}
-					popover="hint"
-					role="tooltip"
-					className={styles.tooltip}
-				>
-					Copy {label}
-				</span>
 			</div>
 			<p role="status" aria-atomic="true" className="visually-hidden">
 				{result?.value === value ? announcement : ""}

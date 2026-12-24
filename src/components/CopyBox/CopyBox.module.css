@@ -30,7 +30,6 @@
 }
 
 .copy {
-	interest-delay-start: 0ms;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -51,45 +50,6 @@
 .copy:focus-visible {
 	outline: 2px solid var(--color-link);
 	outline-offset: -2px;
-}
-
-.tooltip {
-	display: none;
-	opacity: 0;
-	transition:
-		opacity 120ms ease,
-		display 120ms allow-discrete,
-		overlay 120ms allow-discrete;
-	position: fixed;
-	inset: auto;
-	position-area: top span-left;
-	position-try-fallbacks: flip-block, flip-inline;
-	margin-bottom: calc(0.25rlh + 4px);
-	margin-right: calc(-0.25rlh + 2px);
-	max-width: min(20rem, calc(100vw - 1rem));
-	padding: 0.25rlh 0.5rlh;
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius);
-	background-color: var(--color-bg);
-	color: var(--color-fg);
-	font-size: 0.8125rem;
-
-	@supports selector(:interest-source) and (position-area: top) {
-		@media (hover: hover) and (pointer: fine) {
-			&:popover-open {
-				display: block;
-				opacity: 1;
-
-				@starting-style {
-					opacity: 0;
-				}
-			}
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		transition: none;
-	}
 }
 
 .error {
