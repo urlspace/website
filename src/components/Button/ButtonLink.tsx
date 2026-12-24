@@ -21,23 +21,11 @@ function ButtonLink({
 	rel?: string;
 	onClick?: () => void;
 }) {
-	if (hash) {
-		return (
-			<a
-				href={`${to}#${hash}`}
-				rel={rel}
-				className={styles.button}
-				onClick={onClick}
-			>
-				{icon ? <span className={styles.icon}>{icon}</span> : null}
-				<span className={styles.text}>{text} </span>
-			</a>
-		);
-	}
-
 	return (
 		<Link
 			to={to}
+			hash={hash}
+			activeOptions={hash ? { exact: true, includeHash: true } : undefined}
 			reloadDocument={reloadDocument}
 			preload={preload}
 			rel={rel}
