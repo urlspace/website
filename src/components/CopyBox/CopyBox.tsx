@@ -35,7 +35,12 @@ function CopyBox({ value, label }: { value: string; label: string }) {
 	return (
 		<div className={styles.wrapper}>
 			<div className={styles.box}>
-				<div className={styles.value} role="region" aria-label={label}>
+				<div
+					className={styles.value}
+					role="region"
+					aria-label={label}
+					tabIndex={0}
+				>
 					{value}
 				</div>
 				<button

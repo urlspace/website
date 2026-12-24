@@ -11,7 +11,21 @@
 	background-color: var(--color-bg);
 }
 
+@property --fade-start {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0;
+}
+
+@property --fade-end {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0;
+}
+
 .value {
+	--fade-size: 2rlh;
+
 	flex: 1;
 	min-width: 0;
 	padding: 0.25rlh 0.5rlh;
@@ -22,11 +36,37 @@
 	user-select: all;
 	font-size: 0.8125rem;
 	scrollbar-width: none;
-	mask-image: linear-gradient(
-		to right,
-		black calc(100% - 2rlh),
-		transparent 100%
-	);
+	mask:
+		linear-gradient(black, black) no-clip subtract,
+		linear-gradient(to right, black, transparent) 0 0 / var(--fade-start)
+			100% no-repeat no-clip,
+		linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end)
+			100% no-repeat no-clip;
+	animation:
+		reveal-fade-start linear both,
+		hide-fade-end linear both;
+	animation-timeline: scroll(self inline);
+	animation-range:
+		0 var(--fade-size),
+		calc(100% - var(--fade-size)) 100%;
+
+	&:focus-visible {
+		outline: 2px solid var(--color-link);
+		outline-offset: -2px;
+		border-radius: var(--radius);
+	}
+}
+
+@keyframes reveal-fade-start {
+	to {
+		--fade-start: var(--fade-size);
+	}
+}
+
+@keyframes hide-fade-end {
+	from {
+		--fade-end: var(--fade-size);
+	}
 }
 
 .copy {
@@ -43,7 +83,9 @@
 	cursor: pointer;
 
 	&:hover {
-		color: var(--color-link);
+		@media (hover: hover) and (pointer: fine) {
+			color: var(--color-link);
+		}
 	}
 }
 
