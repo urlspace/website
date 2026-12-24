@@ -1,3 +1,7 @@
 .nav {
-	padding: 1lh;
+	padding: 1rlh;
+}
+
+.label {
+	min-width: 0;
 }

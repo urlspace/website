@@ -1,5 +1,8 @@
 import { useState } from "react";
 
+import type { CollectionRow } from "#/queries/collections.ts";
+import type { TagRow } from "#/queries/tags.ts";
+
 import {
 	DashboardAccordion,
 	Button,
@@ -12,26 +15,6 @@ import Icon from "../Icon/Icon";
 import Stack from "../Stack/Stack";
 
 import styles from "./DashboardNav.module.css";
-
-type CollectionRow = {
-	id: string;
-	name: string;
-	slug: string;
-	description: string;
-	public: boolean;
-	password: string | null;
-	createdAt: string;
-	updatedAt: string;
-	count: number;
-};
-
-type TagRow = {
-	id: string;
-	name: string;
-	createdAt: string;
-	updatedAt: string;
-	count: number;
-};
 
 function DashboardNav({
 	collections,
@@ -85,6 +68,13 @@ function DashboardNav({
 	const [editModeCollections, setEditModeCollections] = useState(false);
 	const [editModeTags, setEditModeTags] = useState(false);
 
+	if (editModeCollections && !collections.length) {
+		setEditModeCollections(false);
+	}
+	if (editModeTags && !tags.length) {
+		setEditModeTags(false);
+	}
+
 	return (
 		<div className={styles.nav}>
 			<Stack gap={1.5}>
@@ -129,11 +119,7 @@ function DashboardNav({
 										const isDeleting = deletingCollectionId === c.id;
 										return (
 											<DashboardList.Li key={c.id} loading={isDeleting}>
-												<div
-													style={{
-														minWidth: 0,
-													}}
-												>
+												<div className={styles.label}>
 													<Button
 														icon={<Icon.Folder />}
 														onClick={() =>
@@ -184,11 +170,7 @@ function DashboardNav({
 										const isDeleting = deletingCollectionId === c.id;
 										return (
 											<DashboardList.Li key={c.id} loading={isDeleting}>
-												<div
-													style={{
-														minWidth: 0,
-													}}
-												>
+												<div className={styles.label}>
 													<Button
 														icon={<Icon.FolderPublic />}
 														onClick={() =>
@@ -239,11 +221,7 @@ function DashboardNav({
 										const isDeleting = deletingCollectionId === c.id;
 										return (
 											<DashboardList.Li key={c.id} loading={isDeleting}>
-												<div
-													style={{
-														minWidth: 0,
-													}}
-												>
+												<div className={styles.label}>
 													<Button
 														icon={<Icon.Lock />}
 														onClick={() =>
@@ -311,11 +289,7 @@ function DashboardNav({
 									const isDeleting = deletingTagId === t.id;
 									return (
 										<DashboardList.Li key={t.id} loading={isDeleting}>
-											<div
-												style={{
-													minWidth: 0,
-												}}
-											>
+											<div className={styles.label}>
 												<Button
 													icon={<Icon.Tag />}
 													onClick={() =>
@@ -397,15 +371,6 @@ function DashboardNav({
 							preload={false}
 						/>
 					</DashboardList.Li>
-					{
-						// <DashboardList.Li>
-						//   <Button
-						//     icon={<Icon.Extension />}
-						//     onClick={() => alert("Browsers extensions")}
-						//     text="Browsers extensions"
-						//   />
-						// </DashboardList.Li>
-					}
 					<DashboardList.Li hideOnTouchDevice>
 						<Button
 							icon={<Icon.Keyboard />}
