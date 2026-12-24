@@ -2,14 +2,26 @@
 	font-weight: 800;
 	list-style: none;
 	display: flex;
-	justify-content: space-between;
+	width: fit-content;
+	gap: 0.25rlh;
 	align-items: center;
 	margin-bottom: 0.5lh;
+	position: relative;
+	isolation: isolate;
 
 	&:focus-visible {
-		outline: 2px solid color-mix(in srgb, var(--color-link) 50%, transparent);
-		outline-offset: 2px;
-		border-radius: var(--radius);
+		outline: none;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset-block: 0;
+			inset-inline: -0.25rlh;
+			z-index: -1;
+			outline: 2px solid var(--color-link);
+			background-color: color-mix(in srgb, var(--color-link) 15%, transparent);
+			border-radius: var(--radius);
+		}
 	}
 
 	& svg {
