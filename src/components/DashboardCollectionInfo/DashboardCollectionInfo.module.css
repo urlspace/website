@@ -21,7 +21,6 @@
 .list {
 	display: grid;
 	gap: 0.5rlh;
-	list-style: none;
 }
 
 .item {
@@ -30,7 +29,7 @@
 
 .term {
 	font-size: 0.875rem;
-	color: color-mix(in srgb, var(--color-fg) 50%, transparent);
+	color: color-mix(in srgb, var(--color-fg) 65%, transparent);
 }
 
 .name {
