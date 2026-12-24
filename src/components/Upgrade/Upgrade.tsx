@@ -62,7 +62,6 @@ function Upgrade({ returnTo }: { returnTo: "dashboard" | "settings" }) {
 		<div className={styles.wrapper}>
 			<p>
 				<ButtonLinkLike
-					type="button"
 					disabled={isRedirecting}
 					onClick={() => {
 						setUpgradeError(null);

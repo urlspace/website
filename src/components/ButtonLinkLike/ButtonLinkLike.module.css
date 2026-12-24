@@ -9,23 +9,23 @@
 	text-underline-offset: 4px;
 	cursor: pointer;
 
-	&:hover,
-	&:active {
-		color: var(--color-fg);
-	}
-
 	&:focus-visible {
 		outline: 4px dotted var(--color-link);
 		outline-offset: 4px;
 	}
 
-	&:disabled,
-	&[aria-disabled="true"] {
+	&:disabled {
 		opacity: 0.75;
 		cursor: not-allowed;
+	}
 
-		&:hover {
-			text-decoration: none;
+	&:hover:not(:disabled) {
+		@media (hover: hover) and (pointer: fine) {
+			color: var(--color-fg);
 		}
+	}
+
+	&:active:not(:disabled) {
+		color: var(--color-fg);
 	}
 }
