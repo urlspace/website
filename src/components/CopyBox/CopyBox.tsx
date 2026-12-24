@@ -1,30 +1,36 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import Icon from "../Icon/Icon";
 
 import styles from "./CopyBox.module.css";
 
+const RESET_MS = 1000;
+
 function CopyBox({ value, label }: { value: string; label: string }) {
-	const [result, setResult] = useState<{
-		value: string;
-		success: boolean;
-	} | null>(null);
-	const [announcement, setAnnouncement] = useState("");
-	const copied = result?.value === value && result.success;
-	const failed = result?.value === value && !result.success;
+	const [status, setStatus] = useState<"copied" | "failed" | null>(null);
+	const resetTimeout = useRef<number>(undefined);
+
+	useEffect(() => () => window.clearTimeout(resetTimeout.current), []);
 
 	async function handleCopy() {
-		setAnnouncement("");
+		window.clearTimeout(resetTimeout.current);
 
 		try {
 			await navigator.clipboard.writeText(value);
-			setResult({ value, success: true });
-			setAnnouncement(`${label} copied to clipboard.`);
+			setStatus("copied");
+			resetTimeout.current = window.setTimeout(
+				() => setStatus(null),
+				RESET_MS,
+			);
 		} catch {
-			setResult({ value, success: false });
-			setAnnouncement("Could not copy. Please copy the text manually.");
+			setStatus("failed");
 		}
 	}
+
+	let message = "";
+	if (status === "copied") message = `${label} copied to clipboard.`;
+	if (status === "failed")
+		message = "Could not copy. Please copy the text manually.";
 
 	return (
 		<div className={styles.wrapper}>
@@ -39,17 +45,11 @@ function CopyBox({ value, label }: { value: string; label: string }) {
 					title={`Copy ${label}`}
 					onClick={handleCopy}
 				>
-					{copied ? <Icon.Check /> : <Icon.Copy />}
+					{status === "copied" ? <Icon.Check /> : <Icon.Copy />}
 				</button>
 			</div>
-			<p role="status" aria-atomic="true" className="visually-hidden">
-				{result?.value === value ? announcement : ""}
-			</p>
-			{failed ? (
-				<p className={styles.error}>
-					Could not copy. Please copy the text manually.
-				</p>
-			) : null}
+			<output className="visually-hidden">{message}</output>
+			{status === "failed" ? <p className={styles.error}>{message}</p> : null}
 		</div>
 	);
 }
