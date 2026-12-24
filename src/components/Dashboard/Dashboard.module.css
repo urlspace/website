@@ -39,7 +39,7 @@
 	align-items: center;
 
 	/* this is important
-	   then the link is loading, the opacity is modified so the component
+	   when the link is loading, the opacity is modified so the component
 	   temporarily is rendered on top of the header
 	   this one is here to make sure that the header is always on top */
 	z-index: 2;
@@ -106,9 +106,10 @@
 	box-shadow: inset 0 -1px 0 0 var(--color-border);
 
 	/* this is important
-	   then the link is loading, the opacity is modified so the component
-	   temporarily is rendered on top of the header
-	   this one is here to make sure that the header is always on top */
+	   when the link is loading, the opacity is modified so the component
+	   temporarily is rendered on top of the stats bar
+	   this one is here to make sure that the stats bar stays on top of the links,
+	   but below the header */
 	z-index: 1;
 
 	@media (height >= 600px) {
@@ -148,8 +149,8 @@
 	background-color: var(--color-bg);
 	box-shadow: inset -1px 0 0 0 var(--color-border);
 
-	/* add this one, otherwise when programatically focused (using skip links)
-	   choromium based browsers highlight an aside element */
+	/* add this one, otherwise when programmatically focused (using skip links)
+	   chromium based browsers highlight an aside element */
 	outline: none;
 
 	@media (width >= 900px) {
@@ -157,10 +158,10 @@
 	}
 
 	@media (width >= 1100px) {
-		/* im lovet the behaviour of this, but unfortunatelly i can add it only on the
-		   viewpirt > 1100px because only above thsi resulution we have a fixed header
+		/* i love the behaviour of this, but unfortunately i can add it only on the
+		   viewport > 1100px because only above this resolution we have a fixed header
 		   height. on lower resolution the header is sticky and scrolls partially.
-		   we will nened to wait for the ::sticked pseud class or something like that
+		   we will need to wait for the ::stuck pseudo class or something like that
 		   to be able to have this behaviour on lower resolution. */
 		overscroll-behavior: contain;
 	}

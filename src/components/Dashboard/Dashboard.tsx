@@ -75,7 +75,7 @@ function Filters({ children }: { children: React.ReactNode }) {
 function DashboardMain({ children }: { children: React.ReactNode }) {
 	return (
 		<main className={styles.main}>
-			<h1 className="visually-hidden" id="saved-links">
+			<h1 className="visually-hidden">
 				Saved links
 			</h1>
 			{children}
@@ -108,7 +108,6 @@ function DashboardMainLinks({
 			tabIndex={-1}
 			ref={ref}
 			className={styles.links}
-			aria-labelledby="saved-links"
 		>
 			{children}
 		</section>
