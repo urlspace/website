@@ -15,7 +15,7 @@
 }
 
 .fadeIn {
-	animation: fade-in 220ms ease-in-out;
+	animation: fade-in var(--transition-duration) ease-in-out;
 	animation-fill-mode: both;
 
 	@media (prefers-reduced-motion: reduce) {
