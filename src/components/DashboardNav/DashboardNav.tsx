@@ -115,7 +115,9 @@ function DashboardNav({
 						</DashboardList.Li>
 					</DashboardList>
 
-					<Button icon={<Icon.Plus />} onClick={onAddLink} text="Add link" />
+					<div>
+						<Button icon={<Icon.Plus />} onClick={onAddLink} text="Add link" />
+					</div>
 				</Stack>
 				<DashboardAccordion summary="Collections">
 					<Stack gap={0.5}>

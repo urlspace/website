@@ -49,9 +49,9 @@ function Button({
 				{
 					// this space at the end of the span is intentional
 					// there is a terrible bug in safari that cuts off the last
-					// closing parenthesis in the overflow: hodden containers
-					// awful bug, and maybe one day i will have a better solutoin but for know
-					// adding extra space is the simplext fix in this case
+					// closing parenthesis in the overflow: hidden containers
+					// awful bug, and maybe one day i will have a better solution but for now
+					// adding extra space is the simplest fix in this case
 				}
 			</span>
 		</button>
