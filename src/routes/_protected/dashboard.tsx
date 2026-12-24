@@ -629,6 +629,9 @@ function PageDashboard() {
 
 	return (
 		<Dashboard>
+			<Dashboard.SkipMain />
+			<Dashboard.SkipFilters />
+
 			<Dashboard.Header>
 				<Logo to="/dashboard" />
 				<Dashboard.HeaderSearch>
@@ -671,9 +674,6 @@ function PageDashboard() {
 					/>
 				</Dashboard.HeaderActions>
 			</Dashboard.Header>
-
-			<Dashboard.SkipFilters />
-			<Dashboard.SkipMain />
 
 			<Dashboard.Filters>{nav}</Dashboard.Filters>
 
