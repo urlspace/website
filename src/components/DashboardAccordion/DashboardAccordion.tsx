@@ -10,7 +10,7 @@ function DashboardAccordion({
 	children: React.ReactNode;
 }) {
 	return (
-		<details open>
+		<details className={styles.details} open>
 			<summary className={styles.summary}>
 				{summary}
 				<Icon.ChevronDown />
