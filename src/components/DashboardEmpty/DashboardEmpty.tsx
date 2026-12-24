@@ -24,7 +24,7 @@ function DashboardEmpty({
 				already have in your browser or another service.
 			</p>
 			<Stack direction="row" gap={0.5}>
-				<ButtonBiggie text="Add Link" onClick={onAddLink} />
+				<ButtonBiggie text="Add link" onClick={onAddLink} />
 				<ButtonBiggieLink text="Import bookmarks" to="/tools" />
 			</Stack>
 			<p>Thank you for using url.space 🫶</p>
