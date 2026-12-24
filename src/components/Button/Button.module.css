@@ -85,6 +85,6 @@
 }
 
 .counter {
-	color: color-mix(in srgb, var(--color-fg) 60%, transparent);
+	color: color-mix(in srgb, var(--color-fg) 65%, transparent);
 	font-weight: 400;
 }
