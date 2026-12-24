@@ -4,7 +4,7 @@
 
 .item {
 	display: flex;
-	gap: 0.25lh;
+	gap: 0.25rlh;
 	justify-content: space-between;
 	transition: opacity var(--transition-duration) ease;
 	border-radius: var(--radius);
