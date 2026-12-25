@@ -14,13 +14,13 @@
 
 .error {
 	color: var(--color-error);
-	padding-inline-start: 0.5lh;
+	padding-inline-start: 0.5rlh;
 	border-inline-start: 4px solid var(--color-error);
-	margin-block-start: 0.5lh;
+	margin-block-start: 0.5rlh;
 }
 
 .warning {
-	padding-inline-start: 0.5lh;
+	padding-inline-start: 0.5rlh;
 	border-inline-start: 4px solid var(--color-warning);
 }
 
@@ -78,10 +78,10 @@
 	&::after {
 		content: "";
 		position: absolute;
-		inset-inline-end: 0.75lh;
+		inset-inline-end: 0.75rlh;
 		top: 50%;
-		width: 0.25lh;
-		height: 0.25lh;
+		width: 0.25rlh;
+		height: 0.25rlh;
 		border-right: 1px solid color-mix(in srgb, var(--color-fg) 50%, transparent);
 		border-bottom: 1px solid
 			color-mix(in srgb, var(--color-fg) 50%, transparent);
@@ -99,7 +99,7 @@
 	inline-size: 100%;
 	block-size: 1.5rlh;
 	padding-block: 0;
-	padding-inline: 0.5lh 2lh;
+	padding-inline: 0.5rlh 2rlh;
 	min-inline-size: 0;
 	color: var(--color-fg);
 
@@ -154,7 +154,7 @@
 	font-weight: 500;
 	background-color: var(--color-link);
 	color: var(--color-bg-fade);
-	padding: 0.25rlh 0.5lh;
+	padding: 0.25rlh 0.5rlh;
 	line-height: 1rlh;
 	flex-shrink: 0;
 
@@ -190,7 +190,7 @@
 .checkboxWrapper {
 	display: flex;
 	align-items: center;
-	gap: 0.25lh;
+	gap: 0.25rlh;
 }
 
 .checkbox {
@@ -234,7 +234,7 @@
 	width: 100%;
 	display: flex;
 	flex-direction: column;
-	gap: 0.25lh;
+	gap: 0.25rlh;
 	min-inline-size: 0;
 	border: none;
 }
@@ -284,7 +284,7 @@
 	background-color: var(--color-link);
 	color: var(--color-bg-fade);
 	align-self: flex-start;
-	padding: 0.25lh 0.75lh;
+	padding: 0.25rlh 0.75rlh;
 	text-decoration: none;
 	font: inherit;
 	font-weight: 500;
@@ -319,7 +319,7 @@
 	}
 }
 
-.comboboxWrapper {
+.searchWrapper {
 	container-type: inline-size;
 }
 
@@ -353,7 +353,7 @@
 .searchIcon {
 	display: flex;
 	align-items: center;
-	margin-inline: 0.5lh;
+	margin-inline: 0.5rlh;
 	color: var(--color-border-input);
 }
 
@@ -424,15 +424,15 @@
 	}
 
 	@supports not (anchor-name: --search-input) {
-		top: 3.5lh;
-		left: 1lh;
-		right: 1lh;
+		top: 3.5rlh;
+		left: 1rlh;
+		right: 1rlh;
 		width: auto;
 	}
 }
 
 .comboboxItem {
-	padding-inline: 0.25lh;
+	padding-inline: 0.25rlh;
 	cursor: pointer;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -473,7 +473,7 @@
 	border: none;
 	outline: none;
 	background: transparent;
-	padding: 0.25lh 0;
+	padding: 0.25rlh 0;
 	width: 100%;
 
 	&::placeholder {

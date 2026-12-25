@@ -167,11 +167,11 @@ function SearchInput({
 	}
 
 	return (
-		<search className={styles.field} style={{ marginInline: "-2px" }}>
+		<search className={styles.field}>
 			<label htmlFor={inputId} className="visually-hidden">
 				{label}
 			</label>
-			<div className={styles.comboboxWrapper}>
+			<div className={styles.searchWrapper}>
 				<div className={styles.comboboxInputGroup}>
 					<div className={styles.searchIcon}>
 						<Icon.Search />
