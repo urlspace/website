@@ -70,9 +70,7 @@
 	font-size: inherit;
 	font-weight: 800;
 	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	text-wrap: balance;
 }
 
 .content {
@@ -101,6 +99,7 @@
 	border-radius: var(--radius);
 
 	&:focus-visible {
-		box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 50%, transparent);
+		outline: 2px solid var(--color-link);
+		outline-offset: 0;
 	}
 }
