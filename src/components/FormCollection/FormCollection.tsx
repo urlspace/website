@@ -20,6 +20,8 @@ function normalizeName(name: string) {
 	return name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
+
 function FormCollection({
 	collection,
 	collections,
@@ -252,7 +254,7 @@ function FormCollection({
 				{saved.password !== null ? (
 					<>
 						<Stack gap={0.5}>
-							<p role="status">
+							<p tabIndex={-1} ref={focusOnMount}>
 								Collection saved. It's password protected at this address:
 							</p>
 							<CopyBox value={saved.url} label="Public URL" />
@@ -264,7 +266,9 @@ function FormCollection({
 					</>
 				) : (
 					<Stack gap={0.5}>
-						<p role="status">Collection saved. It's public at this address:</p>
+						<p tabIndex={-1} ref={focusOnMount}>
+							Collection saved. It's public at this address:
+						</p>
 						<CopyBox value={saved.url} label="Public URL" />
 					</Stack>
 				)}
