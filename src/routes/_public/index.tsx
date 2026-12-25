@@ -13,7 +13,7 @@ function App() {
 	const country = Route.useLoaderData();
 
 	return (
-		<main>
+		<main id="main">
 			<Intro hasSession={hasSession} />
 			<Features />
 			<About />

@@ -79,7 +79,9 @@ function Docs({ children }: { children: React.ReactNode }) {
 				</div>
 
 				<div className={styles.mainContainer}>
-					<main className={styles.main}>{children}</main>
+					<main id="main" className={styles.main}>
+						{children}
+					</main>
 				</div>
 			</div>
 			<Drawer open={isNavOpen} onClose={() => setIsNavOpen(false)} title="Docs">

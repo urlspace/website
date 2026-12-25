@@ -1,7 +1,14 @@
 import styles from "./Page.module.css";
 
 function Page({ children }: { children: React.ReactNode }) {
-	return <div className={styles.page}>{children}</div>;
+	return (
+		<div className={styles.page}>
+			<a href="#main" className={styles.skip}>
+				Skip to content
+			</a>
+			{children}
+		</div>
+	);
 }
 
 function PageHeader({ children }: { children: React.ReactNode }) {
@@ -9,7 +16,11 @@ function PageHeader({ children }: { children: React.ReactNode }) {
 }
 
 function PageMain({ children }: { children: React.ReactNode }) {
-	return <main className={styles.main}>{children}</main>;
+	return (
+		<main id="main" className={styles.main}>
+			{children}
+		</main>
+	);
 }
 
 function PageFooter({ children }: { children: React.ReactNode }) {

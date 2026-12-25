@@ -1,7 +1,11 @@
 import styles from "./Public.module.css";
 
 function Public({ children }: { children: React.ReactNode }) {
-	return <main className={styles.wrapper}>{children}</main>;
+	return (
+		<main id="main" className={styles.wrapper}>
+			{children}
+		</main>
+	);
 }
 
 // header
