@@ -334,8 +334,6 @@ function FormLink({
 			}
 		}
 
-		setError(null);
-
 		try {
 			let collectionId = collection;
 			if (collection === newCollectionValue && createdCollection) {

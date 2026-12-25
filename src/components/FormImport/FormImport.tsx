@@ -48,8 +48,6 @@ function FormImport() {
 			return;
 		}
 
-		setError(null);
-
 		try {
 			const res = await fetch(`${import.meta.env.VITE_API_URL}/tools/import`, {
 				method: "POST",

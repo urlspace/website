@@ -21,7 +21,6 @@ function FormDisplayName({
 			return;
 		}
 
-		setError(null);
 		try {
 			const res = await fetch(
 				`${import.meta.env.VITE_API_URL}/me/update-display-name`,

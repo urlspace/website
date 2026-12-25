@@ -19,7 +19,6 @@ function FormDeleteAccount({
 	const [password, setPassword] = useState("");
 
 	async function handleSubmit({ setError }: SubmitHelpers) {
-		setError(null);
 		try {
 			const res = await fetch(`${import.meta.env.VITE_API_URL}/me`, {
 				method: "DELETE",

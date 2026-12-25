@@ -21,7 +21,6 @@ function FormDeleteCollection({
 	const [cascade, setCascade] = useState(false);
 
 	async function handleSubmit({ setError }: SubmitHelpers) {
-		setError(null);
 		try {
 			await onDelete(cascade);
 			onClose();

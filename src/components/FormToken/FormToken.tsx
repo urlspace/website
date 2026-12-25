@@ -14,7 +14,6 @@ function FormToken({ email }: { email: string }) {
 	const [rawToken, setRawToken] = useState<string | null>(null);
 
 	async function handleSubmit({ setError }: SubmitHelpers) {
-		setError(null);
 		try {
 			const res = await fetch(`${import.meta.env.VITE_API_URL}/tokens`, {
 				method: "POST",

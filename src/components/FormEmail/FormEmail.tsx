@@ -19,7 +19,6 @@ function FormEmail({
 	const [step, setStep] = useState<"request" | "confirm">("request");
 
 	async function handleRequestSubmit({ setError }: SubmitHelpers) {
-		setError(null);
 		try {
 			const res = await fetch(
 				`${import.meta.env.VITE_API_URL}/me/update-email`,
@@ -68,7 +67,6 @@ function FormEmail({
 	}
 
 	async function handleConfirmSubmit({ setError }: SubmitHelpers) {
-		setError(null);
 		try {
 			const res = await fetch(
 				`${import.meta.env.VITE_API_URL}/me/update-email-confirm`,

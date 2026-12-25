@@ -62,7 +62,6 @@ function FormTag({
 			return;
 		}
 
-		setError(null);
 		try {
 			const res = await fetch(
 				isEdit
