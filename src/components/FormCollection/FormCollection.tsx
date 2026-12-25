@@ -134,7 +134,6 @@ function FormCollection({
 			return;
 		}
 
-		setError(null);
 		try {
 			const res = await fetch(
 				isEdit
@@ -264,14 +263,10 @@ function FormCollection({
 						</Stack>
 					</>
 				) : (
-					<>
-						<Stack gap={0.5}>
-							<p role="status">
-								Collection saved. It's public at this address:
-							</p>
-							<CopyBox value={saved.url} label="Public URL" />
-						</Stack>
-					</>
+					<Stack gap={0.5}>
+						<p role="status">Collection saved. It's public at this address:</p>
+						<CopyBox value={saved.url} label="Public URL" />
+					</Stack>
 				)}
 				<ButtonBiggie text="Done" type="button" onClick={onClose} />
 			</Stack>
@@ -391,9 +386,9 @@ function FormCollection({
 						href="https://www.w3.org/Provider/Style/URI"
 						target="_blank"
 						rel="noreferrer"
-						aria-description="Opens in a new tab"
 					>
 						"Cool URIs don't change"
+						<span className="visually-hidden"> (opens in a new tab)</span>
 					</a>{" "}
 					in 1998. Think twice before changing the slug for this public
 					collection.
