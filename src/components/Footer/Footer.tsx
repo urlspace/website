@@ -11,14 +11,14 @@ function Footer() {
 			<MenuElsewhere />
 			<MenuTheme />
 			<ul className={styles.navList}>
-				<li>© 2026 url.space</li>
+				<li>© {new Date().getFullYear()} url.space</li>
 				<li>
-					<Link className={styles.link} to="/privacy-policy">
-						Privacy Policy
+					<Link to="/privacy-policy">
+						Privacy policy
 					</Link>
 				</li>
 				<li>
-					<Link className={styles.link} to="/terms-of-service">
+					<Link to="/terms-of-service">
 						Terms of service
 					</Link>
 				</li>
