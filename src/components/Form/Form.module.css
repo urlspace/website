@@ -54,11 +54,7 @@
 	}
 
 	&:focus {
-		--outline-color: var(--color-fg);
-
-		box-shadow:
-			0 0 0 2px var(--color-bg),
-			0 0 0 4px color-mix(in srgb, var(--color-link) 50%, transparent);
+		outline: 2px solid var(--color-link);
 	}
 
 	&:disabled {
@@ -129,11 +125,7 @@
 	background-color: light-dark(transparent, var(--color-bg-fade));
 
 	&:has(.fileInput:focus-visible) {
-		--outline-color: var(--color-fg);
-
-		box-shadow:
-			0 0 0 2px var(--color-bg),
-			0 0 0 4px color-mix(in srgb, var(--color-link) 50%, transparent);
+		outline: 2px solid var(--color-link);
 	}
 
 	&:has(.fileInput:disabled) {
@@ -223,7 +215,7 @@
 	}
 
 	&:focus {
-		outline: 2px solid color-mix(in srgb, var(--color-link) 50%, transparent);
+		outline: 2px solid var(--color-link);
 	}
 
 	&:disabled {
@@ -260,7 +252,7 @@
 	}
 
 	&:focus {
-		outline: 2px solid color-mix(in srgb, var(--color-link) 50%, transparent);
+		outline: 2px solid var(--color-link);
 	}
 
 	&:disabled {
@@ -296,7 +288,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid color-mix(in srgb, var(--color-link) 50%, transparent);
+		outline: 2px solid var(--color-link);
 		outline-offset: 2px;
 	}
 
@@ -336,11 +328,7 @@
 	}
 
 	&:focus-within {
-		--outline-color: var(--color-fg);
-
-		box-shadow:
-			0 0 0 2px var(--color-bg),
-			0 0 0 4px color-mix(in srgb, var(--color-link) 50%, transparent);
+		outline: 2px solid var(--color-link);
 	}
 
 	&:has(:disabled) {
