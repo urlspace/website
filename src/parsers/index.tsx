@@ -150,9 +150,9 @@ export const sources: Array<Source> = [
 					href="https://pinboard.in/settings/backup"
 					target="_blank"
 					rel="noreferrer"
-					aria-description="Opens in a new tab"
 				>
 					Pinboard backup page
+					<span className="visually-hidden"> (opens in a new tab)</span>
 				</a>{" "}
 				while signed in to Pinboard.
 			</>,
@@ -174,9 +174,9 @@ export const sources: Array<Source> = [
 					href="https://app.raindrop.io/settings/backups"
 					target="_blank"
 					rel="noreferrer"
-					aria-description="Opens in a new tab"
 				>
 					Raindrop.io backups page
+					<span className="visually-hidden"> (opens in a new tab)</span>
 				</a>{" "}
 				while signed in to Raindrop.io.
 			</>,
@@ -212,9 +212,9 @@ export const sources: Array<Source> = [
 					href="/tools"
 					target="_blank"
 					rel="noreferrer"
-					aria-description="Opens in a new tab"
 				>
 					url.space Tools page
+					<span className="visually-hidden"> (opens in a new tab)</span>
 				</a>{" "}
 				while signed in to the account you're moving from.
 			</>,
