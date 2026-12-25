@@ -50,9 +50,9 @@ function FormDeleteCollection({
 						href="https://www.w3.org/Provider/Style/URI"
 						target="_blank"
 						rel="noreferrer"
-						aria-description="Opens in a new tab"
 					>
 						"Cool URIs don't change"
+						<span className="visually-hidden"> (opens in a new tab)</span>
 					</a>{" "}
 					in 1998. Think twice before deleting this public collection.
 				</Form.Warning>
