@@ -9,7 +9,7 @@
 		box-shadow:
 			inset 1px 0 0 var(--color-border),
 			inset -1px 0 0 var(--color-border);
-		width: min(100% - 1lh, 1400px);
+		width: min(100% - 1rlh, 1400px);
 	}
 }
 
@@ -39,22 +39,23 @@
 
 	@media (width >= 1100px) {
 		display: block;
+		padding-block: 3rlh 1rlh;
 		box-shadow: inset -1px 0 0 var(--color-border);
 	}
 
 	& > nav {
 		position: sticky;
-		top: 0.5rlh;
+		top: calc(var(--size-header));
 	}
 }
 
 .mainContainer {
-	padding-block: 3lh;
+	padding-block: 3rlh;
 	container-type: inline-size;
 }
 
 .main {
-	max-width: min(100% - 2lh, 700px);
+	max-width: min(100% - 2rlh, 700px);
 	margin-inline: auto;
 	display: flex;
 	flex-direction: column;
@@ -78,10 +79,6 @@
 	flex-direction: column;
 	gap: 1rlh;
 	padding: 1rlh;
-
-	@media (width >= 1100px) {
-		padding: 3rlh 1rlh;
-	}
 
 	ul {
 		list-style: none;
