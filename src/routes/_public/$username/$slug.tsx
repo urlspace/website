@@ -119,7 +119,6 @@ function PublicCollectionLocked() {
 	const [password, setPassword] = React.useState("");
 
 	async function handleUnlock({ setError }: SubmitHelpers) {
-		setError(null);
 		try {
 			const result = await unlockPublicCollection({
 				data: { username, slug, password },
@@ -229,8 +228,6 @@ function PublicCollectionView({
 			setError("You already have a collection with that name.");
 			return;
 		}
-
-		setError(null);
 
 		try {
 			const res = await fetch(

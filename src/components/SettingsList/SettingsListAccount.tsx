@@ -5,7 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { useState } from "react";
 
-import type { User } from "#/queries/me.ts";
+import { meQueryOptions, type User } from "#/queries/me.ts";
 import {
 	type SubscriptionRow,
 	subscriptionsQueryOptions,
@@ -97,7 +97,7 @@ function SettingsListAccount({
 		},
 		onSuccess: (url) => {
 			if (url === null) {
-				return queryClient.invalidateQueries({ queryKey: ["me"] });
+				return queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });
 			}
 			window.location.assign(url);
 		},

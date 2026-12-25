@@ -38,8 +38,6 @@ function SignUp() {
 	const [done, setDone] = useState(false);
 
 	async function handleSubmit({ setError }: SubmitHelpers) {
-		setError(null);
-
 		const emailLocalPart = email.split("@")[0] ?? "";
 		if (containsContext(password, username, emailLocalPart)) {
 			setError("Password cannot contain your username or email.");

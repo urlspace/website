@@ -6,6 +6,7 @@ import {
 import { useState } from "react";
 
 import { countryQueryOptions } from "#/queries/country.ts";
+import { meQueryOptions } from "#/queries/me.ts";
 import { getLocalPrice } from "#/utils/getLocalPrice.ts";
 
 import ButtonLinkLike from "../ButtonLinkLike/ButtonLinkLike.tsx";
@@ -48,7 +49,7 @@ function Upgrade({ returnTo }: { returnTo: "dashboard" | "settings" }) {
 		},
 		onSuccess: (url) => {
 			if (url === null) {
-				return queryClient.invalidateQueries({ queryKey: ["me"] });
+				return queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });
 			}
 			window.location.assign(url);
 		},

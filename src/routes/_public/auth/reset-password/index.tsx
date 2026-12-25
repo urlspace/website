@@ -26,8 +26,6 @@ function ResetPassword() {
 	const [email, setEmail] = useState("");
 
 	async function handleSubmit({ setError }: SubmitHelpers) {
-		setError(null);
-
 		try {
 			const res = await fetch(
 				`${import.meta.env.VITE_API_URL}/auth/reset-password-request`,
