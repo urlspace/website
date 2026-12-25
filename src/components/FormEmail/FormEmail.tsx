@@ -123,7 +123,7 @@ function FormEmail({
 		return (
 			<Form onSubmit={handleConfirmSubmit}>
 				<p>
-					We emailed a confirmation code to {email}. Enter it below to finish
+					A confirmation code is on its way to {email}. Enter it below to finish
 					changing your email.
 				</p>
 				<Form.Input
@@ -156,7 +156,7 @@ function FormEmail({
 				hidden
 			/>
 			<p>
-				We'll email a confirmation code to your new address. Nothing changes
+				A confirmation code will be sent to your new address. Nothing changes
 				until you enter it below.
 			</p>
 			<Form.Input
