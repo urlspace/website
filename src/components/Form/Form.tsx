@@ -110,10 +110,12 @@ function Input({
 		name,
 		!!description,
 	);
+	const isDisabled = disabled || loading;
+
 	return (
 		<div className={styles.field}>
 			<label
-				className={[styles.label, disabled && styles.labelDisabled]
+				className={[styles.label, isDisabled && styles.labelDisabled]
 					.filter(Boolean)
 					.join(" ")}
 				htmlFor={inputId}
@@ -132,7 +134,7 @@ function Input({
 				data-bwignore={ignorePasswordManagers || undefined}
 				data-form-type={ignorePasswordManagers ? "other" : undefined}
 				data-lpignore={ignorePasswordManagers || undefined}
-				disabled={disabled || loading}
+				disabled={isDisabled}
 				enterKeyHint={enterKeyHint}
 				id={inputId}
 				inputMode={inputMode}
@@ -189,6 +191,8 @@ function Checkbox({
 		name,
 		!!description,
 	);
+	const isDisabled = disabled || loading;
+
 	return (
 		<div className={styles.field}>
 			<div className={styles.checkboxWrapper}>
@@ -197,7 +201,7 @@ function Checkbox({
 					type="checkbox"
 					id={inputId}
 					name={name}
-					disabled={disabled || loading}
+					disabled={isDisabled}
 					onChange={(e) => onChange(e.target.checked)}
 					checked={value}
 					className={styles.checkbox}
@@ -205,7 +209,7 @@ function Checkbox({
 				/>
 
 				<label
-					className={[styles.label, disabled && styles.labelDisabled]
+					className={[styles.label, isDisabled && styles.labelDisabled]
 						.filter(Boolean)
 						.join(" ")}
 					htmlFor={inputId}

@@ -58,7 +58,7 @@ function RadioGroup<T extends string>({
 							<label
 								className={[
 									styles.label,
-									(disabled || option.disabled) && styles.labelDisabled,
+									(disabled || option.disabled || loading) && styles.labelDisabled,
 								]
 									.filter(Boolean)
 									.join(" ")}
