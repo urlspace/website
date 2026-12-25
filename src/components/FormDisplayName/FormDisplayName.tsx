@@ -84,6 +84,8 @@ function FormDisplayName({
 				value={value}
 				minLength={1}
 				maxLength={50}
+				pattern="[^\p{Cc}]{1,50}"
+				description="1 to 50 characters."
 			/>
 			<Form.Submit text="Save changes" textLoading="Saving..." />
 		</Form>
