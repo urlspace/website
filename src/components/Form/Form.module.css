@@ -291,30 +291,27 @@
 	border-radius: var(--radius);
 	display: inline-block;
 
-	&:hover {
-		color: var(--color-bg-fade);
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 4px;
-		cursor: pointer;
-	}
-
 	&:focus-visible {
 		outline: 2px solid var(--color-link);
 		outline-offset: 2px;
 	}
 
-	&:active {
-		color: color-mix(in srgb, var(--color-bg-fade) 50%, transparent);
-	}
-
 	&[aria-disabled="true"] {
 		opacity: 0.75;
 		cursor: not-allowed;
+	}
 
-		&:hover {
-			text-decoration: none;
+	@media (hover: hover) and (pointer: fine) {
+		&:hover:not([aria-disabled="true"]) {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 4px;
+			cursor: pointer;
 		}
+	}
+
+	&:active:not([aria-disabled="true"]) {
+		color: color-mix(in srgb, var(--color-bg-fade) 50%, transparent);
 	}
 }
 
