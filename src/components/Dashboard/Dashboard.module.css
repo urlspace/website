@@ -212,8 +212,6 @@
 
 	@media (width >= 1100px) {
 		display: block;
-		font-weight: 500;
-		border-radius: var(--radius);
 	}
 
 	&:not(:focus) {
@@ -235,7 +233,7 @@
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
 		text-underline-offset: 4px;
-		font-weight: 500;
+		font-weight: 700;
 	}
 }
 
