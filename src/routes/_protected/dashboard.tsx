@@ -183,6 +183,14 @@ function PageDashboard() {
 		string | undefined
 	>(undefined);
 
+	// deleting collection/tag dialogs
+	const [deletingCollection, setDeletingCollection] =
+		useState<CollectionRow | null>(null);
+	const [isDeleteCollectionOpen, setIsDeleteCollectionOpen] = useState(false);
+	const [deletingTag, setDeletingTag] = useState<TagRow | null>(null);
+	const [isDeleteTagOpen, setIsDeleteTagOpen] = useState(false);
+	const focusAfterDeleteRef = useRef<HTMLElement | null>(null);
+
 	// additional global state
 	const signingOut = useRef(false);
 	const [criticalError, setCriticalError] = useState<string | null>(null);
@@ -270,14 +278,6 @@ function PageDashboard() {
 			replace: true,
 		});
 	}
-
-	// deleting collection/tag dialogs
-	const [deletingCollection, setDeletingCollection] =
-		useState<CollectionRow | null>(null);
-	const [isDeleteCollectionOpen, setIsDeleteCollectionOpen] = useState(false);
-	const [deletingTag, setDeletingTag] = useState<TagRow | null>(null);
-	const [isDeleteTagOpen, setIsDeleteTagOpen] = useState(false);
-	const focusAfterDeleteRef = useRef<HTMLElement | null>(null);
 
 	function focusTargetAfterDelete(button: HTMLElement) {
 		const item = button.closest("menu")?.closest("li");
