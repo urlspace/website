@@ -501,7 +501,7 @@ function PageDashboard() {
 	}
 
 	useKeyboardShortcuts({
-		getTitles: () => getTitles(linksRef.current),
+		getTitles: () => (isPlaceholderData ? [] : getTitles(linksRef.current)),
 		onShowShortcuts: () => setIsShortcutsOpen(true),
 		onAddLink: openAddLink,
 		onRefresh: () => void refresh(),
