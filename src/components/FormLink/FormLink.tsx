@@ -532,11 +532,14 @@ function FormLink({
 					previewUrl(url);
 				}}
 				onChange={setUrl}
-				onDrop={(e) => {
-					previewUrl(e.dataTransfer.getData("text"));
-				}}
-				onPaste={(e) => {
-					previewUrl(e.clipboardData.getData("text"));
+				onInput={(e) => {
+					const { inputType } = e.nativeEvent;
+					if (
+						inputType === "insertFromPaste" ||
+						inputType === "insertFromDrop"
+					) {
+						previewUrl(e.currentTarget.value);
+					}
 				}}
 				placeholder="https://alistapart.com/article/responsive-web-design/"
 				required

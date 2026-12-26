@@ -73,8 +73,7 @@ function Input({
 	name,
 	onBlur,
 	onChange,
-	onDrop,
-	onPaste,
+	onInput,
 	pattern,
 	placeholder,
 	required,
@@ -97,8 +96,7 @@ function Input({
 	name: string;
 	onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
 	onChange: (value: string) => void;
-	onDrop?: (e: React.DragEvent<HTMLInputElement>) => void;
-	onPaste?: (e: React.ClipboardEvent<HTMLInputElement>) => void;
+	onInput?: (e: React.InputEvent<HTMLInputElement>) => void;
 	pattern?: string;
 	placeholder?: string;
 	required?: boolean;
@@ -143,8 +141,7 @@ function Input({
 				name={name}
 				onBlur={onBlur}
 				onChange={(e) => onChange(e.target.value)}
-				onDrop={onDrop}
-				onPaste={onPaste}
+				onInput={onInput}
 				pattern={pattern}
 				placeholder={placeholder}
 				// React's autoFocus only calls focus() on mount, which does nothing
