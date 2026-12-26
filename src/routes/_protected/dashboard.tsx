@@ -279,8 +279,8 @@ function PageDashboard() {
 	const [isDeleteTagOpen, setIsDeleteTagOpen] = useState(false);
 	const focusAfterDeleteRef = useRef<HTMLElement | null>(null);
 
-	function focusTargetAfterDelete(button?: HTMLElement) {
-		const item = button?.closest("menu")?.closest("li");
+	function focusTargetAfterDelete(button: HTMLElement) {
+		const item = button.closest("menu")?.closest("li");
 		const sibling = item?.nextElementSibling ?? item?.previousElementSibling;
 		return (
 			sibling?.querySelector<HTMLElement>("button") ??
@@ -371,7 +371,7 @@ function PageDashboard() {
 	});
 
 	function handleDeleteCollection(c: CollectionRow, button?: HTMLElement) {
-		const target = focusTargetAfterDelete(button);
+		const target = button ? focusTargetAfterDelete(button) : linksRef.current;
 		setCriticalError(null);
 		if (c.count > 0) {
 			focusAfterDeleteRef.current = target ?? null;
@@ -392,7 +392,7 @@ function PageDashboard() {
 		);
 	}
 
-	function handleDeleteTag(t: TagRow, button?: HTMLElement) {
+	function handleDeleteTag(t: TagRow, button: HTMLElement) {
 		const target = focusTargetAfterDelete(button);
 		setCriticalError(null);
 		if (t.count > 0) {
