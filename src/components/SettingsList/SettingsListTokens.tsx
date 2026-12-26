@@ -39,9 +39,9 @@ function SettingsListTokens() {
 
 			if (!res.ok) throw new Error(`revoke token failed: ${res.status}`);
 		},
-		onSuccess: () => {
+		onSuccess: async () => {
+			await queryClient.invalidateQueries({ queryKey: tokensQueryKey });
 			setIsRevokeOpen(false);
-			queryClient.invalidateQueries({ queryKey: tokensQueryKey });
 		},
 		onError: () => {
 			setIsRevokeOpen(false);

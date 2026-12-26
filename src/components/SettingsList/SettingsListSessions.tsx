@@ -168,16 +168,16 @@ function SettingsListSessions() {
 					setErrorMessage(null);
 					setIsDeleteAllOpen(true);
 				}}
-				text="Sign out on all devices"
+				text="Sign out of all devices"
 			/>
 
 			<Dialog
 				open={revokeCurrentSessionId !== null}
 				onClose={() => setRevokeCurrentSessionId(null)}
-				title="Sign out on this device?"
+				title="Sign out of this device?"
 			>
 				<Stack>
-					<p>This will sign you out on this device immediately.</p>
+					<p>This will sign you out of this device immediately.</p>
 					<ButtonBiggie
 						ariaDisabled={isDeleting}
 						text={deleteSession.isPending ? "Signing out..." : "Sign out"}
@@ -196,7 +196,7 @@ function SettingsListSessions() {
 			<Dialog
 				open={isDeleteAllOpen}
 				onClose={() => setIsDeleteAllOpen(false)}
-				title="Sign out on all devices?"
+				title="Sign out of all devices?"
 			>
 				<Stack>
 					<p>This will sign you out of every device, including this one.</p>
@@ -205,7 +205,7 @@ function SettingsListSessions() {
 						text={
 							deleteAllSessions.isPending
 								? "Signing out..."
-								: "Sign out on all devices"
+								: "Sign out of all devices"
 						}
 						onClick={() => deleteAllSessions.mutate()}
 					/>

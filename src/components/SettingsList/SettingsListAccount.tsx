@@ -143,6 +143,38 @@ function SettingsListAccount({
 		},
 	});
 
+	const isRedirectingToPortal =
+		createPortal.isPending || createPortal.isSuccess;
+	const isRedirectingToCheckout =
+		createCheckout.isPending || createCheckout.isSuccess;
+	let accountAction: React.ReactNode = null;
+	if (user.isAdmin || isPaymentProcessing) {
+		accountAction = null;
+	} else if (user.isUnlimited && activeSubscription) {
+		accountAction = (
+			<ButtonAction
+				ariaLabel="Manage subscription"
+				disabled={isRedirectingToPortal}
+				onClick={() => {
+					setErrorMessage(null);
+					createPortal.mutate();
+				}}
+				text={isRedirectingToPortal ? "Redirecting..." : "Manage"}
+			/>
+		);
+	} else if (!user.isUnlimited) {
+		accountAction = (
+			<ButtonAction
+				disabled={isRedirectingToCheckout}
+				onClick={() => {
+					setErrorMessage(null);
+					createCheckout.mutate();
+				}}
+				text={isRedirectingToCheckout ? "Redirecting..." : "Upgrade account"}
+			/>
+		);
+	}
+
 	return (
 		<>
 			{errorMessage ? (
@@ -231,42 +263,9 @@ function SettingsListAccount({
 										activeSubscription,
 									)}
 						</span>
-						{user.isAdmin || isPaymentProcessing ? null : user.isUnlimited ? (
-							activeSubscription ? (
-								<span className={styles.action}>
-									<ButtonAction
-										ariaLabel="Manage subscription"
-										disabled={createPortal.isPending || createPortal.isSuccess}
-										onClick={() => {
-											setErrorMessage(null);
-											createPortal.mutate();
-										}}
-										text={
-											createPortal.isPending || createPortal.isSuccess
-												? "Redirecting..."
-												: "Manage"
-										}
-									/>
-								</span>
-							) : null
-						) : (
-							<span className={styles.action}>
-								<ButtonAction
-									disabled={
-										createCheckout.isPending || createCheckout.isSuccess
-									}
-									onClick={() => {
-										setErrorMessage(null);
-										createCheckout.mutate();
-									}}
-									text={
-										createCheckout.isPending || createCheckout.isSuccess
-											? "Redirecting..."
-											: "Upgrade account"
-									}
-								/>
-							</span>
-						)}
+						{accountAction ? (
+							<span className={styles.action}>{accountAction}</span>
+						) : null}
 					</dd>
 				</div>
 
