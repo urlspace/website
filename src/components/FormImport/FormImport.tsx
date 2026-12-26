@@ -214,6 +214,14 @@ function ImportAction({
 	existingCollections: Array<CollectionRow>;
 	existingTags: Array<TagRow>;
 }) {
+	if (parsed.links.length === 0) {
+		return (
+			<Form.Warning>
+				There are no links to import in this file. Choose a different file.
+			</Form.Warning>
+		);
+	}
+
 	const existingCollectionNames = new Set(
 		existingCollections.map((collection) => collection.name.toLowerCase()),
 	);
@@ -256,6 +264,13 @@ function ImportAction({
 
 		return (
 			<>
+				{parsed.skipped.length > 0 ? (
+					<Form.Warning>
+						{parsed.skipped.length === 1
+							? "1 bookmark can't be imported because url.space doesn't support this type of link."
+							: `${parsed.skipped.length} bookmarks can't be imported because url.space doesn't support these types of links.`}
+					</Form.Warning>
+				) : null}
 				{hasPublicDestination ? (
 					<Form.Warning>
 						Your import includes folders with the same names as collections in
@@ -277,8 +292,8 @@ function ImportAction({
 
 	return (
 		<Form.Warning>
-			Free account is limited to {listFormat.format(limits)}. Your import would
-			exceed these limits ({totals.join(", ")}). Import a smaller collection or
+			A free account is limited to {listFormat.format(limits)}. Your import
+			would exceed these limits ({listFormat.format(totals)}). Import a smaller collection or
 			upgrade your account.
 		</Form.Warning>
 	);
