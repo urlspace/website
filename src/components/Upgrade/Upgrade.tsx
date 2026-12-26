@@ -49,12 +49,16 @@ function Upgrade({ returnTo }: { returnTo: "dashboard" | "settings" }) {
 		},
 		onSuccess: (url) => {
 			if (url === null) {
-				return queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });
+				return queryClient.invalidateQueries({
+					queryKey: meQueryOptions.queryKey,
+				});
 			}
 			window.location.assign(url);
 		},
 		onError: () => {
-			setUpgradeError("We couldn't start the upgrade. Please try again.");
+			setUpgradeError(
+				"The upgrade couldn't be started. Try again in a moment.",
+			);
 		},
 	});
 	const isRedirecting = createCheckout.isPending || createCheckout.isSuccess;

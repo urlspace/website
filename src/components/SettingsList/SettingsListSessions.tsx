@@ -61,9 +61,11 @@ function SettingsListSessions() {
 		onError: (_error, variables) => {
 			if (variables.isCurrent) {
 				setRevokeCurrentSessionId(null);
-				setErrorMessage("We couldn't sign you out. Please try again.");
+				setErrorMessage("Signing out failed. Try again in a moment.");
 			} else {
-				setErrorMessage("We couldn't sign out that device. Please try again.");
+				setErrorMessage(
+					"That device couldn't be signed out. Try again in a moment.",
+				);
 			}
 		},
 	});
@@ -91,7 +93,9 @@ function SettingsListSessions() {
 		},
 		onError: () => {
 			setIsDeleteAllOpen(false);
-			setErrorMessage("We couldn't sign out on all devices. Please try again.");
+			setErrorMessage(
+				"Signing out of all devices failed. Try again in a moment.",
+			);
 		},
 	});
 

@@ -385,7 +385,7 @@ function PageDashboard() {
 				onSuccess: () => target?.focus(),
 				onError: () =>
 					setCriticalError(
-						`We couldn't delete collection "${c.name}". Please try again.`,
+						`Collection "${c.name}" couldn't be deleted. Try again in a moment.`,
 					),
 			},
 		);
@@ -407,7 +407,7 @@ function PageDashboard() {
 				onSuccess: () => target?.focus(),
 				onError: () =>
 					setCriticalError(
-						`We couldn't delete tag "${t.name}". Please try again.`,
+						`Tag "${t.name}" couldn't be deleted. Try again in a moment.`,
 					),
 			},
 		);
@@ -478,7 +478,7 @@ function PageDashboard() {
 	const links = linksResponse?.data ?? [];
 	const displayedError =
 		criticalError ??
-		(isError ? "We couldn't load your links. Try again in a moment." : null);
+		(isError ? "Your links couldn't be loaded. Try again in a moment." : null);
 
 	const linksRef = useRef<HTMLElement>(null);
 
@@ -572,7 +572,7 @@ function PageDashboard() {
 			});
 
 			if (!res.ok && res.status !== 401) {
-				setCriticalError("We couldn't sign you out. Please try again.");
+				setCriticalError("Signing out failed. Try again in a moment.");
 				return;
 			}
 
@@ -582,7 +582,9 @@ function PageDashboard() {
 			await router.invalidate();
 			await router.navigate({ to: "/auth/signin", replace: true });
 		} catch {
-			setCriticalError("We couldn't finish signing you out. Please try again.");
+			setCriticalError(
+				"Signing out couldn't be finished. Try again in a moment.",
+			);
 		} finally {
 			signingOut.current = false;
 		}

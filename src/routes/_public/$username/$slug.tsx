@@ -253,7 +253,7 @@ function PublicCollectionView({
 					await router.invalidate();
 				} catch {
 					setCloneError(
-						"Your session expired, but we couldn't refresh your sign-in state. Reload the page and sign in again.",
+						"Your session expired. Reload the page and sign in again.",
 					);
 				}
 				return;
@@ -296,7 +296,7 @@ function PublicCollectionView({
 						break;
 					default:
 						setError(
-							"We couldn't confirm whether the collection was cloned. Check your collections before trying again.",
+							"It isn't clear whether the collection was cloned. Check your collections before trying again.",
 						);
 				}
 				return;
@@ -318,7 +318,7 @@ function PublicCollectionView({
 			});
 		} catch {
 			setError(
-				"We couldn't confirm whether the collection was cloned. Check your collections before trying again.",
+				"It isn't clear whether the collection was cloned. Check your collections before trying again.",
 			);
 		}
 	}

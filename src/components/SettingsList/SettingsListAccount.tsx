@@ -97,12 +97,16 @@ function SettingsListAccount({
 		},
 		onSuccess: (url) => {
 			if (url === null) {
-				return queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });
+				return queryClient.invalidateQueries({
+					queryKey: meQueryOptions.queryKey,
+				});
 			}
 			window.location.assign(url);
 		},
 		onError: () => {
-			setErrorMessage("We couldn't start the upgrade. Please try again.");
+			setErrorMessage(
+				"The upgrade couldn't be started. Try again in a moment.",
+			);
 		},
 	});
 
@@ -134,7 +138,7 @@ function SettingsListAccount({
 		},
 		onError: () => {
 			setErrorMessage(
-				"We couldn't open subscription management. Please try again.",
+				"Subscription management couldn't be opened. Try again in a moment.",
 			);
 		},
 	});

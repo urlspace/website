@@ -45,7 +45,7 @@ function SettingsListTokens() {
 		},
 		onError: () => {
 			setIsRevokeOpen(false);
-			setErrorMessage("We couldn't remove that token. Please try again.");
+			setErrorMessage("That token couldn't be removed. Try again in a moment.");
 		},
 	});
 
