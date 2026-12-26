@@ -1,4 +1,5 @@
 import {
+	keepPreviousData,
 	useMutation,
 	useQuery,
 	useQueryClient,
@@ -469,11 +470,17 @@ function PageDashboard() {
 		setIsEditTagOpen(true);
 	}
 
+	// Keeps the current page on screen while the next one loads, so Pagination
+	// and the focused Previous or Next button stay mounted.
 	const {
 		data: linksResponse,
 		isPending,
 		isError,
-	} = useQuery(linksQueryOptions(toLinkFilters(parsedQuery, page)));
+		isPlaceholderData,
+	} = useQuery({
+		...linksQueryOptions(toLinkFilters(parsedQuery, page)),
+		placeholderData: keepPreviousData,
+	});
 	const totalResults = linksResponse?.pagination.totalCount;
 	const links = linksResponse?.data ?? [];
 	const displayedError =
@@ -487,7 +494,7 @@ function PageDashboard() {
 	// is in flight (debounce pending or results loading), otherwise focus
 	// would land on a stale result that unmounts when data arrives.
 	function focusFirstResult() {
-		if (query !== value.trim() || isPending) {
+		if (query !== value.trim() || isPending || isPlaceholderData) {
 			return;
 		}
 		getTitles(linksRef.current)[0]?.focus();
@@ -629,6 +636,46 @@ function PageDashboard() {
 		/>
 	);
 
+	let linksContent: React.ReactNode = null;
+	if (links.length) {
+		linksContent = (
+			<Dashboard.MainLinksList>
+				{links.map((link, index) => (
+					<li
+						key={link.id}
+						onFocus={() => {
+							lastFocusedRef.current = { id: link.id, index };
+						}}
+					>
+						<LinkCard
+							link={link}
+							query={parsedQuery.text}
+							onEdit={openEditLink}
+							onError={setCriticalError}
+							onTagClick={(tagId) => {
+								const next = setTagFilters("", tags, [tagId]);
+								setValue(next);
+								applyQuery(next);
+							}}
+							onCollectionClick={(collectionId) => {
+								const next = setCollectionFilter("", collections, collectionId);
+								setValue(next);
+								applyQuery(next);
+							}}
+						/>
+					</li>
+				))}
+			</Dashboard.MainLinksList>
+		);
+	} else if (linksResponse && !isError) {
+		linksContent = (
+			<DashboardEmpty
+				newAccount={user.stats.linksCount === 0}
+				onAddLink={openAddLink}
+			/>
+		);
+	}
+
 	return (
 		<Dashboard>
 			<Dashboard.SkipMain />
@@ -688,7 +735,10 @@ function PageDashboard() {
 						responseTime={linksResponse?.meta.durationMs}
 					/>
 					<output className="visually-hidden" aria-atomic="true">
-						{!isPending && !isError && totalResults !== undefined ? (
+						{!isPending &&
+						!isPlaceholderData &&
+						!isError &&
+						totalResults !== undefined ? (
 							<span key={query}>
 								{totalResults === 0
 									? "No links found."
@@ -712,47 +762,8 @@ function PageDashboard() {
 					/>
 				) : null}
 
-				<Dashboard.MainLinks ref={linksRef}>
-					{isPending ? (
-						<p>Loading...</p>
-					) : links.length ? (
-						<Dashboard.MainLinksList>
-							{links.map((link, index) => (
-								<li
-									key={link.id}
-									onFocus={() => {
-										lastFocusedRef.current = { id: link.id, index };
-									}}
-								>
-									<LinkCard
-										link={link}
-										query={parsedQuery.text}
-										onEdit={openEditLink}
-										onError={setCriticalError}
-										onTagClick={(tagId) => {
-											const next = setTagFilters("", tags, [tagId]);
-											setValue(next);
-											applyQuery(next);
-										}}
-										onCollectionClick={(collectionId) => {
-											const next = setCollectionFilter(
-												"",
-												collections,
-												collectionId,
-											);
-											setValue(next);
-											applyQuery(next);
-										}}
-									/>
-								</li>
-							))}
-						</Dashboard.MainLinksList>
-					) : isError ? null : (
-						<DashboardEmpty
-							newAccount={user.stats.linksCount === 0}
-							onAddLink={openAddLink}
-						/>
-					)}
+				<Dashboard.MainLinks ref={linksRef} busy={isPlaceholderData}>
+					{linksContent}
 				</Dashboard.MainLinks>
 
 				{totalPages && totalPages > 1 ? (
@@ -761,6 +772,7 @@ function PageDashboard() {
 							page={page}
 							totalPages={totalPages}
 							onPageChange={setPage}
+							disabled={isPlaceholderData}
 						/>
 					</Dashboard.Pagination>
 				) : null}

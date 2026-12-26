@@ -6,10 +6,12 @@ function Pagination({
 	page,
 	totalPages,
 	onPageChange,
+	disabled = false,
 }: {
 	page: number;
 	totalPages: number;
 	onPageChange: (page: number) => void;
+	disabled?: boolean;
 }) {
 	return (
 		<div className={styles.pagination}>
@@ -17,7 +19,7 @@ function Pagination({
 			<div className={styles.previous}>
 				<ButtonBiggie
 					text="Previous"
-					ariaDisabled={page <= 1}
+					ariaDisabled={disabled || page <= 1}
 					onClick={() => onPageChange(page - 1)}
 				/>
 			</div>
@@ -27,7 +29,7 @@ function Pagination({
 			<div className={styles.next}>
 				<ButtonBiggie
 					text="Next"
-					ariaDisabled={page >= totalPages}
+					ariaDisabled={disabled || page >= totalPages}
 					onClick={() => onPageChange(page + 1)}
 				/>
 			</div>

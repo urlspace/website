@@ -96,12 +96,20 @@ function DashboardMainCritical({ errorMessage }: { errorMessage: string }) {
 function DashboardMainLinks({
 	children,
 	ref,
+	busy,
 }: {
 	children: React.ReactNode;
 	ref?: React.Ref<HTMLElement>;
+	busy?: boolean;
 }) {
 	return (
-		<section id="main" tabIndex={-1} ref={ref} className={styles.links}>
+		<section
+			id="main"
+			tabIndex={-1}
+			ref={ref}
+			className={styles.links}
+			aria-busy={busy || undefined}
+		>
 			{children}
 		</section>
 	);
