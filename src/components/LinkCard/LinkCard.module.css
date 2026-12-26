@@ -9,7 +9,7 @@
 	transition:
 		opacity 60ms ease,
 		background-color var(--transition-duration) ease;
-	scroll-margin-top: 6rlh;
+	scroll-margin-top: 5.5rlh;
 	scroll-margin-bottom: 1rlh;
 
 	@media (prefers-reduced-motion: reduce) {
