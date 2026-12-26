@@ -192,10 +192,8 @@
 		transition: none;
 	}
 
-	/* The delay stops fast responses from flashing the list. */
 	&[aria-busy="true"] {
 		opacity: 0.5;
-		transition-delay: 150ms;
 	}
 }
 
