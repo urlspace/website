@@ -20,7 +20,7 @@ function Intro({ hasSession }: { hasSession: boolean }) {
 				<div className={styles.content}>
 					<Stack>
 						<Heading text="url.space" level={1} bg="bg" />
-						<p className={styles.description}>
+						<p>
 							A bookmarking service for people who love the web. Save, organise
 							and share links. Open source, no ads, no tracking, no AI. Free for
 							everyday use, unlimited for a small fee.

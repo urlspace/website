@@ -6,7 +6,7 @@
 	view-timeline-inset: 2.5rlh 0;
 
 	&::before {
-		/* mask gradient from left to right */
+		/* fades the dot pattern out towards the top, or towards the left on wide screens */
 		mask-image: linear-gradient(to top, #000 0%, #000 50%, #0000 100%);
 		content: "";
 		position: absolute;
@@ -18,7 +18,7 @@
 			var(--color-bg-fade) 90%,
 			var(--color-fg)
 		);
-		--bg-size: 0.5lh;
+		--bg-size: 0.5rlh;
 
 		background-image: conic-gradient(
 			at var(--bg-s-size) var(--bg-s-size),
