@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Form, Heading, Stack } from "#/components";
 import type { SubmitHelpers } from "#/components/Form/Form";
 
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
+
 export const Route = createFileRoute("/_public/auth/reset-password/$token")({
 	beforeLoad: ({ context }) => {
 		if (context.hasSession)
@@ -79,7 +81,7 @@ function ResetPasswordConfirm() {
 		<Stack gap={2}>
 			<Heading level={1} text="Reset password" />
 			{done ? (
-				<p role="status">
+				<p tabIndex={-1} ref={focusOnMount}>
 					Your password has been reset and you've been signed out of all other
 					devices. You can now <Link to="/auth/signin">sign in</Link> with your
 					new password.

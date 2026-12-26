@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Form, Heading, Stack } from "#/components";
 import type { SubmitHelpers } from "#/components/Form/Form";
 
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
+
 export const Route = createFileRoute("/_public/auth/resend-verification")({
 	beforeLoad: ({ context }) => {
 		if (context.hasSession)
@@ -59,7 +61,7 @@ function ResendVerification() {
 		<Stack gap={2}>
 			<Heading level={1} text="Resend verification" />
 			{done ? (
-				<p role="status">
+				<p tabIndex={-1} ref={focusOnMount}>
 					Sent! Check your inbox and confirm your email address within the next
 					24 hours.
 				</p>

@@ -14,6 +14,8 @@ function containsContext(password: string, ...values: string[]): boolean {
 	});
 }
 
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
+
 export const Route = createFileRoute("/_public/auth/signup/")({
 	beforeLoad: ({ context }) => {
 		if (context.hasSession)
@@ -82,7 +84,7 @@ function SignUp() {
 		<Stack gap={2}>
 			<Heading level={1} text="Sign up" />
 			{done ? (
-				<p role="status">
+				<p tabIndex={-1} ref={focusOnMount}>
 					Check your inbox and confirm your email address within the next 24
 					hours.
 				</p>

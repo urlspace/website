@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Form, Heading, Stack } from "#/components";
 import type { SubmitHelpers } from "#/components/Form/Form";
 
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
+
 export const Route = createFileRoute("/_public/auth/reset-password/")({
 	beforeLoad: ({ context }) => {
 		if (context.hasSession)
@@ -59,7 +61,7 @@ function ResetPassword() {
 		<Stack gap={2}>
 			<Heading level={1} text="Request password reset" />
 			{done ? (
-				<p role="status">
+				<p tabIndex={-1} ref={focusOnMount}>
 					Sent! Check your inbox and click the link within the next hour to set
 					a new password.
 				</p>
