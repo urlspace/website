@@ -1,11 +1,11 @@
 .wrapper {
 	display: grid;
-	gap: 1lh;
+	gap: 1rlh;
 }
 
 .group {
 	display: grid;
-	gap: 0.5lh;
+	gap: 0.5rlh;
 }
 
 .heading {
@@ -19,7 +19,7 @@
 .item {
 	display: flex;
 	justify-content: space-between;
-	gap: 1lh;
+	gap: 1rlh;
 
 	> dd {
 		flex-shrink: 0;
