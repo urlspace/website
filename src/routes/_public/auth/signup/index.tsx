@@ -98,7 +98,7 @@ function SignUp() {
 							maxLength={32}
 							minLength={3}
 							name="username"
-							onChange={setUsername}
+							onChange={(value) => setUsername(value.toLowerCase())}
 							pattern="[a-z0-9]([a-z0-9_\-]*[a-z0-9])?"
 							placeholder="rocky"
 							required

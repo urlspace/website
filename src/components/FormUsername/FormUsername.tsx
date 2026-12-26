@@ -25,6 +25,11 @@ function FormUsername({
 	const [password, setPassword] = useState("");
 
 	async function handleSubmit({ setError }: SubmitHelpers) {
+		if (value === username) {
+			onClose();
+			return;
+		}
+
 		try {
 			const res = await fetch(
 				`${import.meta.env.VITE_API_URL}/me/update-username`,
@@ -66,7 +71,9 @@ function FormUsername({
 				return;
 			}
 
-			await queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });
+			await queryClient.invalidateQueries({
+				queryKey: meQueryOptions.queryKey,
+			});
 
 			onClose();
 		} catch {
@@ -98,7 +105,7 @@ function FormUsername({
 				maxLength={32}
 				minLength={3}
 				name="username"
-				onChange={setValue}
+				onChange={(value) => setValue(value.toLowerCase())}
 				pattern="[a-z0-9]([a-z0-9_\-]*[a-z0-9])?"
 				placeholder="rocky"
 				required
