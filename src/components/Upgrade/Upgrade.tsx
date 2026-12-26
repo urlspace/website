@@ -9,7 +9,7 @@ import { countryQueryOptions } from "#/queries/country.ts";
 import { meQueryOptions } from "#/queries/me.ts";
 import { getLocalPrice } from "#/utils/getLocalPrice.ts";
 
-import ButtonLinkLike from "../ButtonLinkLike/ButtonLinkLike.tsx";
+import { ButtonLinkLike } from "..";
 
 import styles from "./Upgrade.module.css";
 
@@ -72,7 +72,7 @@ function Upgrade({ returnTo }: { returnTo: "dashboard" | "settings" }) {
 						setUpgradeError(null);
 						createCheckout.mutate();
 					}}
-					text="Upgrade to Unlimited"
+					text={isRedirecting ? "Redirecting..." : "Upgrade to Unlimited"}
 				/>{" "}
 				for public and password-protected collections, and no caps on links,
 				tags or collections. {getLocalPrice(30, country)} a year or{" "}
