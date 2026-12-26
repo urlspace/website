@@ -685,7 +685,7 @@ function PageDashboard() {
 						totalResults={totalResults}
 						totalPages={totalPages}
 						currentPage={linksResponse?.pagination.currentPage}
-						linksResponse={linksResponse?.meta.durationMs}
+						responseTime={linksResponse?.meta.durationMs}
 					/>
 					<output className="visually-hidden" aria-atomic="true">
 						{!isPending && !isError && totalResults !== undefined ? (

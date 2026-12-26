@@ -9,6 +9,7 @@
 
 	&::before {
 		content: "·";
+		content: "·" / "";
 		margin-inline: 0.25rem;
 	}
 

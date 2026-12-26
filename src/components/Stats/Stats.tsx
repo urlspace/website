@@ -4,12 +4,12 @@ function Stats({
 	totalResults,
 	currentPage,
 	totalPages,
-	linksResponse,
+	responseTime,
 }: {
 	totalResults: number | undefined;
 	currentPage: number | undefined;
 	totalPages: number | undefined;
-	linksResponse: number | undefined;
+	responseTime: number | undefined;
 }) {
 	return (
 		<dl className={styles.stats}>
@@ -29,10 +29,10 @@ function Stats({
 				</div>
 			) : null}
 
-			{linksResponse !== undefined ? (
+			{responseTime !== undefined ? (
 				<div className={styles.item}>
 					<dt className={styles.term}>Response time</dt>
-					<dd>{linksResponse}ms</dd>
+					<dd>{responseTime}ms</dd>
 				</div>
 			) : null}
 		</dl>
