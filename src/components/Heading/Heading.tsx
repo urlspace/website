@@ -6,7 +6,7 @@ function Heading({
 	id,
 	bg = "bg-content",
 }: {
-	level: 1 | 2 | 3 | 4 | 5 | 6;
+	level: 1 | 2 | 3;
 	text: string;
 	id?: string;
 	bg?: "bg" | "bg-content";
