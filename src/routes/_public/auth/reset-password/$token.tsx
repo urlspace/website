@@ -1,8 +1,7 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { Form, Heading, Stack } from "#/components";
-import type { SubmitHelpers } from "#/components/Form/Form";
+import { Form, Heading, Stack, type SubmitHelpers } from "#/components";
 
 const focusOnMount = (el: HTMLElement | null) => el?.focus();
 
@@ -51,7 +50,9 @@ function ResetPasswordConfirm() {
 			if (!res.ok) {
 				switch (res.status) {
 					case 400:
-						setError("That password doesn't meet our requirements.");
+						setError(
+							"That password doesn't meet the requirements. Use a minimum of 12 characters, and don't include parts of your email address or username.",
+						);
 						break;
 					case 401:
 					case 404:

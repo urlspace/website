@@ -7,8 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { Form, Heading, Stack } from "#/components";
-import type { SubmitHelpers } from "#/components/Form/Form";
+import { Form, Heading, Stack, type SubmitHelpers } from "#/components";
 
 export const Route = createFileRoute("/_public/auth/signin")({
 	beforeLoad: ({ context }) => {

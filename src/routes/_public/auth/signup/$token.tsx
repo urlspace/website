@@ -78,9 +78,9 @@ function Verify() {
 			default:
 				message = (
 					<p>
-						Something went wrong on our end. Please try again in a few minutes,
-						or email me at <a href="mailto:mail@url.space">mail@url.space</a> if
-						the problem persists.
+						Something went wrong. Try again in a few minutes, or email me at{" "}
+						<a href="mailto:mail@url.space">mail@url.space</a> if the problem
+						persists.
 					</p>
 				);
 		}
