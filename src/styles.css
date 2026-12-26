@@ -174,3 +174,9 @@ kbd {
 	white-space: nowrap;
 	border: 0;
 }
+
+/* elements focused from code (tabindex="-1"), like a form's confirmation
+   message, get focus for screen readers without a visible ring */
+[tabindex="-1"]:focus {
+	outline: none;
+}
