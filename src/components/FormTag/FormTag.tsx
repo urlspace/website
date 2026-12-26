@@ -140,7 +140,7 @@ function FormTag({
 				autoFocus
 				label="Tag name"
 				name="tag-name"
-				onChange={setName}
+				onChange={(value) => setName(value.toLowerCase().replace(/\s/g, "-"))}
 				placeholder="system-design"
 				required
 				type="text"
