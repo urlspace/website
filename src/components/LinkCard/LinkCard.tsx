@@ -83,7 +83,7 @@ function LinkCard({
 		},
 		onMutate: () => onError(null),
 		onError: () =>
-			onError("We couldn't update this link. Try again in a moment."),
+			onError("This link couldn't be updated. Try again in a moment."),
 		onSuccess: (_, patch) => {
 			queryClient.setQueriesData<LinksResponse>(
 				{ queryKey: linksQueryKey },
@@ -132,7 +132,7 @@ function LinkCard({
 		},
 		onMutate: () => onError(null),
 		onError: () =>
-			onError("We couldn't delete this link. Try again in a moment."),
+			onError("This link couldn't be deleted. Try again in a moment."),
 		onSuccess: () =>
 			Promise.all([
 				queryClient.invalidateQueries({ queryKey: linksQueryKey }),
