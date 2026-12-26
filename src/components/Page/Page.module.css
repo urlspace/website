@@ -17,26 +17,23 @@
 
 .main {
 	background-color: var(--color-bg);
-	padding: 3lh 1lh;
+	padding: 3rlh 1rlh;
 	margin-inline: auto;
 	display: flex;
 	flex-direction: column;
-	gap: 1lh;
+	gap: 1rlh;
 	width: 100%;
 
 	@media (width >= 900px) {
 		box-shadow:
 			inset 1px 0 0 var(--color-border),
 			inset -1px 0 0 var(--color-border);
-		width: min(100% - 1lh, 1000px);
-		padding-inline: 8lh;
+		width: min(100% - 1rlh, 1000px);
+		padding-inline: 8rlh;
 	}
 }
 
 .skip {
-	border: none;
-	font: inherit;
-
 	&:not(:focus) {
 		position: absolute;
 		width: 1px;
