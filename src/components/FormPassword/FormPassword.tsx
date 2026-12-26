@@ -47,7 +47,9 @@ function FormPassword({
 			if (!res.ok) {
 				switch (res.status) {
 					case 400:
-						setError("That password doesn't meet our requirements.");
+						setError(
+							"That password doesn't meet the requirements. Use a minimum of 12 characters, and don't include parts of your email address or username.",
+						);
 						break;
 					case 401:
 						// Incorrect passwords keep the session; "unauthorized" reloads above.
