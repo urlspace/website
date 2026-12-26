@@ -43,7 +43,7 @@ function PageTools() {
 				<Stack gap={2}>
 					<Heading level={1} text="Tools" />
 
-					<Stack gap={1}>
+					<Stack>
 						<Heading level={2} text="Import" />
 						<p>
 							Import bookmarks from your browser or other bookmarking service.
@@ -61,7 +61,7 @@ function PageTools() {
 
 					<hr />
 
-					<Stack gap={1}>
+					<Stack>
 						<Heading level={2} text="Export" />
 						<p>
 							Your data is yours. Export every link, collection and tag to a

@@ -91,7 +91,7 @@ function PageProfile() {
 				<Stack gap={2}>
 					<Heading level={1} text="Settings" />
 
-					<Stack gap={1}>
+					<Stack>
 						<Heading level={2} text="Account details" id="account-details" />
 						<SettingsListAccount
 							user={user}
@@ -104,7 +104,7 @@ function PageProfile() {
 
 					<hr />
 
-					<Stack gap={1}>
+					<Stack>
 						<Heading level={2} text="Access tokens" id="access-tokens" />
 						<p>
 							Access tokens let another app use your url.space account without
@@ -127,7 +127,7 @@ function PageProfile() {
 
 					<hr />
 
-					<Stack gap={1}>
+					<Stack>
 						<Heading
 							level={2}
 							text="Signed-in devices"
@@ -142,7 +142,7 @@ function PageProfile() {
 
 					<hr />
 
-					<Stack gap={1}>
+					<Stack>
 						<Heading
 							level={2}
 							text="Delete your account"
