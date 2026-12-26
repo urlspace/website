@@ -156,6 +156,7 @@
 	padding: 0.25rlh 0.5rlh;
 	line-height: 1rlh;
 	flex-shrink: 0;
+	font-size: 1rem;
 
 	.file:hover:has(.fileInput:enabled) & {
 		text-decoration: underline;
