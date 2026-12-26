@@ -6,14 +6,22 @@
 	margin: -1rlh;
 	padding: 1rlh;
 	border-radius: var(--radius);
+	outline: 2px solid transparent;
+	outline-offset: -2px;
 	transition:
 		opacity 60ms ease,
-		background-color var(--transition-duration) ease;
+		background-color calc(var(--transition-duration) / 2) ease,
+		outline-color calc(var(--transition-duration) / 2) ease;
 	scroll-margin-top: 5.5rlh;
 	scroll-margin-bottom: 1rlh;
 
 	@media (prefers-reduced-motion: reduce) {
 		transition: none;
+	}
+
+	/* Forced colors paint transparent outlines, which would ring every card. */
+	@media (forced-colors: active) {
+		outline: none;
 	}
 
 	@media (any-pointer: fine) {
@@ -24,7 +32,6 @@
 				var(--color-bg)
 			);
 			outline: 2px solid var(--color-link);
-			outline-offset: -2px;
 		}
 	}
 }
