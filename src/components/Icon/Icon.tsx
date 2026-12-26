@@ -189,15 +189,6 @@ function IconsBack() {
 	);
 }
 
-function IconsReturn() {
-	return (
-		<IconBase>
-			<path d="M20 4v7a4 4 0 0 1-4 4H4" />
-			<path d="m9 10-5 5 5 5" />
-		</IconBase>
-	);
-}
-
 function IconsMasonry() {
 	return (
 		<IconBase>
@@ -387,7 +378,6 @@ Icon.Masonry = IconsMasonry;
 Icon.Mastodon = IconsMastodon;
 Icon.Plus = IconsPlus;
 Icon.Refresh = IconsRefresh;
-Icon.Return = IconsReturn;
 Icon.Rss = IconsRss;
 Icon.Search = IconsSearch;
 Icon.Share = IconsShare;
