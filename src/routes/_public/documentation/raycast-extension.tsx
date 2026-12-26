@@ -6,7 +6,7 @@ import raycast1Webp from "#/assets/images/raycast-1.webp";
 import raycast2Avif from "#/assets/images/raycast-2.avif";
 import raycast2Png from "#/assets/images/raycast-2.png";
 import raycast2Webp from "#/assets/images/raycast-2.webp";
-import { ButtonBiggieLink, Docs, Heading, Prose } from "#/components/index.ts";
+import { ButtonBiggieLink, Docs, Heading, Prose } from "#/components";
 
 export const Route = createFileRoute(
 	"/_public/documentation/raycast-extension",

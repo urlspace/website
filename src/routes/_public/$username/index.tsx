@@ -8,7 +8,7 @@ import {
 	LinkCardSlim,
 	Public,
 	Stack,
-} from "#/components/index.ts";
+} from "#/components";
 import useCollectionLayout from "#/hooks/useCollectionLayout.ts";
 import { getPublicUser } from "#/queries/user.ts";
 

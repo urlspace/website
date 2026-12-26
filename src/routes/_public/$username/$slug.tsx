@@ -8,7 +8,6 @@ import {
 } from "@tanstack/react-router";
 import React from "react";
 
-import type { SubmitHelpers } from "#/components/Form/Form";
 import {
 	ButtonBiggie,
 	ButtonBiggieLink,
@@ -21,7 +20,8 @@ import {
 	LinkCardSlim,
 	Public,
 	Stack,
-} from "#/components/index.ts";
+	type SubmitHelpers,
+} from "#/components";
 import useCollectionLayout from "#/hooks/useCollectionLayout.ts";
 import {
 	collectionsQueryOptions,

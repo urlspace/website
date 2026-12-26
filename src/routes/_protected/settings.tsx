@@ -16,7 +16,7 @@ import {
 	HeaderProtected,
 	Page,
 	Footer,
-} from "#/components/index.ts";
+} from "#/components";
 import { countryQueryOptions } from "#/queries/country.ts";
 import { meQueryOptions } from "#/queries/me.ts";
 import { sessionsQueryOptions } from "#/queries/sessions.ts";

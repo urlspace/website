@@ -7,13 +7,7 @@ import appleShortcutsLightAvif from "#/assets/images/apple-shortcuts-light.avif"
 import appleShortcutsLightPng from "#/assets/images/apple-shortcuts-light.png";
 import appleShortcutsLightWebp from "#/assets/images/apple-shortcuts-light.webp";
 import appleShortcutsMp4 from "#/assets/videos/apple-shortcuts.mp4";
-import {
-	ButtonBiggieLink,
-	Docs,
-	Heading,
-	Prose,
-	Stack,
-} from "#/components/index.ts";
+import { ButtonBiggieLink, Docs, Heading, Prose, Stack } from "#/components";
 import useTheme from "#/hooks/useTheme.ts";
 
 export const Route = createFileRoute("/_public/documentation/apple-shortcuts")({

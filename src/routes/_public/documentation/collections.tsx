@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Docs, Heading, Prose } from "#/components/index.ts";
+import { Docs, Heading, Prose } from "#/components";
 
 export const Route = createFileRoute("/_public/documentation/collections")({
 	component: App,
@@ -42,11 +42,10 @@ function App() {
 					characters.
 				</p>
 				<p>
-					To list the links in a collection, search for{" "}
-					<code>collection:</code> followed by the collection's name in quotes.
-					For example, <code>collection:"Blog posts"</code> lists all links in
-					the "Blog posts" collection. You can also manage your collections
-					through the{" "}
+					To list the links in a collection, search for <code>collection:</code>{" "}
+					followed by the collection's name in quotes. For example,{" "}
+					<code>collection:"Blog posts"</code> lists all links in the "Blog
+					posts" collection. You can also manage your collections through the{" "}
 					<Link to="/documentation/api" hash="collections">
 						API
 					</Link>

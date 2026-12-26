@@ -1,14 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSyncExternalStore } from "react";
 
-import {
-	ButtonBiggie,
-	Docs,
-	Heading,
-	Manual,
-	Prose,
-	Toc,
-} from "#/components/index.ts";
+import { ButtonBiggie, Docs, Heading, Manual, Prose, Toc } from "#/components";
 
 export const Route = createFileRoute(
 	"/_public/documentation/desktop-and-mobile-app",

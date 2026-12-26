@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Docs, Heading, Pre, Prose, Toc } from "#/components/index.ts";
+import { Docs, Heading, Pre, Prose, Toc } from "#/components";
 
 export const Route = createFileRoute("/_public/documentation/api")({
 	component: App,

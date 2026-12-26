@@ -28,7 +28,7 @@ import {
 	Stats,
 	LinkCard,
 	MenuTheme,
-} from "#/components/index.ts";
+} from "#/components";
 import useDebouncedValue from "#/hooks/useDebouncedValue.ts";
 import useKeyboardShortcuts from "#/hooks/useKeyboardShortcuts.ts";
 import {

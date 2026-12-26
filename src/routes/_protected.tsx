@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
-import { Footer, HeaderProtected, Heading, Page } from "../components";
+import { Footer, HeaderProtected, Heading, Page } from "#/components";
 
 export const Route = createFileRoute("/_protected")({
 	beforeLoad: ({ context }) => {

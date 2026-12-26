@@ -18,7 +18,7 @@ import {
 	PixelGame,
 	PublicHeader,
 	Stack,
-} from "#/components/index.ts";
+} from "#/components";
 import useTheme from "#/hooks/useTheme.ts";
 import { reloadOnPreloadError } from "#/utils/reloadOnPreloadError.ts";
 import { toPublicUrl } from "#/utils/toPublicUrl.ts";

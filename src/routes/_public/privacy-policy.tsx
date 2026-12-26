@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Heading, Page, Prose, Toc } from "#/components/index.ts";
+import { Heading, Page, Prose, Toc } from "#/components";
 
 export const Route = createFileRoute("/_public/privacy-policy")({
 	component: PrivacyPolicyPage,

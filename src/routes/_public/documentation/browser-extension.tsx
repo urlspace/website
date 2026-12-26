@@ -1,12 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import {
-	ButtonBiggieLink,
-	Docs,
-	Heading,
-	Prose,
-	Stack,
-} from "#/components/index.ts";
+import { ButtonBiggieLink, Docs, Heading, Prose, Stack } from "#/components";
 
 export const Route = createFileRoute(
 	"/_public/documentation/browser-extension",

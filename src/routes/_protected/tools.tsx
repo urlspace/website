@@ -8,7 +8,7 @@ import {
 	HeaderProtected,
 	Page,
 	Footer,
-} from "#/components/index.ts";
+} from "#/components";
 import { collectionsQueryOptions } from "#/queries/collections.ts";
 import { meQueryOptions } from "#/queries/me.ts";
 import { tagsQueryOptions } from "#/queries/tags.ts";
