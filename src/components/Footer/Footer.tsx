@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import { MenuElsewhere, MenuTheme } from "..";
+import { MenuElsewhere, MenuTheme } from "#/components";
 
 import styles from "./Footer.module.css";
 

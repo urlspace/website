@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import Form, { type SubmitHelpers } from "../Form/Form.tsx";
+import { Form, type SubmitHelpers } from "#/components";
 
 function linksLabel(count: number) {
 	return count === 1 ? "1 link" : `${count} links`;

@@ -5,10 +5,9 @@ import {
 } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { ButtonBiggie, ButtonAction, Dialog, Stack } from "#/components";
 import { tokensQueryKey, tokensQueryOptions } from "#/queries/tokens.ts";
 import { formatDate } from "#/utils/formatDate.ts";
-
-import { ButtonBiggie, ButtonAction, Dialog, Stack } from "..";
 
 import styles from "./SettingsList.module.css";
 

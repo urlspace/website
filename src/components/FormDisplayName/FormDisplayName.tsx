@@ -1,9 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { Form, type SubmitHelpers } from "#/components";
 import { meQueryOptions } from "#/queries/me.ts";
-
-import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
 function FormDisplayName({
 	onClose,
@@ -57,7 +56,9 @@ function FormDisplayName({
 				return;
 			}
 
-			await queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });
+			await queryClient.invalidateQueries({
+				queryKey: meQueryOptions.queryKey,
+			});
 
 			onClose();
 		} catch {

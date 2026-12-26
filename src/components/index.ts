@@ -1,127 +1,65 @@
-import About from "./About/About.tsx";
-import {
-	ButtonBiggie,
-	ButtonBiggieDownload,
-	ButtonBiggieLink,
-} from "./ButtonBiggie/ButtonBiggie.tsx";
-import ButtonLinkLike from "./ButtonLinkLike/ButtonLinkLike.tsx";
-import CopyBox from "./CopyBox/CopyBox.tsx";
-import Dashboard from "./Dashboard/Dashboard.tsx";
-import DashboardAccordion from "./DashboardAccordion/DashboardAccordion.tsx";
-import Button from "./Button/Button.tsx";
-import ButtonLink from "./Button/ButtonLink.tsx";
-import ButtonAction from "./ButtonAction/ButtonAction.tsx";
-import DashboardCollectionInfo from "./DashboardCollectionInfo/DashboardCollectionInfo.tsx";
-import DashboardEmpty from "./DashboardEmpty/DashboardEmpty.tsx";
-import DashboardList from "./DashboardList/DashboardList.tsx";
-import DashboardMenu from "./DashboardMenu/DashboardMenu.tsx";
-import DashboardNav from "./DashboardNav/DashboardNav.tsx";
-import Dialog from "./Dialog/Dialog.tsx";
-import Docs from "./Docs/Docs.tsx";
-import Drawer from "./Drawer/Drawer.tsx";
-import Features from "./Features/Features.tsx";
-import Footer from "./Footer/Footer.tsx";
-import Form from "./Form/Form.tsx";
-import FormCollection from "./FormCollection/FormCollection.tsx";
-import FormDeleteAccount from "./FormDeleteAccount/FormDeleteAccount.tsx";
-import FormDeleteCollection from "./FormDeleteCollection/FormDeleteCollection.tsx";
-import FormDeleteTag from "./FormDeleteTag/FormDeleteTag.tsx";
-import FormDisplayName from "./FormDisplayName/FormDisplayName.tsx";
-import FormEmail from "./FormEmail/FormEmail.tsx";
-import FormImport from "./FormImport/FormImport.tsx";
-import FormLink from "./FormLink/FormLink.tsx";
-import FormPassword from "./FormPassword/FormPassword.tsx";
-import FormTag from "./FormTag/FormTag.tsx";
-import FormToken from "./FormToken/FormToken.tsx";
-import FormUsername from "./FormUsername/FormUsername.tsx";
-import Graph from "./Graph/Graph.tsx";
-import HeaderProtected from "./HeaderProtected/HeaderProtected.tsx";
-import Heading from "./Heading/Heading.tsx";
-import Icon from "./Icon/Icon.tsx";
-import Intro from "./Intro/Intro.tsx";
-import KeyboardShortcuts from "./KeyboardShortcuts/KeyboardShortcuts.tsx";
-import LinkCard from "./LinkCard/LinkCard.tsx";
-import LinkCardSlim from "./LinkCard/LinkCardSlim.tsx";
-import Logo from "./Logo/Logo.tsx";
-import Manual from "./Manual/Manual.tsx";
-import MenuElsewhere from "./MenuElsewhere/MenuElsewhere.tsx";
-import MenuTheme from "./MenuTheme/MenuTheme.tsx";
-import Page from "./Page/Page.tsx";
-import Pagination from "./Pagination/Pagination.tsx";
-import PixelGame from "./PixelGame/PixelGame.tsx";
-import Pre from "./Pre/Pre.tsx";
-import Pricing from "./Pricing/Pricing.tsx";
-import Prose from "./Prose/Prose.tsx";
-import Public from "./Public/Public.tsx";
-import PublicHeader from "./PublicHeader/PublicHeader.tsx";
-import SettingsListAccount from "./SettingsList/SettingsListAccount.tsx";
-import SettingsListSessions from "./SettingsList/SettingsListSessions.tsx";
-import SettingsListTokens from "./SettingsList/SettingsListTokens.tsx";
-import Stack from "./Stack/Stack.tsx";
-import Stats from "./Stats/Stats.tsx";
-import Toc from "./Toc/Toc.tsx";
-import Upgrade from "./Upgrade/Upgrade.tsx";
-
+export { default as About } from "./About/About.tsx";
+export { default as Button } from "./Button/Button.tsx";
+export { default as ButtonAction } from "./ButtonAction/ButtonAction.tsx";
 export {
 	ButtonBiggie,
 	ButtonBiggieDownload,
 	ButtonBiggieLink,
-	ButtonLinkLike,
-	CopyBox,
-	Dashboard,
-	DashboardAccordion,
-	Button,
-	ButtonAction,
-	ButtonLink,
-	DashboardCollectionInfo,
-	DashboardEmpty,
-	DashboardList,
-	DashboardMenu,
-	DashboardNav,
-	Dialog,
-	Docs,
-	Drawer,
-	Features,
-	Footer,
-	Form,
-	FormCollection,
-	FormDeleteAccount,
-	FormDeleteCollection,
-	FormDeleteTag,
-	FormDisplayName,
-	FormEmail,
-	FormImport,
-	FormLink,
-	FormPassword,
-	FormTag,
-	FormToken,
-	FormUsername,
-	Graph,
-	HeaderProtected,
-	Heading,
-	Icon,
-	Intro,
-	KeyboardShortcuts,
-	LinkCard,
-	LinkCardSlim,
-	Logo,
-	Manual,
-	Page,
-	Pagination,
-	PixelGame,
-	Pre,
-	Pricing,
-	Prose,
-	Public,
-	PublicHeader,
-	SettingsListAccount,
-	SettingsListSessions,
-	SettingsListTokens,
-	Stack,
-	Stats,
-	Toc,
-	Upgrade,
-	MenuElsewhere,
-	MenuTheme,
-	About,
-};
+} from "./ButtonBiggie/ButtonBiggie.tsx";
+export { default as ButtonLink } from "./Button/ButtonLink.tsx";
+export { default as ButtonLinkLike } from "./ButtonLinkLike/ButtonLinkLike.tsx";
+export { default as CopyBox } from "./CopyBox/CopyBox.tsx";
+export { default as Dashboard } from "./Dashboard/Dashboard.tsx";
+export { default as DashboardAccordion } from "./DashboardAccordion/DashboardAccordion.tsx";
+export { default as DashboardCollectionInfo } from "./DashboardCollectionInfo/DashboardCollectionInfo.tsx";
+export { default as DashboardEmpty } from "./DashboardEmpty/DashboardEmpty.tsx";
+export { default as DashboardList } from "./DashboardList/DashboardList.tsx";
+export { default as DashboardMenu } from "./DashboardMenu/DashboardMenu.tsx";
+export { default as DashboardNav } from "./DashboardNav/DashboardNav.tsx";
+export { default as Dialog } from "./Dialog/Dialog.tsx";
+export { default as Docs } from "./Docs/Docs.tsx";
+export { default as Drawer } from "./Drawer/Drawer.tsx";
+export { default as Features } from "./Features/Features.tsx";
+export { default as Footer } from "./Footer/Footer.tsx";
+export { default as Form } from "./Form/Form.tsx";
+export { default as FormCollection } from "./FormCollection/FormCollection.tsx";
+export { default as FormDeleteAccount } from "./FormDeleteAccount/FormDeleteAccount.tsx";
+export { default as FormDeleteCollection } from "./FormDeleteCollection/FormDeleteCollection.tsx";
+export { default as FormDeleteTag } from "./FormDeleteTag/FormDeleteTag.tsx";
+export { default as FormDisplayName } from "./FormDisplayName/FormDisplayName.tsx";
+export { default as FormEmail } from "./FormEmail/FormEmail.tsx";
+export { default as FormImport } from "./FormImport/FormImport.tsx";
+export { default as FormLink } from "./FormLink/FormLink.tsx";
+export { default as FormPassword } from "./FormPassword/FormPassword.tsx";
+export { default as FormTag } from "./FormTag/FormTag.tsx";
+export { default as FormToken } from "./FormToken/FormToken.tsx";
+export { default as FormUsername } from "./FormUsername/FormUsername.tsx";
+export { default as Graph } from "./Graph/Graph.tsx";
+export { default as HeaderProtected } from "./HeaderProtected/HeaderProtected.tsx";
+export { default as Heading } from "./Heading/Heading.tsx";
+export { default as Icon } from "./Icon/Icon.tsx";
+export { default as Intro } from "./Intro/Intro.tsx";
+export { default as KeyboardShortcuts } from "./KeyboardShortcuts/KeyboardShortcuts.tsx";
+export { default as LinkCard } from "./LinkCard/LinkCard.tsx";
+export { default as LinkCardSlim } from "./LinkCard/LinkCardSlim.tsx";
+export { default as Logo } from "./Logo/Logo.tsx";
+export { default as Manual } from "./Manual/Manual.tsx";
+export { default as MenuElsewhere } from "./MenuElsewhere/MenuElsewhere.tsx";
+export { default as MenuTheme } from "./MenuTheme/MenuTheme.tsx";
+export { default as Page } from "./Page/Page.tsx";
+export { default as Pagination } from "./Pagination/Pagination.tsx";
+export { default as PixelGame } from "./PixelGame/PixelGame.tsx";
+export { default as Pre } from "./Pre/Pre.tsx";
+export { default as Pricing } from "./Pricing/Pricing.tsx";
+export { default as Prose } from "./Prose/Prose.tsx";
+export { default as Public } from "./Public/Public.tsx";
+export { default as PublicHeader } from "./PublicHeader/PublicHeader.tsx";
+export { default as SettingsListAccount } from "./SettingsList/SettingsListAccount.tsx";
+export { default as SettingsListSessions } from "./SettingsList/SettingsListSessions.tsx";
+export { default as SettingsListTokens } from "./SettingsList/SettingsListTokens.tsx";
+export { default as Stack } from "./Stack/Stack.tsx";
+export { default as Stats } from "./Stats/Stats.tsx";
+export { default as Toc } from "./Toc/Toc.tsx";
+export { default as Upgrade } from "./Upgrade/Upgrade.tsx";
+export type { SubmitHelpers } from "./Form/Form.tsx";
+export type { SelectGroup, SelectOption } from "./Form/Select.tsx";

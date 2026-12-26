@@ -1,9 +1,8 @@
 import { useId } from "react";
 
+import { CopyBox, Button, Icon } from "#/components";
 import type { CollectionRow } from "#/queries/collections.ts";
 import { siteUrl } from "#/utils/urls.ts";
-
-import { CopyBox, Button, Icon } from "..";
 
 import styles from "./DashboardCollectionInfo.module.css";
 

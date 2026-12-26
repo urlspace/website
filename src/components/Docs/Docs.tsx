@@ -1,9 +1,6 @@
 import { useId, useState } from "react";
 
-import Button from "../Button/Button";
-import ButtonLink from "../Button/ButtonLink";
-import Drawer from "../Drawer/Drawer";
-import Icon from "../Icon/Icon";
+import { Button, ButtonLink, Drawer, Icon } from "#/components";
 
 import styles from "./Docs.module.css";
 
@@ -19,7 +16,10 @@ const sections = [
 	{
 		title: "Apps and integrations",
 		links: [
-			{ to: "/documentation/desktop-and-mobile-app", text: "Desktop and mobile app" },
+			{
+				to: "/documentation/desktop-and-mobile-app",
+				text: "Desktop and mobile app",
+			},
 			{ to: "/documentation/browser-extension", text: "Browser extension" },
 			{ to: "/documentation/apple-shortcuts", text: "Apple Shortcuts" },
 			{ to: "/documentation/raycast-extension", text: "Raycast extension" },

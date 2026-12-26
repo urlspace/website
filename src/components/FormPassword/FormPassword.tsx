@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 
-import Form, { type SubmitHelpers } from "../Form/Form.tsx";
+import { Form, type SubmitHelpers } from "#/components";
 
 function FormPassword({
 	email,

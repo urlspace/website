@@ -1,6 +1,5 @@
+import { Button } from "#/components";
 import useTheme from "#/hooks/useTheme.ts";
-
-import { Button } from "..";
 
 import styles from "./MenuTheme.module.css";
 

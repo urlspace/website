@@ -1,5 +1,4 @@
-import { ButtonBiggie, ButtonBiggieLink } from "../ButtonBiggie/ButtonBiggie";
-import Stack from "../Stack/Stack";
+import { ButtonBiggie, ButtonBiggieLink, Stack } from "#/components";
 
 function DashboardEmpty({
 	newAccount,

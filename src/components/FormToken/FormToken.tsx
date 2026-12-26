@@ -1,11 +1,14 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
+import {
+	CopyBox,
+	Stack,
+	ButtonBiggie,
+	Form,
+	type SubmitHelpers,
+} from "#/components";
 import { tokensQueryKey } from "#/queries/tokens.ts";
-
-import { CopyBox, Stack } from "..";
-import { ButtonBiggie } from "../ButtonBiggie/ButtonBiggie.tsx";
-import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
 const focusOnMount = (el: HTMLElement | null) => el?.focus();
 

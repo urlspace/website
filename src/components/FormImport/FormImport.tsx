@@ -1,6 +1,7 @@
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { CopyBox, Form, type SubmitHelpers, Manual } from "#/components";
 import { sources } from "#/parsers/index.tsx";
 import type { ParsedBookmarks, ParsedCollection } from "#/parsers/types.ts";
 import {
@@ -10,10 +11,6 @@ import {
 import { linksQueryKey } from "#/queries/links.ts";
 import { type User, meQueryOptions } from "#/queries/me.ts";
 import { type TagRow, tagsQueryOptions } from "#/queries/tags.ts";
-
-import CopyBox from "../CopyBox/CopyBox.tsx";
-import Form, { type SubmitHelpers } from "../Form/Form.tsx";
-import Manual from "../Manual/Manual.tsx";
 
 const focusOnMount = (el: HTMLElement | null) => el?.focus();
 
@@ -293,8 +290,8 @@ function ImportAction({
 	return (
 		<Form.Warning>
 			A free account is limited to {listFormat.format(limits)}. Your import
-			would exceed these limits ({listFormat.format(totals)}). Import a smaller collection or
-			upgrade your account.
+			would exceed these limits ({listFormat.format(totals)}). Import a smaller
+			collection or upgrade your account.
 		</Form.Warning>
 	);
 }

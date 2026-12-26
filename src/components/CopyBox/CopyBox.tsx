@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import Icon from "../Icon/Icon";
+import { Icon } from "#/components";
 
 import styles from "./CopyBox.module.css";
 
@@ -18,10 +18,7 @@ function CopyBox({ value, label }: { value: string; label: string }) {
 		try {
 			await navigator.clipboard.writeText(value);
 			setStatus("copied");
-			resetTimeout.current = window.setTimeout(
-				() => setStatus(null),
-				RESET_MS,
-			);
+			resetTimeout.current = window.setTimeout(() => setStatus(null), RESET_MS);
 		} catch {
 			setStatus("failed");
 		}

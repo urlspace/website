@@ -1,4 +1,4 @@
-import { ButtonBiggie } from "..";
+import { ButtonBiggie } from "#/components";
 
 import styles from "./Pagination.module.css";
 

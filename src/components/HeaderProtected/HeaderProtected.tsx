@@ -1,4 +1,4 @@
-import { ButtonLink, Icon, Logo } from "..";
+import { ButtonLink, Icon, Logo } from "#/components";
 
 import styles from "./HeaderProtected.module.css";
 

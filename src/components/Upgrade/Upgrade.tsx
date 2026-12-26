@@ -5,11 +5,10 @@ import {
 } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { ButtonLinkLike } from "#/components";
 import { countryQueryOptions } from "#/queries/country.ts";
 import { meQueryOptions } from "#/queries/me.ts";
 import { getLocalPrice } from "#/utils/getLocalPrice.ts";
-
-import { ButtonLinkLike } from "..";
 
 import styles from "./Upgrade.module.css";
 

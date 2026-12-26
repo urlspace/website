@@ -1,13 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 
+import { Icon } from "#/components";
 import {
 	applySuggestion,
 	getSuggestions,
 	parseSearchQuery,
 	type SearchItem,
 } from "#/searchQuery.ts";
-
-import Icon from "../Icon/Icon";
 
 import styles from "./Form.module.css";
 

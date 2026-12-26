@@ -1,8 +1,5 @@
 import { useState } from "react";
 
-import type { CollectionRow } from "#/queries/collections.ts";
-import type { TagRow } from "#/queries/tags.ts";
-
 import {
 	DashboardAccordion,
 	Button,
@@ -10,9 +7,11 @@ import {
 	ButtonLink,
 	DashboardList,
 	DashboardMenu,
-} from "..";
-import Icon from "../Icon/Icon";
-import Stack from "../Stack/Stack";
+	Icon,
+	Stack,
+} from "#/components";
+import type { CollectionRow } from "#/queries/collections.ts";
+import type { TagRow } from "#/queries/tags.ts";
 
 import styles from "./DashboardNav.module.css";
 

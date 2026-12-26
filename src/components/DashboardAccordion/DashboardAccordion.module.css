@@ -17,10 +17,8 @@
 
 			transition:
 				block-size var(--duration) var(--ease),
-				content-visibility var(--duration) var(--ease)
-					allow-discrete,
-				opacity var(--duration) var(--ease)
-					var(--duration);
+				content-visibility var(--duration) var(--ease) allow-discrete,
+				opacity var(--duration) var(--ease) var(--duration);
 		}
 	}
 
@@ -30,8 +28,7 @@
 		opacity: 0;
 
 		@media (prefers-reduced-motion: no-preference) {
-			transition-delay:
-				var(--duration), var(--duration), 0s;
+			transition-delay: var(--duration), var(--duration), 0s;
 		}
 	}
 }

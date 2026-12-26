@@ -2,6 +2,14 @@ import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
 import {
+	ButtonBiggie,
+	CopyBox,
+	Form,
+	type SubmitHelpers,
+	Stack,
+	Upgrade,
+} from "#/components";
+import {
 	type CollectionRow,
 	collectionsQueryOptions,
 } from "#/queries/collections.ts";
@@ -9,12 +17,6 @@ import { linksQueryKey } from "#/queries/links.ts";
 import { meQueryOptions } from "#/queries/me.ts";
 import { slugify } from "#/utils/slugify.ts";
 import { siteUrl } from "#/utils/urls.ts";
-
-import { ButtonBiggie } from "../ButtonBiggie/ButtonBiggie.tsx";
-import CopyBox from "../CopyBox/CopyBox.tsx";
-import Form, { type SubmitHelpers } from "../Form/Form.tsx";
-import Stack from "../Stack/Stack.tsx";
-import Upgrade from "../Upgrade/Upgrade.tsx";
 
 function normalizeName(name: string) {
 	return name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();

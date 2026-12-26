@@ -8,7 +8,7 @@ import {
 	Logo,
 	MenuElsewhere,
 	MenuTheme,
-} from "..";
+} from "#/components";
 
 import styles from "./PublicHeader.module.css";
 

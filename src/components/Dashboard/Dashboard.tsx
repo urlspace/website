@@ -75,9 +75,7 @@ function Filters({ children }: { children: React.ReactNode }) {
 function DashboardMain({ children }: { children: React.ReactNode }) {
 	return (
 		<main className={styles.main}>
-			<h1 className="visually-hidden">
-				Saved links
-			</h1>
+			<h1 className="visually-hidden">Saved links</h1>
 			{children}
 		</main>
 	);
@@ -103,12 +101,7 @@ function DashboardMainLinks({
 	ref?: React.Ref<HTMLElement>;
 }) {
 	return (
-		<section
-			id="main"
-			tabIndex={-1}
-			ref={ref}
-			className={styles.links}
-		>
+		<section id="main" tabIndex={-1} ref={ref} className={styles.links}>
 			{children}
 		</section>
 	);

@@ -6,10 +6,9 @@ import {
 import { useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { ButtonBiggie, ButtonAction, Dialog, Stack } from "#/components";
 import { sessionsQueryKey, sessionsQueryOptions } from "#/queries/sessions.ts";
 import { formatDate } from "#/utils/formatDate.ts";
-
-import { ButtonBiggie, ButtonAction, Dialog, Stack } from "..";
 
 import styles from "./SettingsList.module.css";
 

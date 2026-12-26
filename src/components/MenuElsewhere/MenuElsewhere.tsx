@@ -1,4 +1,4 @@
-import { Icon } from "..";
+import { Icon } from "#/components";
 
 import styles from "./MenuElsewhere.module.css";
 

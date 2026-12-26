@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 
-import Icon from "../Icon/Icon";
+import { Icon } from "#/components";
 
 import styles from "./Drawer.module.css";
 

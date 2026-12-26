@@ -1,11 +1,10 @@
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { Form, type SubmitHelpers } from "#/components";
 import { linksQueryKey } from "#/queries/links.ts";
 import { meQueryOptions } from "#/queries/me.ts";
 import { type TagRow, tagsQueryOptions } from "#/queries/tags.ts";
-
-import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
 // Mirrors the backend's tag name rule: lowercase letters/digits/hyphens,
 // 2-50 chars, no leading/trailing or consecutive hyphens. Each hyphen must

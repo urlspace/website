@@ -1,13 +1,16 @@
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 
+import {
+	Form,
+	type SubmitHelpers,
+	type SelectGroup,
+	type SelectOption,
+} from "#/components";
 import { collectionsQueryOptions } from "#/queries/collections.ts";
 import { linksQueryKey } from "#/queries/links.ts";
 import { meQueryOptions } from "#/queries/me.ts";
 import { tagsQueryOptions } from "#/queries/tags.ts";
-
-import Form, { type SubmitHelpers } from "../Form/Form.tsx";
-import type { SelectGroup, SelectOption } from "../Form/Select.tsx";
 
 // Mirrors the backend's ValidateURL: only http/https, no embedded credentials.
 function isValidLinkUrl(value: string): boolean {

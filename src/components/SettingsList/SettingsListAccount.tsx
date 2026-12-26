@@ -5,13 +5,6 @@ import {
 } from "@tanstack/react-query";
 import { useState } from "react";
 
-import { meQueryOptions, type User } from "#/queries/me.ts";
-import {
-	type SubscriptionRow,
-	subscriptionsQueryOptions,
-} from "#/queries/subscriptions.ts";
-import { formatDate } from "#/utils/formatDate.ts";
-
 import {
 	ButtonAction,
 	Dialog,
@@ -19,7 +12,13 @@ import {
 	FormEmail,
 	FormPassword,
 	FormUsername,
-} from "..";
+} from "#/components";
+import { meQueryOptions, type User } from "#/queries/me.ts";
+import {
+	type SubscriptionRow,
+	subscriptionsQueryOptions,
+} from "#/queries/subscriptions.ts";
+import { formatDate } from "#/utils/formatDate.ts";
 
 import styles from "./SettingsList.module.css";
 
