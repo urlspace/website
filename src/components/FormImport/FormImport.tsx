@@ -15,6 +15,8 @@ import CopyBox from "../CopyBox/CopyBox.tsx";
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 import Manual from "../Manual/Manual.tsx";
 
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
+
 function FormImport() {
 	const queryClient = useQueryClient();
 	const { data: existingCollections } = useSuspenseQuery(
@@ -136,7 +138,7 @@ function FormImport() {
 
 	if (imported !== null) {
 		return (
-			<p role="status">
+			<p tabIndex={-1} ref={focusOnMount}>
 				Imported {imported} {imported === 1 ? "link" : "links"}.
 			</p>
 		);
