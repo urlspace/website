@@ -27,19 +27,28 @@ function FormImport() {
 	const [sourceId, setSourceId] = useState("");
 	const [parsed, setParsed] = useState<ParsedBookmarks | null>(null);
 	const [imported, setImported] = useState<number | null>(null);
+	const [parseError, setParseError] = useState<string | null>(null);
 
 	async function parse(id: string, selected: Array<File>) {
 		setImported(null);
+		setParseError(null);
 		const source = sources.find((s) => s.id === id);
 		if (!source || selected.length === 0) {
 			setParsed(null);
 			return;
 		}
-		const [{ default: parser }, texts] = await Promise.all([
-			source.load(),
-			Promise.all(selected.map((file) => file.text())),
-		]);
-		setParsed(mergeParsed(texts.map(parser)));
+		try {
+			const [{ default: parser }, texts] = await Promise.all([
+				source.load(),
+				Promise.all(selected.map((file) => file.text())),
+			]);
+			setParsed(mergeParsed(texts.map(parser)));
+		} catch {
+			setParsed(null);
+			setParseError(
+				`This file couldn't be read. Make sure it's a bookmarks file exported from ${source.label}.`,
+			);
+		}
 	}
 
 	async function handleSubmit({ setError }: SubmitHelpers) {
@@ -141,6 +150,7 @@ function FormImport() {
 				onChange={(value) => {
 					setSourceId(value);
 					setParsed(null);
+					setParseError(null);
 				}}
 				value={sourceId}
 				options={[
@@ -178,6 +188,7 @@ function FormImport() {
 					required
 				/>
 			) : null}
+			{parseError ? <Form.Warning>{parseError}</Form.Warning> : null}
 			{parsed ? (
 				<ImportAction
 					parsed={parsed}
