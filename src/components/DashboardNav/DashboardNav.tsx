@@ -363,11 +363,20 @@ function DashboardNav({
 							preload={false}
 						/>
 					</DashboardList.Li>
+
 					<DashboardList.Li>
 						<ButtonLink
 							icon={<Icon.Book />}
 							to="/documentation"
 							text="Documentation"
+							preload={false}
+						/>
+					</DashboardList.Li>
+					<DashboardList.Li>
+						<ButtonLink
+							icon={<Icon.Extension />}
+							to="/documentation/browser-extension"
+							text="Browser extension"
 							preload={false}
 						/>
 					</DashboardList.Li>
