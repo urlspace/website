@@ -7,6 +7,7 @@ import { meQueryOptions } from "#/queries/me.ts";
 import { tagsQueryOptions } from "#/queries/tags.ts";
 
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
+import type { SelectGroup, SelectOption } from "../Form/Select.tsx";
 
 // Mirrors the backend's ValidateURL: only http/https, no embedded credentials.
 function isValidLinkUrl(value: string): boolean {
@@ -139,6 +140,39 @@ function FormLink({
 	const canAddCollection =
 		stats.collectionsLimit === null ||
 		stats.collectionsCount < stats.collectionsLimit;
+
+	const collectionGroups = [
+		{
+			label: "Private collections",
+			options: collections
+				.filter((c) => !c.public)
+				.map((c) => ({ name: c.name, value: c.id })),
+		},
+		{
+			label: "Public collections",
+			options: collections
+				.filter((c) => c.public && c.password === null)
+				.map((c) => ({ name: c.name, value: c.id })),
+		},
+		{
+			label: "Password-protected collections",
+			options: collections
+				.filter((c) => c.password !== null)
+				.map((c) => ({ name: c.name, value: c.id })),
+		},
+	].filter((group) => group.options.length > 0);
+	const listedCollections: Array<SelectOption | SelectGroup> =
+		collectionGroups.length > 1
+			? collectionGroups
+			: collectionGroups.flatMap((group) => group.options);
+	const collectionOptions: Array<SelectOption | SelectGroup | "hr"> = [
+		...(listedCollections.length > 0
+			? ["hr" as const, ...listedCollections]
+			: []),
+		...(canAddCollection
+			? ["hr" as const, { name: "New collection", value: newCollectionValue }]
+			: []),
+	];
 
 	const [title, setTitle] = useState(link?.title ?? "");
 	const [url, setUrl] = useState(link?.url ?? "");
@@ -548,19 +582,7 @@ function FormLink({
 					name="collection"
 					onChange={setCollection}
 					value={collection}
-					options={[
-						collections.filter((c) => !c.public),
-						collections.filter((c) => c.public && c.password === null),
-						collections.filter((c) => c.password !== null),
-						canAddCollection
-							? [{ name: "New collection", id: newCollectionValue }]
-							: [],
-					]
-						.filter((group) => group.length > 0)
-						.flatMap((group) => [
-							"hr" as const,
-							...group.map((c) => ({ name: c.name, value: c.id })),
-						])}
+					options={collectionOptions}
 					placeholder="No collection"
 				/>
 			) : null}

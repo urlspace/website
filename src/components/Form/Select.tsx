@@ -5,6 +5,7 @@ import { useFieldIds } from "./context";
 import styles from "./Form.module.css";
 
 export type SelectOption = { name: string; value: string };
+export type SelectGroup = { label: string; options: Array<SelectOption> };
 
 function Select({
 	description,
@@ -24,7 +25,7 @@ function Select({
 	onChange: (value: string) => void;
 	required?: boolean;
 	value: string;
-	options: Array<SelectOption | "hr">;
+	options: Array<SelectOption | SelectGroup | "hr">;
 	placeholder: string;
 }) {
 	const { inputId, descriptionId, ariaDescribedBy, loading } = useFieldIds(
@@ -60,15 +61,27 @@ function Select({
 					<option value="" disabled={required}>
 						{placeholder}
 					</option>
-					{options.map((option, index) =>
-						option === "hr" ? (
-							<hr key={`hr-${index}`} />
-						) : (
+					{options.map((option, index) => {
+						if (option === "hr") {
+							return <hr key={`hr-${index}`} />;
+						}
+						if ("options" in option) {
+							return (
+								<optgroup key={option.label} label={option.label}>
+									{option.options.map((o) => (
+										<option key={o.value} value={o.value}>
+											{o.name}
+										</option>
+									))}
+								</optgroup>
+							);
+						}
+						return (
 							<option key={option.value} value={option.value}>
 								{option.name}
 							</option>
-						),
-					)}
+						);
+					})}
 				</select>
 			</div>
 
