@@ -6,6 +6,8 @@ import { tokensQueryKey } from "#/queries/tokens.ts";
 import { CopyBox, Stack } from "..";
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
+
 function FormToken({ email }: { email: string }) {
 	const queryClient = useQueryClient();
 
@@ -19,7 +21,7 @@ function FormToken({ email }: { email: string }) {
 				method: "POST",
 				credentials: "include",
 				headers: { "content-type": "application/json" },
-				body: JSON.stringify({ password, description }),
+				body: JSON.stringify({ password, description: description.trim() }),
 			});
 
 			// Reload so the route guard can clear the invalid session and cached data.
@@ -65,7 +67,9 @@ function FormToken({ email }: { email: string }) {
 	if (rawToken) {
 		return (
 			<Stack>
-				<p>Copy this token now — you won't be able to see it again.</p>
+				<p tabIndex={-1} ref={focusOnMount}>
+					Copy this token now. You won't be able to see it again.
+				</p>
 				<CopyBox value={rawToken} label="API token" />
 			</Stack>
 		);
@@ -86,6 +90,7 @@ function FormToken({ email }: { email: string }) {
 				description="A label to help you recognise this token later."
 				label="Description"
 				maxLength={255}
+				pattern="[^\p{Cc}]{1,255}"
 				name="description"
 				onChange={setDescription}
 				placeholder="Firefox browser extension"
@@ -96,7 +101,7 @@ function FormToken({ email }: { email: string }) {
 			<Form.Input
 				enterKeyHint="done"
 				autoComplete="current-password"
-				description="Enter your current password to confirm this change."
+				description="Enter your current password to create this token."
 				label="Current password"
 				maxLength={128}
 				minLength={12}
