@@ -60,7 +60,9 @@ function Pricing({
 			window.location.assign(url);
 		},
 		onError: () => {
-			setErrorMessage("The upgrade couldn't start. Please try again.");
+			setErrorMessage(
+				"The upgrade couldn't be started. Try again in a moment.",
+			);
 		},
 	});
 

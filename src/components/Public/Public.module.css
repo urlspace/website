@@ -1,7 +1,7 @@
 .wrapper {
 	display: grid;
 	grid-template-rows: auto 1fr;
-	width: min(100% - 1lh, 1400px);
+	width: min(100% - 1rlh, 1400px);
 	background-color: var(--color-bg);
 	margin-inline: auto;
 	box-shadow:
@@ -123,9 +123,6 @@
 
 	@media (width >= 900px) {
 		padding: 2rlh;
-		position: sticky;
-		top: 0;
-		align-self: start;
 	}
 
 	p {

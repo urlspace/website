@@ -8,7 +8,7 @@ import {
 	Logo,
 	MenuElsewhere,
 	MenuTheme,
-} from "../";
+} from "..";
 
 import styles from "./PublicHeader.module.css";
 
@@ -91,13 +91,15 @@ function PublicHeader({ hasSession }: { hasSession: boolean }) {
 				/>
 			</div>
 			<Drawer open={isNavOpen} onClose={() => setIsNavOpen(false)} title="Menu">
-				<nav aria-label="Main navigation" className={styles.drawerNav}>
-					<ul className={styles.drawerList}>
-						{links(() => setIsNavOpen(false))}
-					</ul>
+				<div className={styles.drawerNav}>
+					<nav aria-label="Main navigation">
+						<ul className={styles.drawerList}>
+							{links(() => setIsNavOpen(false))}
+						</ul>
+					</nav>
 					<MenuElsewhere />
 					<MenuTheme />
-				</nav>
+				</div>
 			</Drawer>
 		</header>
 	);
