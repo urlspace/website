@@ -4,11 +4,12 @@ import { useState } from "react";
 import { tokensQueryKey } from "#/queries/tokens.ts";
 
 import { CopyBox, Stack } from "..";
+import { ButtonBiggie } from "../ButtonBiggie/ButtonBiggie.tsx";
 import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
 const focusOnMount = (el: HTMLElement | null) => el?.focus();
 
-function FormToken({ email }: { email: string }) {
+function FormToken({ email, onClose }: { email: string; onClose: () => void }) {
 	const queryClient = useQueryClient();
 
 	const [password, setPassword] = useState("");
@@ -71,6 +72,7 @@ function FormToken({ email }: { email: string }) {
 					Copy this token now. You won't be able to see it again.
 				</p>
 				<CopyBox value={rawToken} label="API token" />
+				<ButtonBiggie text="Done" type="button" onClick={onClose} />
 			</Stack>
 		);
 	}

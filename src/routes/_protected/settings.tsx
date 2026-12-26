@@ -174,7 +174,11 @@ function PageProfile() {
 				onClose={() => setIsCreateTokenOpen(false)}
 				title="Create token"
 			>
-				<FormToken key={formKey} email={user.email} />
+				<FormToken
+					key={formKey}
+					email={user.email}
+					onClose={() => setIsCreateTokenOpen(false)}
+				/>
 			</Dialog>
 
 			<Dialog
