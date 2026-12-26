@@ -356,6 +356,7 @@ function SettingsListAccount({
 				<FormPassword
 					key={formKey}
 					email={user.email}
+					username={user.username}
 					onClose={() => setIsChangePasswordOpen(false)}
 				/>
 			</Dialog>

@@ -6,9 +6,11 @@ import Form, { type SubmitHelpers } from "../Form/Form.tsx";
 
 function FormPassword({
 	email,
+	username,
 	onClose,
 }: {
 	email: string;
+	username: string;
 	onClose: () => void;
 }) {
 	const queryClient = useQueryClient();
@@ -21,6 +23,18 @@ function FormPassword({
 	async function handleSubmit({ setError }: SubmitHelpers) {
 		if (newPassword !== newPasswordConfirm) {
 			setError("Passwords do not match.");
+			return;
+		}
+
+		const emailLocalPart = email.split("@")[0] ?? "";
+		const lowerPassword = newPassword.toLowerCase();
+		if (
+			[username, emailLocalPart].some((value) => {
+				const part = value.trim().toLowerCase();
+				return part.length >= 4 && lowerPassword.includes(part);
+			})
+		) {
+			setError("Password cannot contain your username or email.");
 			return;
 		}
 
